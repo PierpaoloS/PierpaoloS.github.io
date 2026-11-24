@@ -1,0 +1,216 @@
+# CLAUDE.md — Project handoff / onboarding
+
+> This file is read automatically by Claude Code at the start of every session. It is the single
+> source of truth for continuing this project on a new account/machine. It replaces the per-account
+> memory notes from the original account (those live in `~/.claude/projects/...` and do **not**
+> travel with the git repo — everything essential has been folded in here).
+>
+> No secrets are stored in this file (it may be in a public repo). See **§8** for what must be
+> copied over manually (keystore, APK project folder).
+
+---
+
+## 1. What this repository is
+
+This is **`PierpaoloS.github.io`** — the owner's personal GitHub Pages site (user: Pierpaolo,
+GitHub **PierpaoloS**). It is a **static site**, served at **https://pierpaolos.github.io**, with
+**two independent things at one domain**:
+
+| URL | What |
+|-----|------|
+| `/` (domain root) | **"Serrano Pierpaolo Portfolio"** — the owner's personal/CV website (a classic multi-file static portfolio: `index.html` + `css/ js/ img/ fonts/ html/ vendor/`). |
+| `/kotoba/` | **Kotoba Swipe** — a single-file vanilla-JS Japanese-learning PWA. This is where ~all active development happens. |
+
+There is no build step, no framework, no bundler, no CI. You edit files and push; GitHub Pages
+serves them directly. `.nojekyll` is present so Pages serves files as-is.
+
+## 2. Who the owner is & working conventions (IMPORTANT)
+
+- The owner is **Italian** and is **learning Japanese** (roughly GENKI lesson 1–2 level). He uses
+  the Kotoba app himself to study.
+- **All communication is in Italian.** Reply in Italian. **All app UI text is in Italian.**
+  **All git commit messages are in Italian** (see the git log for the established style, e.g.
+  `Kotoba: toggle R per mostrare/nascondere il romaji...`).
+- **Push flow:** commit locally, then **wait for the owner to explicitly say "Pusha"** (or
+  "pusha tu" = "push it yourself") before running `git push`. Do **not** self-initiate pushes —
+  historically an auto-mode classifier blocks unrequested pushes. When he says "pusha tu da solo",
+  that is explicit permission to push directly that turn.
+- **Branch:** work happens on **`main`** (that is both the working and default branch).
+- **Commit attribution:** end commit messages with the Co-Authored-By line the session's
+  attribution reminder gives you.
+- The owner likes **custom study material** and quick, concrete UI tweaks. He verifies on his
+  phone (the app is installed as a PWA / Android app).
+
+## 3. The Kotoba app — architecture
+
+**Everything is in one file: [`kotoba/index.html`](kotoba/index.html)** (~2860 lines): inline
+`<style>` + inline `<script>`, plain DOM, no dependencies. Plus `manifest.webmanifest`,
+`icon-192.png`, `icon-512.png`, `icon.svg` in the same folder.
+
+- **PWA**: `manifest.webmanifest` (name "Kotoba Swipe", `start_url`/`scope` `./`, theme `#2B9FDA`).
+  Installable; served over HTTPS by Pages.
+- **SPA navigation**: a `screens` array + `show()` / `renderFor()` using the **History API**.
+  ⚠️ **Gotcha:** there is a global JS variable `history` (the study-undo array), so the browser
+  History API must always be called as **`window.history`**, never bare `history`.
+  Current screens:
+  ```
+  ['home','setup','study','done','list','cards','ripasso','build','draw','reading','dict']
+  ```
+- **Decks** (`prefs.deck`): `'w'` = Parole/words, `'kk'` = Kana, `'g'` = GENKI.
+  `activeDeck()` maps → `'w'` / `'kana'` / `'g'`. Kana items are tagged `d:'h'` (hiragana) or
+  `d:'k'` (katakana).
+- **State & persistence** (localStorage keys):
+  - `kotoba-swipe-v1` — study status per card (`state.s`): each card id → `'k'` (la so / known),
+    `'l'` (da ripassare / learning), `'h'` (mai vista / unseen), or unset (nuova / new).
+  - `kotoba-swipe-prefs` — the `prefs` object (deck, group filter, direction, length, selected
+    blocks/chapters/kana-groups, toggles…). Default:
+    ```js
+    {deck:'w', kk:'kana', group:'n', dir:'f', len:20, blocks:[], gch:[], kkScript:'h',
+     kgroups:{h:KG_DEFAULT.slice(), k:[]}, readFmt:'all', buildDir:'r2h', showRo:true}
+    ```
+    `prefs` has one-time migration guards (e.g. `hExtV2`) — add a new guard when you change
+    defaults, so existing users' saved prefs upgrade without clobbering their choices.
+  - `kotoba-custom-v1` — user-created words/groups (see §4).
+  - `kotoba-theme` — light/dark.
+- **`buildItems()`** parses the raw template strings (below) into the `ITEMS[]` array plus
+  `BLOCKS[]`, `WORDS`, `GENKI_CHAPTERS[]`. Called on load and after any custom-words edit.
+
+## 4. The Kotoba app — content model
+
+Content is authored as **raw template strings** parsed by `buildItems()`:
+
+- **`RAW_WORDS`** — the vocabulary deck. Format per line: `kanji|hiragana|italiano|romaji?`
+  (romaji optional; `romaji()` auto-transliterates kana when omitted). Organized by
+  `@blocco` (macro-group → `BLOCKS`) and `#argomento` (topic). ~13 blocks, in order:
+  1 Primi passi · 2 Al ristorante · 3 Numeri e soldi · 4 Presentarsi e famiglia · 5 In città ·
+  6 Trasporti e direzioni · 7 Orari · 8 Giorni/stagioni/meteo · 9 Casa/oggetti/colori ·
+  10 Azioni quotidiane · 11 Descrivere · 12 Tempo libero e shopping · 13 Corpo/scuola/lavoro.
+- **`RAW_GENKI`** — the GENKI textbook deck (`d:'g'`), by `@chapter`. Chapters:
+  **Lezione 1**, **Uso comune**, **Lezione 2**, **Numeri e saluti** (~166 cards). Same line
+  format. Page-specific vocab was built from *standard* GENKI content — **the PDF is not on
+  disk**; if the owner re-shares the GENKI PDF, verify/refine the exact per-page vocab.
+- **`KANA_ROWS`** — `const` array of **26 rows** as the book divides kana: 10 gojūon + 5
+  dakuten/handakuten + 11 yōon. Each row `{id, lab, h:[hiragana], k:[katakana], r:[romaji]}`.
+  `buildItems` generates **104 hiragana + 104 katakana** items, each tagged `grp:row.id`. To add
+  more kana later, append rows here.
+- **`ORARI`** (times) and **`PREZZI`** (prices) — arrays used by the "Leggere" drill. `ORARI`
+  items are `{west, kanji, hira, ro}` (front shows western time like `4:00`, flip shows Japanese).
+- **`CUSTOM`** = `{v, blocks[], words[{id:'cw:*', jp, kana, it, ro, block}]}` → the **"Le mie
+  parole"** editor (screen `#cards`, home button `openCards`). Merged in `buildItems()`, included
+  in the Export/Import JSON backup under the `custom` key.
+- Dead code left in place (harmless): `RAW_PHRASES` / AI "phrase of the day" (feature removed from
+  UI), `RAW_KANJI` (kanji deck defined but unused), `LESSONS`.
+
+## 5. The Kotoba app — features (current)
+
+- **Swipe study** (`#study`): flip cards; **swipe right = la so** (`decide('k')`), **swipe left =
+  da ripassare** (`decide('l')`). Keyboard: →/← decide, Space/↑/↓ flip, `m` = mai vista, Backspace
+  = undo. The X/✓ buttons were removed (swipe-only); the bottom action row is **Indietro · Gira ·
+  R** so it's usable one-handed. **"R" toggle** (`btnRomaji`, pref `showRo`) shows/hides the romaji
+  under word/GENKI cards for read-it-yourself practice; the R button is hidden for the kana deck
+  (romaji is the answer there).
+- **Setup / filters** (`#setup`): choose blocks (Parole) / lezioni (GENKI) / **kana groups**, a
+  "gruppo" filter (Da imparare / Nuove / Le so già / Mai viste / Mix), direction, and session
+  length. Counts and the % ring are computed live.
+- **Kana = both scripts together**: in the kana deck the **editing UI stays split** (a
+  Hiragana/Katakana toggle `kkSeg` picks which script's groups you check, `prefs.kkScript`), but
+  **`selection('kana')` combines both scripts' enabled groups** so the study session *and* all the
+  counts treat the selected hiragana + katakana as one pool. Default `kgroups.k` is empty, so a
+  hiragana-only user sees no change.
+- **Writing exercises** (coupled to the enabled hiragana groups `prefs.kgroups.h`):
+  - **"Scrivi in hiragana"** (`#build`, home `openBuild`): tile-building. Bidirectional via
+    `prefs.buildDir`: `r2h` romaji→kana (tap kana tiles) or `h2r` kana→romaji (tap romaji-syllable
+    tiles, uses `KANA_RO` map). Words come from `BUILD_ITEMS` (includes gojūon + dakuten words).
+    Yōon stays draw-only.
+  - **"Disegna gli hiragana"** (`#draw`, home `openDraw`): canvas tracing; auto-includes any
+    enabled hiragana group.
+- **"Leggere"** (`#reading`, home `openReading`): flip-card reading drill with an **Orari / Prezzi**
+  segment and a format toggle (`readFmt`: Rōmaji / かな / 漢字 / Tutti). Emphasizes irregular
+  readings (よじ/しちじ/くじ, さんびゃく/ろっぴゃく/はっぴゃく, せん/さんぜん/はっせん).
+- **"Dizionario"** (`#dict`, home `openDict`): searches all ITEMS by it/jp/kana/romaji substring,
+  with an on-screen **hiragana keyboard** (`buildDictKbd()`).
+- **"Ripasso GENKI"** (`#ripasso`, home `openRipasso`): a grammar "bignami" (`GENKI_REVIEW`),
+  Lezione 1 + Lezione 2.
+- **Elenco** (`#list`) and **Le mie parole** (`#cards`); Export/Import JSON backup.
+- Home section buttons are tinted by section color: **Parole `#2B9FDA`**, **Kana `#FF6F9F`**,
+  **GENKI `#4FA07A`** (`.t-parole` / `.t-kana` / `.t-genki`).
+
+## 6. Deploying changes
+
+1. Edit `kotoba/index.html` (or portfolio files).
+2. `git add` + `git commit` in Italian (with the Co-Authored-By line).
+3. **Wait for the owner's "Pusha"**, then `git push origin main`.
+4. GitHub Pages redeploys in ~1 minute at https://pierpaolos.github.io/kotoba/.
+   **Content changes need no rebuild of anything** — the installed Android app loads the live site.
+
+To verify locally before pushing: serve the repo with any static server
+(`python -m http.server 8731`) and open `http://localhost:8731/kotoba/`. (In the Claude desktop
+browser pane, a `file://` page only renders as a static snapshot — use the http server for
+interactive checks / `javascript_tool`.)
+
+## 7. The "known vocabulary" PDF worksheets
+
+The owner likes custom **printable hiragana reading-practice PDFs** (sentences + short stories +
+mini-comics) built *only* from words he already knows. Recipe that works without extra installs:
+
+- **Scope "words he knows"** = `RAW_WORDS` blocks 1–6 (+ block 7 "Orari" when he says "orari") +
+  all `RAW_GENKI` + the `ORARI` times. Use the **hiragana** field; for hiragana-only output, avoid
+  katakana loanwords (ラーメン, コーヒー, パン, ノート…). Keep grammar to what he has
+  (は/の/か/が/を/も/と, です, これ/それ/あれ・この/その/あの・ここ/そこ/あそこ, numbers, times,
+  い-adjectives). Always include a **Soluzioni** section with rōmaji + Italian.
+- **Build** a styled self-contained HTML (CSS `@page A4`, `print-color-adjust:exact`, JP font
+  stack `"Yu Gothic","Meiryo","MS Gothic"`), draw mini-comics in **HTML/CSS** (panel + bubble divs
+  + small inline-SVG faces). **Convert with headless Edge/Chrome:**
+  `msedge.exe --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="out.pdf" "file:///…/in.html"`.
+  Verify by **Read**-ing the generated PDF (renders pages as images). Deliver with SendUserFile.
+- The first one generated was a 7-page `Kotoba-esercizi-lettura.pdf`.
+
+## 8. Android APK (TWA) — NOT in this repo; must be transferred separately
+
+Kotoba is also published as an **Android APK**: a **TWA (Trusted Web Activity)** that wraps the
+live site and opens **`/kotoba/`**. Because it's a TWA, **content updates need NO APK rebuild** —
+pushing `kotoba/index.html` updates the installed app automatically. Rebuild the APK only to change
+icon / name / package / version.
+
+Lives **outside this repo** on the original Windows machine and **will not transfer by cloning the
+repo** — copy these folders to the new machine if APK work is needed:
+- **`D:\Kotoba-APK`** — the Bubblewrap TWA project (`twa-manifest.json`, `app/build.gradle`, …,
+  the signed `Kotoba-1.0.1.apk`).
+- **`D:\Kotoba-APK\android.keystore`** + **`D:\Kotoba-APK\KEYSTORE-SECRET.txt`** — the signing key
+  and its password. **CRITICAL: never lose these** — they're required for every future update and
+  for the Play Store. (The password is intentionally *not* reproduced here.)
+- **`D:\Android\Sdk`** — a clean Android SDK copy (API 36, build-tools 36.0.0). It was placed on
+  `D:\` on purpose: the Claude desktop sandbox **virtualizes `%LOCALAPPDATA%`**, so an SDK under
+  `…\AppData\Local\Android\Sdk` is invisible to Node/Gradle. Keep anything Gradle must see off
+  `%LOCALAPPDATA%`.
+
+In the repo itself, only **`.well-known/assetlinks.json`** is APK-related — the Digital Asset Links
+file (contains the signing cert SHA-256, which is public) that lets the TWA run full-screen with no
+URL bar. It's domain-level, so `/kotoba/` verifies fine.
+
+Config facts: packageId `io.github.pierpaolos.kotoba`, minSdk 24, `launchUrl`/`startUrl` `/kotoba/`,
+current release **v1.0.1 (versionCode 2)**. Rebuild recipe (PowerShell): set
+`JAVA_HOME`/`ANDROID_HOME`, run `gradlew.bat assembleRelease --no-daemon`, then zipalign + apksigner
+with build-tools 36.0.0 (don't use `bubblewrap build` — launch Gradle directly), bump
+versionCode/versionName for a release. (If you re-clone the APK project, re-read its
+`twa-manifest.json` for the exact current values.)
+
+## 9. Gotchas & history
+
+- `window.history` vs the global `history` var (see §3).
+- The domain root is the **CV/portfolio**, not a photo app — an earlier mistake restored a "Retro
+  Cam" app from a backup branch; the correct portfolio was found at commit `3af1b33` and restored.
+- GENKI card ids must be unique; a duplicate (`あの` in both "Uso comune" and "Lezione 2") was fixed
+  by writing the Lezione-2 demonstratives as `この〜/その〜/あの〜/どの〜`.
+- Page-specific GENKI vocab is standard-GENKI-based; the PDF isn't on disk (see §4).
+
+## 10. What does NOT come with a `git clone` (checklist for the new account)
+
+- This `CLAUDE.md` (it's committed, so it **does** come along — it carries the knowledge the old
+  account's `~/.claude` memory held).
+- **Not** included: the APK project `D:\Kotoba-APK`, the keystore + its password file, the SDK copy
+  `D:\Android\Sdk` (see §8) — copy manually if you'll touch the Android app.
+- **Not** included: the original chats' transcripts (they live under the old account's
+  `~/.claude/projects/…`). This file is the distilled substitute; optionally copy those transcripts
+  too if you want the raw history.
+- Re-create local verification tooling as needed (static server; headless Edge/Chrome for PDFs).
