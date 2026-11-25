@@ -122,6 +122,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
 #readFmtSeg{margin-top:8px}
 #readFmtSeg button{font-size:13px}
 .note{font-size:12.5px;color:var(--muted);line-height:1.5;margin:0;padding-inline:4px}
+.story-box{background:var(--surface);border-radius:22px;box-shadow:var(--shadow);padding:18px 18px 16px;margin-top:10px}
+.story-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.story-top b{font-size:21px}
+.story-top span{font-size:13px;color:var(--muted);font-weight:600}
+.story-text{font-size:25px;line-height:2;margin:0;font-weight:500}
+.story-reveal{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.story-it{font-size:15px;line-height:1.55;margin:0 0 8px}
+.story-ro{font-size:13px;line-height:1.5;margin:0;color:var(--muted)}
 
 /* ---------- setup ---------- */
 .label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 -8px 4px}
@@ -448,6 +456,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5l3.2 2"/></svg></span>
       <span><b>Leggere orari e prezzi</b><span>Allena la lettura veloce di 時 e 円</span></span>
     </button>
+    <button class="row-btn t-genki" id="openStories">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-1.6-1-3.9-1.5-6-1.5S2 6 2 6v12s1.9-.5 4-.5 4.4.5 6 1.5c1.6-1 3.9-1.5 6-1.5s4 .5 4 .5V6s-1.9-.5-4-.5-4.4.5-6 1.5z"/><path d="M12 7v12"/></svg></span>
+      <span><b>Storie in hiragana</b><span>20 storielle brevi da leggere, solo hiragana</span></span>
+    </button>
     <button class="row-btn t-parole" id="openCards">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
       <span><b>Le mie parole</b><span>Crea gruppi e aggiungi le tue parole</span></span>
@@ -656,6 +668,30 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
       <button class="tool" id="readNext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Avanti</button>
     </div>
     <p class="note">Le letture irregolari (4時 yoji, 9時 kuji; 300 さんびゃく, 600 ろっぴゃく, 1000 せん…) sono quelle che fanno inciampare: ripetile finché diventano automatiche.</p>
+  </section>
+
+  <!-- STORIE -->
+  <section class="screen" id="stories" hidden>
+    <div class="bar">
+      <button class="icon-btn" id="storyBack" aria-label="Indietro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1>Storie</h1>
+      <span class="hb-count" id="storyScore"></span>
+    </div>
+    <p class="hello" id="storyHint">Leggi la storia ad alta voce, poi mostra la traduzione per controllare.</p>
+    <div class="story-box">
+      <div class="story-top"><b class="jp" id="storyTitle">—</b><span id="storyTitleIt"></span></div>
+      <p class="jp story-text" id="storyText">—</p>
+      <div class="story-reveal" id="storyReveal" hidden>
+        <p class="story-it" id="storyIt"></p>
+        <p class="story-ro" id="storyRo"></p>
+      </div>
+    </div>
+    <div class="tools" style="margin-top:12px">
+      <button class="tool" id="storyPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Indietro</button>
+      <button class="tool" id="storyNext">Avanti<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button class="tool" id="storyRevealBtn" style="grid-column:1/-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Mostra traduzione</button>
+    </div>
+    <p class="note">Le storie usano solo le parole dei blocchi Parole e delle lezioni GENKI che stai studiando. Prova a leggerle senza romaji!</p>
   </section>
 
   <!-- DIZIONARIO -->
@@ -1836,7 +1872,7 @@ $('themeBtn').onclick=()=>{
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ()=>{ if(themeMode==='auto') applyTheme(); });
 
 /* ================= NAV ================= */
-const screens=['home','setup','study','done','list','cards','ripasso','build','draw','reading','dict'];
+const screens=['home','setup','study','done','list','cards','ripasso','build','draw','reading','stories','dict'];
 let current='home', navDepth=0;
 function _show(name){ screens.forEach(s=>$(s).hidden = s!==name); current=name; window.scrollTo(0,0); }
 function renderFor(name){
@@ -1849,6 +1885,7 @@ function renderFor(name){
   else if(name==='draw'){ if(draw) renderDraw(); }
   else if(name==='reading'){ if(reading) renderReading(); }
   else if(name==='dict') renderDict();
+  else if(name==='stories') renderStory();
 }
 // Tasto "Indietro" (Android/browser): naviga tra le schermate invece di uscire dall'app.
 function show(name){
@@ -2815,6 +2852,108 @@ $('readFmtSeg').addEventListener('click',e=>{ const b=e.target.closest('button[d
 $('readCard').onclick=()=>{ if(!reading) return; reading.revealed=!reading.revealed; renderReading(); };
 $('readReveal').onclick=()=>{ if(!reading) return; reading.revealed=!reading.revealed; renderReading(); };
 $('readNext').onclick=()=>{ if(!reading) return; reading.i++; showReading(); };
+
+/* ---------- storie (lettura in hiragana) ---------- */
+const STORIES = [
+  {t:`わたしの いちにち`, it:`La mia giornata`,
+   jp:`まいにち あさ ろくじに おきます。あさごはんは ごはんと みそしるです。そして だいがくへ いきます。よる、うちで ほんを よみます。じゅうじはんに ねます。`,
+   tr:`Ogni giorno mi sveglio alle 6 del mattino. La colazione è riso e zuppa di miso. Poi vado all'università. La sera, a casa, leggo un libro. Vado a dormire alle 10 e mezza.`,
+   ro:`Mainichi asa roku-ji ni okimasu. Asagohan wa gohan to misoshiru desu. Soshite daigaku e ikimasu. Yoru, uchi de hon o yomimasu. Juu-ji han ni nemasu.`},
+  {t:`わたしの かぞく`, it:`La mia famiglia`,
+   jp:`かぞくは よにんです。ちちは かいしゃいんです。ははは いしゃです。いもうとは こうこうせいです。いぬも います。なまえは はなです。はなは とても かわいいです。`,
+   tr:`La mia famiglia è di quattro persone. Mio padre è un impiegato. Mia madre è medico. Mia sorella minore è al liceo. C'è anche un cane. Si chiama Hana. Hana è molto carina.`,
+   ro:`Kazoku wa yonin desu. Chichi wa kaishain desu. Haha wa isha desu. Imooto wa kookoosee desu. Inu mo imasu. Namae wa Hana desu. Hana wa totemo kawaii desu.`},
+  {t:`しゅうまつ`, it:`Il weekend`,
+   jp:`きょうは どようびです。てんきは はれです。ともだちと こうえんへ いきます。こうえんで さんぽします。そして きっさてんで おちゃを のみます。とても たのしいです！`,
+   tr:`Oggi è sabato. Il tempo è sereno. Vado al parco con un amico. Passeggiamo nel parco. Poi, al caffè, beviamo il tè. È molto divertente!`,
+   ro:`Kyoo wa doyoobi desu. Tenki wa hare desu. Tomodachi to kooen e ikimasu. Kooen de sanpo shimasu. Soshite kissaten de ocha o nomimasu. Totemo tanoshii desu!`},
+  {t:`あめの ひ`, it:`Un giorno di pioggia`,
+   jp:`きょうは あめです。だから かさを もちます。でんしゃで がっこうへ いきます。でんしゃは すこし おそいです。でも だいじょうぶです。`,
+   tr:`Oggi piove. Perciò prendo l'ombrello. Vado a scuola in treno. Il treno è un po' in ritardo. Ma va tutto bene.`,
+   ro:`Kyoo wa ame desu. Dakara kasa o mochimasu. Densha de gakkoo e ikimasu. Densha wa sukoshi osoi desu. Demo daijoobu desu.`},
+  {t:`おひるごはん`, it:`Il pranzo`,
+   jp:`おひるは ともだちと きっさてんへ いきます。わたしは すしを たべます。ともだちは うどんを たべます。すしは とても おいしいです。ぜんぶで せんえんでした。`,
+   tr:`A pranzo vado al caffè con un amico. Io mangio sushi. Il mio amico mangia udon. Il sushi è molto buono. In tutto erano 1000 yen.`,
+   ro:`Ohiru wa tomodachi to kissaten e ikimasu. Watashi wa sushi o tabemasu. Tomodachi wa udon o tabemasu. Sushi wa totemo oishii desu. Zenbu de sen'en deshita.`},
+  {t:`かいもの`, it:`Lo shopping`,
+   jp:`きょうは ともだちと かいものを します。わたしは あたらしい ぼうしが ほしいです。この あかい ぼうしは かわいいです。でも たかいです。だから かいません。`,
+   tr:`Oggi faccio shopping con un amico. Voglio un cappello nuovo. Questo cappello rosso è carino. Ma è caro. Perciò non lo compro.`,
+   ro:`Kyoo wa tomodachi to kaimono o shimasu. Watashi wa atarashii booshi ga hoshii desu. Kono akai booshi wa kawaii desu. Demo takai desu. Dakara kaimasen.`},
+  {t:`にほんごの べんきょう`, it:`Lo studio del giapponese`,
+   jp:`まいにち にほんごを べんきょうします。かんじは むずかしいです。でも ひらがなは かんたんです。せんせいは とても やさしいです。だから にほんごは たのしいです。`,
+   tr:`Ogni giorno studio giapponese. I kanji sono difficili. Ma gli hiragana sono facili. L'insegnante è molto gentile. Perciò il giapponese è divertente.`,
+   ro:`Mainichi nihongo o benkyoo shimasu. Kanji wa muzukashii desu. Demo hiragana wa kantan desu. Sensee wa totemo yasashii desu. Dakara nihongo wa tanoshii desu.`},
+  {t:`ねこと いぬ`, it:`Il gatto e il cane`,
+   jp:`うちに ねこと いぬが います。ねこは たま、いぬは しろです。ねこは ちいさいです。いぬは おおきいです。まいにち いっしょに あそびます。とても にぎやかです。`,
+   tr:`A casa ho un gatto e un cane. Il gatto è Tama, il cane è Shiro. Il gatto è piccolo. Il cane è grande. Ogni giorno giocano insieme. È molto vivace.`,
+   ro:`Uchi ni neko to inu ga imasu. Neko wa Tama, inu wa Shiro desu. Neko wa chiisai desu. Inu wa ookii desu. Mainichi issho ni asobimasu. Totemo nigiyaka desu.`},
+  {t:`あさ`, it:`La mattina`,
+   jp:`あさ ろくじに おきます。かおを あらいます。そして あさごはんを たべます。おちゃを のみます。「いってきます！」`,
+   tr:`La mattina mi sveglio alle 6. Mi lavo la faccia. Poi faccio colazione. Bevo il tè. "Esco!"`,
+   ro:`Asa roku-ji ni okimasu. Kao o araimasu. Soshite asagohan o tabemasu. Ocha o nomimasu. "Ittekimasu!"`},
+  {t:`でんしゃ`, it:`Il treno`,
+   jp:`えきで でんしゃを まちます。でんしゃは はちじです。でも きょうは すこし おそいです。ひとが おおいです。わたしは ほんを よみます。`,
+   tr:`Aspetto il treno in stazione. Il treno è alle 8. Ma oggi è un po' in ritardo. C'è molta gente. Io leggo un libro.`,
+   ro:`Eki de densha o machimasu. Densha wa hachi-ji desu. Demo kyoo wa sukoshi osoi desu. Hito ga ooi desu. Watashi wa hon o yomimasu.`},
+  {t:`たんじょうび`, it:`Il compleanno`,
+   jp:`きょうは わたしの たんじょうびです。ともだちが うちに きます。いっしょに ごはんを たべます。そして うたを うたいます。とても うれしいです！`,
+   tr:`Oggi è il mio compleanno. Gli amici vengono a casa mia. Mangiamo insieme. Poi cantiamo. Sono molto felice!`,
+   ro:`Kyoo wa watashi no tanjoobi desu. Tomodachi ga uchi ni kimasu. Issho ni gohan o tabemasu. Soshite uta o utaimasu. Totemo ureshii desu!`},
+  {t:`なつやすみ`, it:`Le vacanze estive`,
+   jp:`なつは とても あついです。なつやすみに かぞくと うみへ いきます。うみで およぎます。さかなも たべます。たのしい なつです！`,
+   tr:`L'estate è molto calda. Durante le vacanze estive vado al mare con la famiglia. Nuotiamo nel mare. Mangiamo anche il pesce. Che estate divertente!`,
+   ro:`Natsu wa totemo atsui desu. Natsuyasumi ni kazoku to umi e ikimasu. Umi de oyogimasu. Sakana mo tabemasu. Tanoshii natsu desu!`},
+  {t:`ふゆ`, it:`L'inverno`,
+   jp:`ふゆは とても さむいです。きょうは ゆきです。そとで こどもが あそびます。わたしは うちで あたたかい おちゃを のみます。`,
+   tr:`L'inverno è molto freddo. Oggi nevica. Fuori i bambini giocano. Io, a casa, bevo un tè caldo.`,
+   ro:`Fuyu wa totemo samui desu. Kyoo wa yuki desu. Soto de kodomo ga asobimasu. Watashi wa uchi de atatakai ocha o nomimasu.`},
+  {t:`あたまが いたい`, it:`Mi fa male la testa`,
+   jp:`きょうは あたまが いたいです。ねつも あります。だから びょういんへ いきます。くすりを かいます。あした うちで やすみます。`,
+   tr:`Oggi mi fa male la testa. Ho anche la febbre. Perciò vado all'ospedale. Compro la medicina. Domani riposo a casa.`,
+   ro:`Kyoo wa atama ga itai desu. Netsu mo arimasu. Dakara byooin e ikimasu. Kusuri o kaimasu. Ashita uchi de yasumimasu.`},
+  {t:`としょかんで`, it:`In biblioteca`,
+   jp:`としょかんは とても しずかです。わたしは ここで にほんごを べんきょうします。ほんを よみます。そして かんじを かきます。むずかしいです。でも おもしろいです。`,
+   tr:`La biblioteca è molto tranquilla. Qui studio giapponese. Leggo libri. Poi scrivo i kanji. È difficile. Ma è interessante.`,
+   ro:`Toshokan wa totemo shizuka desu. Watashi wa koko de nihongo o benkyoo shimasu. Hon o yomimasu. Soshite kanji o kakimasu. Muzukashii desu. Demo omoshiroi desu.`},
+  {t:`ともだちの いえ`, it:`A casa dell'amico`,
+   jp:`きょう ともだちの いえへ いきます。いえは えきの となりです。ともだちの いえは おおきいです。いっしょに えいがを みます。そして ばんごはんを たべます。`,
+   tr:`Oggi vado a casa di un amico. La casa è accanto alla stazione. La casa del mio amico è grande. Guardiamo un film insieme. Poi ceniamo.`,
+   ro:`Kyoo tomodachi no ie e ikimasu. Ie wa eki no tonari desu. Tomodachi no ie wa ookii desu. Issho ni eiga o mimasu. Soshite bangohan o tabemasu.`},
+  {t:`でんわ`, it:`La telefonata`,
+   jp:`よる、ともだちに でんわを します。「もしもし、こんばんは。」「あした いっしょに えいがを みますか。」「はい、いいです！」`,
+   tr:`La sera telefono a un amico. "Pronto, buonasera." "Domani guardiamo un film insieme?" "Sì, va bene!"`,
+   ro:`Yoru, tomodachi ni denwa o shimasu. "Moshi moshi, konbanwa." "Ashita issho ni eiga o mimasu ka." "Hai, ii desu!"`},
+  {t:`あたらしい くつ`, it:`Le scarpe nuove`,
+   jp:`きのう あたらしい くつを かいました。くろい くつです。とても かっこいいです。でも すこし ちいさいです。だから あした みせへ いきます。`,
+   tr:`Ieri ho comprato delle scarpe nuove. Sono scarpe nere. Sono molto fighe. Ma sono un po' piccole. Perciò domani vado al negozio.`,
+   ro:`Kinoo atarashii kutsu o kaimashita. Kuroi kutsu desu. Totemo kakkoii desu. Demo sukoshi chiisai desu. Dakara ashita mise e ikimasu.`},
+  {t:`おんがくが すき`, it:`Mi piace la musica`,
+   jp:`わたしは おんがくが だいすきです。まいにち うたを ききます。ときどき うたを うたいます。でも へたです。でも たのしいです！`,
+   tr:`Mi piace moltissimo la musica. Ogni giorno ascolto canzoni. A volte canto. Però sono scarso. Ma è divertente!`,
+   ro:`Watashi wa ongaku ga daisuki desu. Mainichi uta o kikimasu. Tokidoki uta o utaimasu. Demo heta desu. Demo tanoshii desu!`},
+  {t:`いい てんき`, it:`Bel tempo`,
+   jp:`きょうは いい てんきです。あたたかいです。だから こうえんへ さんぽに いきます。こうえんは にぎやかです。こどもが あそびます。とても きれいです。`,
+   tr:`Oggi c'è bel tempo. È tiepido. Perciò vado a fare una passeggiata al parco. Il parco è animato. I bambini giocano. È molto bello.`,
+   ro:`Kyoo wa ii tenki desu. Atatakai desu. Dakara kooen e sanpo ni ikimasu. Kooen wa nigiyaka desu. Kodomo ga asobimasu. Totemo kirei desu.`},
+];
+let story={i:0, revealed:false};
+function renderStory(){
+  const s=STORIES[story.i]; if(!s) return;
+  $('storyTitle').textContent=s.t;
+  $('storyTitleIt').textContent=s.it;
+  $('storyText').textContent=s.jp;
+  $('storyIt').textContent=s.tr;
+  $('storyRo').textContent=s.ro;
+  $('storyReveal').hidden=!story.revealed;
+  $('storyRevealBtn').lastChild.textContent = story.revealed?'Nascondi traduzione':'Mostra traduzione';
+  $('storyScore').textContent=`${story.i+1} / ${STORIES.length}`;
+}
+function goStory(i){ story.i=(i+STORIES.length)%STORIES.length; story.revealed=false; renderStory(); }
+$('openStories').onclick=()=>{ show('stories'); renderStory(); };
+$('storyBack').onclick=()=>{ show('home'); };
+$('storyPrev').onclick=()=>goStory(story.i-1);
+$('storyNext').onclick=()=>goStory(story.i+1);
+$('storyRevealBtn').onclick=()=>{ story.revealed=!story.revealed; renderStory(); };
 
 /* ---------- dizionario (ricerca significato) ---------- */
 function dictSrc(x){ return x.custom?'Le mie parole': x.d==='w'?'Parole': x.d==='g'?'GENKI': x.d==='h'?'Hiragana': x.d==='k'?'Katakana':''; }

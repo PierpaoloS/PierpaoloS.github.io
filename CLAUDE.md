@@ -54,7 +54,7 @@ serves them directly. `.nojekyll` is present so Pages serves files as-is.
   History API must always be called as **`window.history`**, never bare `history`.
   Current screens:
   ```
-  ['home','setup','study','done','list','cards','ripasso','build','draw','reading','dict']
+  ['home','setup','study','done','list','cards','ripasso','build','draw','reading','stories','dict']
   ```
 - **Decks** (`prefs.deck`): `'w'` = Parole/words, `'kk'` = Kana, `'g'` = GENKI.
   `activeDeck()` maps → `'w'` / `'kana'` / `'g'`. Kana items are tagged `d:'h'` (hiragana) or
@@ -127,6 +127,13 @@ Content is authored as **raw template strings** parsed by `buildItems()`:
 - **"Leggere"** (`#reading`, home `openReading`): flip-card reading drill with an **Orari / Prezzi**
   segment and a format toggle (`readFmt`: Rōmaji / かな / 漢字 / Tutti). Emphasizes irregular
   readings (よじ/しちじ/くじ, さんびゃく/ろっぴゃく/はっぴゃく, せん/さんぜん/はっせん).
+- **"Storie in hiragana"** (`#stories`, home `openStories`): a reading-practice reader — a
+  **`const STORIES`** array of 20 short stories, each `{t, it, jp, tr, ro}` (title, title-IT,
+  hiragana story, Italian translation, romaji). The `jp` is **hiragana-only** (no kanji/katakana —
+  there's a test for this), built from the owner's known vocab (Parole + GENKI, simple
+  です/ます grammar). UI: prev/next through the 20, a "Mostra traduzione" reveal that shows
+  `tr` + `ro`. To add more, append objects to `STORIES`. This is the in-app analogue of the §7 PDF
+  worksheets.
 - **"Dizionario"** (`#dict`, home `openDict`): searches all ITEMS by it/jp/kana/romaji substring,
   with an on-screen **hiragana keyboard** (`buildDictKbd()`).
 - **"Ripasso GENKI"** (`#ripasso`, home `openRipasso`): a grammar "bignami" (`GENKI_REVIEW`),
