@@ -69,6 +69,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
 .icon-btn{width:44px;height:44px;border-radius:50%;background:var(--surface);display:inline-flex;align-items:center;justify-content:center;box-shadow:var(--shadow);flex:none}
 .icon-btn svg{width:22px;height:22px;display:block}
 .icon-btn:disabled{opacity:.35;cursor:default}
+.lang-btn{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.02em}
 
 .hello{font-family:var(--display);font-size:30px;font-weight:600;line-height:1.1;margin:4px 0 0;text-wrap:balance}
 .hello small{display:block;font-family:var(--body);font-size:15px;font-weight:600;color:var(--muted);margin-top:6px}
@@ -418,6 +419,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
     <div class="bar">
       <span class="logo">ことば</span>
       <h1>Kotoba Swipe</h1>
+      <button class="icon-btn lang-btn" id="langBtn" aria-label="Lingua">IT</button>
       <button class="icon-btn" id="themeBtn" aria-label="Tema"></button>
     </div>
     <p class="hello"><span class="jp">おかえり！</span> Cosa ripassiamo oggi?
@@ -1834,6 +1836,101 @@ if(prefs.writeScript!=='h' && prefs.writeScript!=='k') prefs.writeScript='h';
 if(prefs.lang!=='it' && prefs.lang!=='en') prefs.lang='it';
 if(!prefs.kkStartV1){ if(!prefs.kgroups.k.length) prefs.kgroups.k=['a','ka','sa','ta']; prefs.kkStartV1=1; }
 const savePrefs=()=>{ try{localStorage.setItem(PREF_KEY,JSON.stringify(prefs));}catch(e){} };
+/* ================= I18N (Italiano / English) ================= */
+const TR = {};
+function L(s){ return (prefs.lang==='en' && s!=null && TR[s]!=null) ? TR[s] : s; }
+/* --- significati parole + GENKI --- */
+Object.assign(TR, {
+"ciao / buongiorno":"hello / good afternoon","buongiorno (mattina)":"good morning","buonasera":"good evening","arrivederci":"goodbye","buonanotte":"good night","grazie mille":"thank you very much","mi scusi":"excuse me","scusa, mi dispiace":"sorry, I apologize","sì":"yes","no":"no","per favore":"please","ciao, a dopo":"bye, see you later","a domani":"see you tomorrow","acqua":"water","tè":"tea","riso cotto, pasto":"cooked rice, meal","sushi":"sushi","ramen":"ramen","udon":"udon","tempura":"tempura","pesce":"fish","carne":"meat","verdura":"vegetables","uovo":"egg","pane":"bread","latte":"milk","caffè":"coffee","succo":"juice","io":"I","tu":"you","giapponese (persona)":"Japanese (person)","italiano (persona)":"Italian (person)","Giappone":"Japan","Italia":"Italy","buon appetito (prima di mangiare)":"enjoy your meal (before eating)","grazie per il pasto":"thanks for the meal","benvenuto (nei negozi)":"welcome (in shops)","prego, tieni":"here you go","birra":"beer","sake, alcol":"sake, alcohol","torta":"cake","gelato":"ice cream","cioccolato":"chocolate","curry":"curry","insalata":"salad","zuppa":"soup","zuppa di miso":"miso soup","onigiri":"rice ball (onigiri)","bentō":"bento box","colazione":"breakfast","pranzo":"lunch","cena":"dinner","buono, gustoso":"good, tasty","dolce":"sweet","piccante":"spicy","menù":"menu","ristorante":"restaurant","bacchette":"chopsticks","pizza":"pizza","pasta":"pasta","frutta":"fruit","mela":"apple","mandarino":"mandarin orange","banana":"banana","fragola":"strawberry","uno":"one","due":"two","tre":"three","quattro":"four","cinque":"five","sei":"six","sette":"seven","otto":"eight","nove":"nine","dieci":"ten","cento":"hundred","mille":"thousand","diecimila":"ten thousand","yen":"yen","soldi":"money","quanto costa?":"how much is it?","caro, alto":"expensive, tall","economico":"cheap","uno (oggetto)":"one (object)","due (oggetti)":"two (objects)","tre (oggetti)":"three (objects)","quanti?":"how many?","una persona, da solo":"one person, alone","due persone":"two people","tutto":"everything","questo":"this","codesto":"that (near you)","quello":"that","quale?":"which?","piacere di conoscerti":"nice to meet you","piacere / conto su di te":"nice to meet you / I'm counting on you","come stai?":"how are you?","in forma, energico":"well, energetic","va bene, tutto ok":"it's fine, all ok","è vero, già":"that's true, right","pronto (al telefono)":"hello (on the phone)","congratulazioni":"congratulations","lui":"he","lei, fidanzata":"she, girlfriend","persona":"person","amico":"friend","studente":"student","insegnante":"teacher","famiglia":"family","mio padre":"my father","mia madre":"my mother","padre (di altri)":"father (someone else's)","madre (di altri)":"mother (someone else's)","mio fratello maggiore":"my older brother","mia sorella maggiore":"my older sister","fratello minore":"younger brother","sorella minore":"younger sister","fratello maggiore (di altri)":"older brother (someone else's)","sorella maggiore (di altri)":"older sister (someone else's)","bambino":"child","uomo":"man","donna":"woman","ragazzo, bambino":"boy","ragazza, bambina":"girl","neonato":"baby","mio marito":"my husband","mia moglie":"my wife","mio nonno":"my grandfather","mia nonna":"my grandmother","nonno, anziano":"grandfather, elderly man","nonna, anziana":"grandmother, elderly woman","nome":"name","cane":"dog","gatto":"cat","stazione":"station","scuola":"school","università":"university","azienda, ufficio":"company, office","casa":"house","stanza":"room","bagno (WC)":"toilet (WC)","negozio":"shop","minimarket (konbini)":"convenience store (konbini)","supermercato":"supermarket","grande magazzino":"department store","banca":"bank","ospedale":"hospital","ufficio postale":"post office","biblioteca":"library","parco":"park","hotel":"hotel","aeroporto":"airport","caffetteria":"coffee shop","bar, caffè":"café","cinema":"cinema","museo d'arte":"art museum","tempio buddista":"Buddhist temple","santuario shintoista":"Shinto shrine","città, quartiere":"town, neighborhood","paese, nazione":"country, nation","Tokyo":"Tokyo","Kyoto":"Kyoto","Osaka":"Osaka","montagna":"mountain","fiume":"river","mare":"sea","strada":"street","qui":"here","lì (vicino a te)":"there (near you)","laggiù":"over there","dove?":"where?","treno":"train","metropolitana":"subway","shinkansen":"bullet train (shinkansen)","autobus":"bus","taxi":"taxi","auto":"car","bicicletta":"bicycle","aereo":"airplane","biglietto":"ticket","uscita":"exit","entrata":"entrance","salire (su un mezzo)":"to get on (a vehicle)","scendere":"to get off","mappa":"map","destra":"right","sinistra":"left","dritto":"straight ahead","vicino":"near","lontano":"far","est":"east","ovest":"west","sud":"south","nord":"north","sopra":"above","sotto":"below","dentro":"inside","fuori":"outside","accanto":"next to","dietro":"behind","adesso":"now","ora (es. 3時)":"o'clock (e.g. 3時)","minuti":"minutes","e mezza":"half past","che ore sono?":"what time is it?","di mattina (a.m.)":"in the morning (a.m.)","di pomeriggio (p.m.)":"in the afternoon (p.m.)","mattina":"morning","mezzogiorno":"noon","sera, notte":"evening, night","oggi":"today","domani":"tomorrow","ieri":"yesterday","ogni giorno":"every day","questa settimana":"this week","la settimana prossima":"next week","la settimana scorsa":"last week","quest'anno":"this year","l'anno prossimo":"next year","l'anno scorso":"last year","fine settimana":"weekend","tempo, ore":"time, hours","quando?":"when?","presto":"early","tardi, lento":"late, slow","dopo, più tardi":"later","prima, davanti":"before, in front","ancora (non)":"(not) yet","già":"already","lunedì":"Monday","martedì":"Tuesday","mercoledì":"Wednesday","giovedì":"Thursday","venerdì":"Friday","sabato":"Saturday","domenica":"Sunday","che giorno della settimana?":"which day of the week?","gennaio":"January","aprile":"April","luglio":"July","settembre":"September","compleanno":"birthday","primavera":"spring","estate":"summer","autunno":"autumn","inverno":"winter","vacanza, giorno libero":"holiday, day off","tempo (meteo)":"weather","pioggia":"rain","neve":"snow","sereno":"clear (sky)","nuvoloso":"cloudy","vento":"wind","caldo (clima)":"hot (weather)","freddo (clima)":"cold (weather)","tiepido":"warm","fresco":"cool","ombrello":"umbrella","libro":"book","scrivania":"desk","sedia":"chair","tavolo":"table","letto":"bed","televisione":"television","telefono":"telephone","smartphone":"smartphone","computer":"computer","macchina fotografica":"camera","borsa":"bag","portafoglio":"wallet","chiave":"key","orologio":"watch, clock","finestra":"window","porta":"door","bagno (vasca)":"bath (tub)","cucina (stanza)":"kitchen (room)","rivista":"magazine","giornale":"newspaper","foto":"photo","lettera":"letter","penna":"pen","matita":"pencil","quaderno":"notebook","rosso":"red","blu":"blue","bianco":"white","nero":"black","giallo":"yellow","verde":"green","marrone":"brown","rosa":"pink","mangiare":"to eat","bere":"to drink","andare":"to go","venire":"to come","tornare (a casa)":"to go back (home)","guardare, vedere":"to look, to see","ascoltare, chiedere":"to listen, to ask","parlare":"to speak","leggere":"to read","scrivere":"to write","comprare":"to buy","fare":"to do","esserci (cose)":"to be / there is (things)","esserci (persone, animali)":"to be / there is (people, animals)","capire":"to understand","dormire":"to sleep","svegliarsi":"to wake up","studiare":"to study","lavorare":"to work","riposare":"to rest","aspettare":"to wait","incontrare":"to meet","giocare, uscire":"to play, to hang out","nuotare":"to swim","correre":"to run","camminare":"to walk","fare, preparare":"to make, to prepare","usare":"to use","tenere, avere":"to hold, to have","abitare":"to live (reside)","conoscere":"to know","entrare":"to enter","uscire":"to go out","aprire":"to open","chiudere":"to close","insegnare":"to teach","lavare":"to wash","indossare (sopra)":"to wear (upper body)","cantare":"to sing","scattare (foto)":"to take (photos)","iniziare":"to begin","finire":"to end","grande":"big","piccolo":"small","nuovo":"new","vecchio (cose)":"old (things)","buono, bello":"good, nice","cattivo":"bad","divertente":"fun","interessante, buffo":"interesting, funny","difficile":"difficult","facile":"easy","impegnato":"busy","libero (di tempo)":"free (time)","tranquillo":"quiet","vivace, animato":"lively","bello, pulito":"pretty, clean","carino":"cute","figo":"cool","famoso":"famous","che piace":"liked","che non piace":"disliked","bravo":"skilled","scarso":"unskilled","comodo, pratico":"convenient, handy","gentile":"kind","lungo":"long","corto":"short","molti":"many","pochi":"few","spazioso":"spacious","stretto":"narrow","pesante":"heavy","leggero":"light","assonnato":"sleepy","felice":"happy","triste":"sad","volere (una cosa)":"to want (a thing)","hobby":"hobby","musica":"music","film":"movie","canzone":"song","videogioco":"video game","sport":"sport","calcio":"soccer","tennis":"tennis","baseball":"baseball","viaggio":"trip","cucina (cucinare)":"cooking","anime":"anime","manga":"manga","chitarra":"guitar","pianoforte":"piano","passeggiata":"walk, stroll","festa":"party","vestiti":"clothes","camicia":"shirt","maglietta":"t-shirt","pantaloni":"trousers","gonna":"skirt","scarpe":"shoes","cappello":"hat","occhiali":"glasses","cappotto":"coat","maglione":"sweater","shopping, spesa":"shopping","souvenir":"souvenir","taglia":"size","corpo":"body","testa":"head","faccia":"face","occhio":"eye","orecchio":"ear","bocca":"mouth","naso":"nose","dente":"tooth","mano":"hand","piede, gamba":"foot, leg","pancia":"belly","fa male":"it hurts","raffreddore":"cold (illness)","medicina":"medicine","febbre":"fever","lavoro":"work, job","impiegato":"office worker","medico":"doctor","commesso":"shop clerk","lezione":"class, lesson","compiti":"homework","verifica, test":"test","lingua giapponese":"Japanese (language)","inglese":"English","italiano (lingua)":"Italian (language)","parola":"word","domanda":"question","riunione":"meeting","cosa?":"what?","chi?":"who?","come?":"how?","perché?":"why?","molto":"very","un po'":"a little","un pochino":"a little bit","spesso, bene":"often, well","sempre":"always","a volte":"sometimes","insieme":"together","però":"but","e poi":"and then","quindi":"so, therefore","famoso (na-agg.)":"famous (na-adj.)","volume (di un'opera)":"volume (of a work)","figure (statuetta da collezione)":"figure (collectible)","preferito (na-agg.)":"favorite (na-adj.)","buono, delizioso":"good, delicious","lavoratore da remoto":"remote worker","studente, allievo":"student, pupil","uscire, andare in giro":"to go out, to get around","biglietto (del treno)":"ticket (train)","da, a partire da (particella)":"from, starting from (particle)","ho chiesto (un favore)":"I asked (for a favor)","sereno, bel tempo":"clear, good weather","allora, dunque":"so, well then","parlare (parlo)":"to speak (I speak)","e (elenco: ～や～)":"and (listing: ～や～)","potere, riuscire (posso)":"to be able to (I can)","sacchetto, busta":"bag, pouch","prendere appunti":"to take notes","sapore, gusto":"flavor, taste","pomodoro":"tomato","studio":"study","spaventoso, che fa paura":"scary","cucina, piatto":"cuisine, dish","o, oppure; particella interrogativa":"or; question particle","bevanda":"drink","ciliegia":"cherry","ehm... (prima di parlare)":"um... (before speaking)","esatto, è così":"exactly, that's right","ah, davvero? / capisco":"oh, really? / I see","numero":"number","che cosa?":"what?","Regno Unito":"United Kingdom","Australia":"Australia","Corea":"Korea","Canada":"Canada","Cina":"China","India":"India","Egitto":"Egypt","Filippine":"Philippines","studi asiatici":"Asian studies","economia":"economics","ingegneria":"engineering","relazioni internazionali":"international relations","informatica / computer":"computer science","politica":"politics","biologia":"biology","economia aziendale":"business","letteratura":"literature","storia":"history","infermiere/a":"nurse","studente di liceo":"high school student","casalingo/a":"homemaker","dottorando":"graduate student","avvocato":"lawyer","madre":"mother","padre":"father","sorella maggiore":"older sister","fratello maggiore":"older brother","Sono uno studente.":"I am a student.","È giapponese.":"It's Japanese.","La mia materia è il giapponese.":"My major is Japanese.","Io sono Sora Kim.":"I am Sora Kim.","Il signor Yamashita è un insegnante.":"Mr. Yamashita is a teacher.","Mary è americana.":"Mary is American.","Sei uno studente internazionale?":"Are you an international student?","Qual è la tua materia?":"What is your major?","Che ore sono adesso?":"What time is it now?","Quanti anni hai?":"How old are you?","A che anno sei (all'università)?":"What year are you (at university)?","Qual è il tuo numero di telefono?":"What is your phone number?","inglese (lingua)":"English (language)","le nove (ora)":"nine o'clock","il numero di telefono di Takeshi":"Takeshi's phone number","un professore universitario":"a university professor","uno studente di giapponese":"a student of Japanese","un'università in Giappone":"a university in Japan","La madre di Takeshi è un'insegnante di liceo.":"Takeshi's mother is a high school teacher.","più lentamente (per favore)":"more slowly (please)","ehm... / scusa (per interrompere chi parla)":"um... / excuse me (to interrupt)","non capisco":"I don't understand","che figo! / fantastico":"cool! / amazing","già, è vero, in effetti (cortese)":"yes, that's true, indeed (polite)","già, fammi pensare... (informale)":"yeah, let me think... (casual)","va bene, tutto ok, nessun problema":"it's fine, all ok, no problem","prego (risposta a \"grazie\")":"you're welcome (reply to \"thank you\")","per favore / la prego":"please","buongiorno (solo al mattino)":"good morning (morning only)","grazie (uscendo da negozi/ristoranti)":"thank you (leaving shops/restaurants)","grazie davvero (più caloroso)":"thank you very much (warmer)","sapere / conoscere":"to know","voglio mangiare (-tai = volere, come iki-tai)":"I want to eat (-tai = to want, like iki-tai)","è tutto buono!":"it's all delicious!","vuole sedersi?":"would you like to sit?","dove pago?":"where do I pay?","posso pagare con la carta?":"can I pay by card?","contanti":"cash","carta (di pagamento)":"card (payment)","che piano è?":"what floor is it?","il cestino è al piano terra":"the bin is on the ground floor","bagno / toilette":"restroom","posso? / va bene adesso?":"may I? / is it ok now?","permesso (per passare)":"excuse me (to pass)","possiamo fare una foto insieme?":"can we take a photo together?","questo vestito è molto bello":"this dress is very nice","adoro il rosso":"I love red","destra (右)":"right (右)","sinistra (左)":"left (左)","porta (dall'inglese \"door\")":"door (from English \"door\")","questo (vicino a me)":"this (near me)","quello (vicino a te)":"that (near you)","quello (laggiù, lontano)":"that (over there, far)","questo… (+ nome, vicino a me)":"this… (+ noun, near me)","quel… (+ nome, vicino a te)":"that… (+ noun, near you)","quel… (+ nome, laggiù)":"that… (+ noun, over there)","quale… (+ nome)?":"which… (+ noun)?","di qua / questo (cortese)":"this way / this one (polite)","di là / codesto (cortese)":"that way / that one (polite)","laggiù / quello (cortese)":"over there / that one (polite)","dove / quale (cortese)":"where / which (polite)","cosa / oggetto":"thing / object","jeans":"jeans","caffè (il locale)":"café (the place)","caro / costoso":"expensive","allora… / be'":"well then…","mi dia… / per favore":"give me… / please","cos'è questo?":"what is this?","quello è un orologio.":"that is a watch.","quanto costa questa borsa?":"how much is this bag?","dov'è la banca?":"where is the bank?","il bagno è laggiù.":"the restroom is over there.","mi dia questo, per favore.":"give me this one, please.","è caro, vero?":"it's expensive, isn't it?","questo è un libro di giapponese, sai.":"this is a Japanese book, you know.","zero":"zero","ciao (buongiorno, informale)":"hi (good morning, casual)","buongiorno / salve":"good afternoon / hello","grazie":"thank you","scusi / mi scusi":"excuse me","esco (vado e torno)":"I'm off (going and coming back)","a dopo (a chi esce)":"see you (to someone leaving)","sono tornato/a":"I'm home","bentornato/a":"welcome back","piacere (la prima volta)":"nice to meet you (first time)","ora / adesso":"now","…nazionalità (es. にほんじん)":"…nationality (e.g. にほんじん)","…lingua (es. にほんご)":"…language (e.g. にほんご)","…anni (età)":"…years old (age)"
+});
+/* --- temi, blocchi, capitoli, gruppi, prezzi, parole-esercizio --- */
+Object.assign(TR, {
+"Saluti":"Greetings","Cibo e bevande":"Food and drinks","Persone":"People","Luoghi":"Places","Espressioni":"Expressions","Numeri e soldi":"Numbers and money","Indicare":"Pointing","Persone e famiglia":"People and family","Trasporti":"Transport","Direzioni":"Directions","Tempo e orari":"Time","Giorni e stagioni":"Days and seasons","Meteo":"Weather","Casa e oggetti":"Home and objects","Colori":"Colors","Verbi":"Verbs","Aggettivi":"Adjectives","Hobby":"Hobbies","Vestiti e shopping":"Clothes and shopping","Corpo e salute":"Body and health","Scuola e lavoro":"School and work","Parole utili":"Useful words","Lezioni A1":"A1 Lessons","Vocali":"Vowels",
+"p.39 · Espressioni":"p.39 · Expressions","p.39 · Vocaboli":"p.39 · Vocabulary","p.39 · Paesi":"p.39 · Countries","p.39 · Materie":"p.39 · Subjects","p.39-40 · Professioni":"p.39-40 · Professions","p.40 · Famiglia":"p.40 · Family","p.41 · Frasi: X は Y です":"p.41 · Sentences: X は Y です","p.42 · Frasi: domande (か)":"p.42 · Sentences: questions (か)","p.43 · Frasi: Nome の Nome":"p.43 · Sentences: Noun の Noun","Uso comune · Espressioni":"Common use · Expressions","Uso comune · Verbi":"Common use · Verbs","Uso comune · Ristorante e negozi":"Common use · Restaurant and shops","Uso comune · In giro":"Common use · Out and about","Dimostrativi · pronomi (これ/それ/あれ/どれ)":"Demonstratives · pronouns (これ/それ/あれ/どれ)","Dimostrativi · + nome (この/その/あの/どの)":"Demonstratives · + noun (この/その/あの/どの)","Dimostrativi · luoghi (ここ/そこ/あそこ/どこ)":"Demonstratives · places (ここ/そこ/あそこ/どこ)","Dimostrativi · cortese (こちら…)":"Demonstratives · polite (こちら…)","Lezione 2 · Cose":"Lesson 2 · Things","Lezione 2 · Luoghi":"Lesson 2 · Places","Lezione 2 · Utili":"Lesson 2 · Useful","Lezione 2 · Frasi":"Lesson 2 · Sentences","Numeri 0-10":"Numbers 0-10","Lezione 1 · parole in più":"Lesson 1 · extra words",
+"Primi passi":"First steps","Al ristorante":"At the restaurant","Presentarsi e famiglia":"Introductions and family","In città":"In the city","Trasporti e direzioni":"Transport and directions","Orari":"Time","Giorni, stagioni e meteo":"Days, seasons and weather","Casa, oggetti e colori":"Home, objects and colors","Azioni quotidiane":"Daily actions","Descrivere":"Describing","Tempo libero e shopping":"Free time and shopping","Corpo, scuola e lavoro":"Body, school and work","Parole lezioni":"Lesson words",
+"Lezione 1":"Lesson 1","Uso comune":"Common use","Lezione 2":"Lesson 2","Numeri e saluti":"Numbers and greetings",
+"Da imparare":"To learn","Quelle scartate a sinistra":"Swiped left","Nuove":"New","Mai studiate qui":"Never studied here","Le so già":"Known","Ripasso di mantenimento":"Maintenance review","Mai viste":"Never seen","Segnate: mai viste su Duolingo":"Marked: never seen on Duolingo","Mix":"Mix","Tutto, incluse le mai viste":"Everything, including never-seen",
+"300 yen · IRREGOLARE: san-byaku":"300 yen · IRREGULAR: san-byaku","600 yen · IRREGOLARE: rop-pyaku":"600 yen · IRREGULAR: rop-pyaku","800 yen · IRREGOLARE: hap-pyaku":"800 yen · IRREGULAR: hap-pyaku","1000 yen · sen (non ichi-sen)":"1000 yen · sen (not ichi-sen)","3000 yen · IRREGOLARE: san-zen":"3000 yen · IRREGULAR: san-zen","8000 yen · IRREGOLARE: has-sen":"8000 yen · IRREGULAR: has-sen","10.000 yen · ichi-man":"10,000 yen · ichi-man","quanto costa? (ikura)":"how much? (ikura)",
+"gamba / piede":"leg / foot","stagno":"pond","pietra":"stone","mucca":"cow","collina":"hill","viso":"face","cachi":"persimmon","voce":"voice","sakè":"sake","sale":"salt","sabbia":"sand","mondo":"world","polpo":"octopus","luna":"moon","stamattina":"this morning","papà":"dad","stoffa":"cloth","nave":"ship","stella":"star","osso":"bone","alto / caro":"tall / expensive","scatola":"box","fiore / naso":"flower / nose","è un gatto":"it's a cat","è un cane":"it's a dog","è un pesce":"it's a fish","gatto e cane":"cat and dog","scarpe rosse":"red shoes","dentro la scatola":"inside the box","casa di pietra":"stone house","la voce del gatto":"the cat's voice","uccello":"bird","orecchie":"ears","pioggia / caramella":"rain / candy","automobile":"car","città":"city","bosco":"woods","sogno":"dream","notte / sera":"night / evening","montagna e mare":"mountain and sea","cielo azzurro":"blue sky","uccello rosso":"red bird","maiale":"pig","vento / raffreddore":"wind / cold","elefante":"elephant","soba / vicino":"soba / near","riso / pasto":"rice / meal","Monte Fuji":"Mount Fuji","bere acqua":"to drink water","mangiare (il pasto)":"to eat (a meal)","cielo":"sky","bacio":"kiss","calamaro":"squid","anguria":"watermelon","cacao":"cocoa","cioccolata calda":"hot chocolate","rinoceronte":"rhinoceros","Tailandia":"Thailand","cotoletta":"cutlet","costo":"cost","oasi":"oasis"
+});
+/* --- interfaccia (UI), tema, toast, direzioni --- */
+Object.assign(TR, {
+"Cosa ripassiamo oggi?":"What shall we review today?","Scorri a destra se la sai, a sinistra se devi ripassarla.":"Swipe right if you know it, left if you need to review it.",
+"Scrivi i kana":"Write kana","Hiragana o katakana: componi dal romaji":"Hiragana or katakana: build from romaji","Disegna i kana":"Draw kana","Hiragana o katakana: scrivi col dito":"Hiragana or katakana: write with your finger","Ripasso GENKI":"GENKI review","Regole di grammatica ed esempi dalle lezioni":"Grammar rules and examples from the lessons","Leggere orari e prezzi":"Reading times and prices","Allena la lettura veloce di 時 e 円":"Practice quick reading of 時 and 円","Storie in hiragana":"Stories in hiragana","20 storielle brevi da leggere, solo hiragana":"20 short stories to read, hiragana only","Le mie parole":"My words","Crea gruppi e aggiungi le tue parole":"Create groups and add your own words","Dizionario":"Dictionary","Cerca una parola (italiano, giapponese o romaji)":"Search a word (Italian, Japanese or romaji)","Elenco e backup":"List and backup","Cerca, sposta tra i gruppi, salva i progressi":"Search, move between groups, save progress",
+"Lista ricostruita dal corso Duolingo fino a circa Sezione 2 · Unità 23, divisa in blocchi che seguono l'ordine del corso (circa 2–3 unità ciascuno). Durante lo swipe puoi segnare «Mai vista» le parole che su Duolingo non hai mai incontrato: finiscono in un gruppo a parte.":"Word list rebuilt from the Duolingo course up to about Section 2 · Unit 23, divided into blocks following the course order (about 2–3 units each). While swiping you can mark words you've never met on Duolingo as «Never seen»: they go into a separate group.",
+"Tema":"Theme","Lingua":"Language","Indietro":"Back","Chiudi sessione":"Close session","Annulla ultima scelta":"Undo last choice","Gira la carta":"Flip the card","Mostra o nascondi il romaji":"Show or hide the romaji","Segna come mai vista su Duolingo":"Mark as never seen on Duolingo","Tastiera hiragana":"Hiragana keyboard","Modifica parola":"Edit word","Elimina parola":"Delete word","Modifica gruppo":"Edit group","Elimina gruppo":"Delete group",
+"Tema automatico":"Auto theme","Tema chiaro":"Light theme","Tema scuro":"Dark theme"," (tocca per cambiare)":" (tap to change)",
+"Parole":"Words","Blocchi":"Blocks","Gruppo":"Group","Mostra prima":"Show first","Quante carte":"How many cards","Tutte":"All","Inizia":"Start","Lezioni":"Lessons","Gruppi":"Groups","Tutte le parole":"All words","Tutte le lezioni":"All lessons","carte":"cards","Nessuna carta in questo gruppo":"No cards in this group","blocchi scelti":"blocks selected","lezioni scelte":"lessons selected","appreso":"learned","la so":"known","da imparare":"to learn","nuove":"new","Tutti i gruppi":"All groups","tutti":"all","Tutti":"All","attiva tutti i gruppi":"enable all groups","tocca per togliere tutto":"tap to clear all","gruppi hiragana":"hiragana groups","parole":"words","blocchi":"blocks","card":"cards",
+"Giapponese":"Japanese","Italiano":"Italian","Simbolo":"Symbol","Significato":"Meaning",
+"← Da ripassare":"← To review","La so →":"I know it →","Mai vista su Duolingo":"Never seen on Duolingo",
+"Nuova":"New","Da imparare":"To learn","La so":"I know it","Mai vista":"Never seen",
+"Tocca per girare":"Tap to flip","Scorri: ← ripassare · la so →":"Swipe: ← review · I know it →","LA SO!":"I KNOW IT!","RIPASSO":"REVIEW","MAI VISTA":"NEVER SEEN","Blocco":"Block",
+"Sessione finita!":"Session complete!","Da ripassare":"To review","Ripassa quelle sbagliate":"Review the wrong ones","Nuova sessione uguale":"New session, same settings","Torna alla home":"Back to home",
+"Elenco":"List","Cerca in giapponese, romaji o italiano…":"Search in Japanese, romaji or Italian…","Nessun risultato":"No results",
+"Tocca l'etichetta per cambiare gruppo: Nuova → Da imparare → La so → Mai vista. Le \"Mai vista\" restano in un gruppo a parte (fuori dagli altri, incluse solo nel Mix).":"Tap the label to change group: New → To learn → I know it → Never seen. \"Never seen\" items stay in a separate group (apart from the others, included only in the Mix).",
+"Backup progressi":"Progress backup","I progressi restano salvati in questo browser. Esporta un backup per non perderli o per portarli su un altro dispositivo.":"Your progress stays saved in this browser. Export a backup so you don't lose it or to move it to another device.",
+"Esporta":"Export","Importa":"Import","Azzera progressi":"Reset progress","Sincronizza tra dispositivi":"Sync across devices",
+"Con lo stesso":"With the same","e lo stesso":"and the same","codice":"code","su PC e telefono, i dati si allineano dal cloud (Firebase, gratis). Si sincronizza all'apertura dell'app e a ogni modifica.":"on PC and phone, your data syncs from the cloud (Firebase, free). It syncs when the app opens and on every change.",
+"Come si configura (una volta sola)":"How to set it up (one time only)","Vai su":"Go to","e crea un progetto (gratis).":"and create a project (free).","Build → Realtime Database → Crea database":"Build → Realtime Database → Create database","Copia l'":"Copy the","del database (es. https://xxx-default-rtdb.firebaseio.com) e incollalo qui sotto.":"of the database (e.g. https://xxx-default-rtdb.firebaseio.com) and paste it below.","Nella scheda":"In the","Regole":"Rules","incolla questo e pubblica:":"tab, paste this and publish:","Metti lo":"Put the","stesso URL e lo stesso codice":"same URL and same code","anche sul telefono.":"on the phone too.",
+"URL database Firebase":"Firebase database URL","Codice segreto (uguale sui due dispositivi)":"Secret code (same on both devices)","Sincronizza automaticamente":"Sync automatically","Carica dal cloud":"Load from cloud","Salva sul cloud":"Save to cloud",
+"Crea i tuoi gruppi e aggiungi le tue parole: entrano nello studio e nell'elenco insieme alle altre. Restano su questo dispositivo — usa":"Create your own groups and add your own words: they join the study and the list with the others. They stay on this device — use","nell'elenco per il backup.":"in the list for backup.","I miei gruppi":"My groups","+ Gruppo":"+ Group","+ Parola":"+ Word",
+"Le regole di grammatica delle lezioni, con esempi.":"The grammar rules from the lessons, with examples.","Leggi la regola, poi copri l'italiano e prova a tradurre gli esempi.":"Read the rule, then cover the translation and try to translate the examples.","Questo è il «bignami» grammaticale. Le parole e le frasi da esercitare sono nel mazzo GENKI (swipe).":"This is the grammar «cheat sheet». The words and sentences to practice are in the GENKI deck (swipe).",
+"Scrivi in hiragana":"Write in hiragana","Scrivi in katakana":"Write in katakana","Leggi il romaji e tocca i kana giusti, in ordine.":"Read the romaji and tap the right kana, in order.","Leggi la parola in kana e componi il romaji, in ordine.":"Read the word in kana and build the romaji, in order.","Solo parole coi simboli sbloccati. Tocca una casella piena per toglierla.":"Only words with unlocked symbols. Tap a filled slot to remove it.","Nessuna parola disponibile con i kana sbloccati finora.":"No words available with the kana unlocked so far.","Giusto!":"Correct!","Non ancora — togli una tessera o premi Avanti":"Not yet — remove a tile or press Next","Pulisci":"Clear","Avanti":"Next",
+"Esercizio di lettura e scrittura: imparare a riconoscere il suono (romaji) e comporlo con i simboli giusti. Man mano che sblocchi nuovi gruppi di hiragana, compaiono più parole.":"Reading and writing exercise: learn to recognize the sound (romaji) and build it with the right symbols. As you unlock new kana groups, more words appear.",
+"Disegna gli hiragana":"Draw hiragana","Disegna i katakana":"Draw katakana","Guarda il romaji e disegna l'hiragana col dito.":"Look at the romaji and draw the kana with your finger.","Poi gira la carta (o \"Mostra soluzione\") per vedere il simbolo giusto.":"Then flip the card (or \"Show answer\") to see the correct symbol.","disegna questo":"draw this","Nessuno controlla il disegno: è un esercizio libero di memoria. Gira la carta per confrontare col simbolo corretto.":"Nothing checks your drawing: it's a free memory exercise. Flip the card to compare with the correct symbol.","Mostra soluzione":"Show answer","Nascondi":"Hide",
+"Leggere":"Reading","Orari":"Times","Prezzi":"Prices","Leggi ad alta voce, poi gira la carta per controllare.":"Read aloud, then flip the card to check.","Guarda l'orario e dillo in giapponese, poi gira la carta.":"Look at the time and say it in Japanese, then flip the card.","Leggi il prezzo ad alta voce, poi gira la carta.":"Read the price aloud, then flip the card.","dillo in giapponese":"say it in Japanese","leggi il prezzo":"read the price","leggi":"read","Le letture irregolari (4時 yoji, 9時 kuji; 300 さんびゃく, 600 ろっぴゃく, 1000 せん…) sono quelle che fanno inciampare: ripetile finché diventano automatiche.":"Irregular readings (4時 yoji, 9時 kuji; 300 さんびゃく, 600 ろっぴゃく, 1000 せん…) are the ones that trip you up: repeat them until they become automatic.",
+"Storie":"Stories","Leggi la storia ad alta voce, poi mostra la traduzione per controllare.":"Read the story aloud, then show the translation to check.","Mostra traduzione":"Show translation","Nascondi traduzione":"Hide translation","Le storie usano solo le parole dei blocchi Parole e delle lezioni GENKI che stai studiando. Prova a leggerle senza romaji!":"The stories use only the words from the Words blocks and the GENKI lessons you're studying. Try reading them without romaji!",
+"italiano, giapponese o romaji…":"Italian, Japanese or romaji…","Scrivi una parola per cercarne il significato.":"Type a word to look up its meaning.",
+"Salvato":"Saved","Gruppo eliminato":"Group deleted","Parola salvata":"Word saved","Parola eliminata":"Word deleted","Impossibile salvare: spazio del browser non disponibile":"Could not save: browser storage unavailable"
+});
+/* --- storie (titoli + traduzioni) e ripasso grammatica --- */
+Object.assign(TR, {
+"My day":"My day",
+"La mia giornata":"My day","La mia famiglia":"My family","Il weekend":"The weekend","Un giorno di pioggia":"A rainy day","Il pranzo":"Lunch","Lo shopping":"Shopping","Lo studio del giapponese":"Studying Japanese","Il gatto e il cane":"The cat and the dog","La mattina":"The morning","Il treno":"The train","Il compleanno":"The birthday","Le vacanze estive":"Summer holidays","L'inverno":"Winter","Mi fa male la testa":"My head hurts","In biblioteca":"At the library","A casa dell'amico":"At a friend's house","La telefonata":"The phone call","Le scarpe nuove":"The new shoes","Mi piace la musica":"I like music","Bel tempo":"Nice weather",
+"Ogni giorno mi sveglio alle 6 del mattino. La colazione è riso e zuppa di miso. Poi vado all'università. La sera, a casa, leggo un libro. Vado a dormire alle 10 e mezza.":"Every day I wake up at 6 in the morning. Breakfast is rice and miso soup. Then I go to university. In the evening, at home, I read a book. I go to sleep at half past ten.",
+"La mia famiglia è di quattro persone. Mio padre è un impiegato. Mia madre è medico. Mia sorella minore è al liceo. C'è anche un cane. Si chiama Hana. Hana è molto carina.":"My family has four people. My father is an office worker. My mother is a doctor. My younger sister is in high school. There is also a dog. Her name is Hana. Hana is very cute.",
+"Oggi è sabato. Il tempo è sereno. Vado al parco con un amico. Passeggiamo nel parco. Poi, al caffè, beviamo il tè. È molto divertente!":"Today is Saturday. The weather is clear. I go to the park with a friend. We take a walk in the park. Then, at the café, we drink tea. It's a lot of fun!",
+"Oggi piove. Perciò prendo l'ombrello. Vado a scuola in treno. Il treno è un po' in ritardo. Ma va tutto bene.":"Today it's raining. So I take my umbrella. I go to school by train. The train is a little late. But everything is fine.",
+"A pranzo vado al caffè con un amico. Io mangio sushi. Il mio amico mangia udon. Il sushi è molto buono. In tutto erano 1000 yen.":"At lunch I go to the café with a friend. I eat sushi. My friend eats udon. The sushi is very good. In all it was 1000 yen.",
+"Oggi faccio shopping con un amico. Voglio un cappello nuovo. Questo cappello rosso è carino. Ma è caro. Perciò non lo compro.":"Today I go shopping with a friend. I want a new hat. This red hat is cute. But it's expensive. So I don't buy it.",
+"Ogni giorno studio giapponese. I kanji sono difficili. Ma gli hiragana sono facili. L'insegnante è molto gentile. Perciò il giapponese è divertente.":"Every day I study Japanese. Kanji are difficult. But hiragana are easy. The teacher is very kind. So Japanese is fun.",
+"A casa ho un gatto e un cane. Il gatto è Tama, il cane è Shiro. Il gatto è piccolo. Il cane è grande. Ogni giorno giocano insieme. È molto vivace.":"At home I have a cat and a dog. The cat is Tama, the dog is Shiro. The cat is small. The dog is big. Every day they play together. It's very lively.",
+"La mattina mi sveglio alle 6. Mi lavo la faccia. Poi faccio colazione. Bevo il tè. «Esco!»":"In the morning I wake up at 6. I wash my face. Then I have breakfast. I drink tea. «I'm off!»",
+"Aspetto il treno in stazione. Il treno è alle 8. Ma oggi è un po' in ritardo. C'è molta gente. Io leggo un libro.":"I wait for the train at the station. The train is at 8. But today it's a little late. There are a lot of people. I read a book.",
+"Oggi è il mio compleanno. Gli amici vengono a casa mia. Mangiamo insieme. Poi cantiamo. Sono molto felice!":"Today is my birthday. Friends come to my house. We eat together. Then we sing. I'm very happy!",
+"L'estate è molto calda. Durante le vacanze estive vado al mare con la famiglia. Nuotiamo nel mare. Mangiamo anche il pesce. Che estate divertente!":"Summer is very hot. During the summer holidays I go to the sea with my family. We swim in the sea. We also eat fish. What a fun summer!",
+"L'inverno è molto freddo. Oggi nevica. Fuori i bambini giocano. Io, a casa, bevo un tè caldo.":"Winter is very cold. Today it's snowing. Outside, the children play. At home, I drink a hot tea.",
+"Oggi mi fa male la testa. Ho anche la febbre. Perciò vado all'ospedale. Compro la medicina. Domani riposo a casa.":"Today my head hurts. I also have a fever. So I go to the hospital. I buy medicine. Tomorrow I rest at home.",
+"La biblioteca è molto tranquilla. Qui studio giapponese. Leggo libri. Poi scrivo i kanji. È difficile. Ma è interessante.":"The library is very quiet. Here I study Japanese. I read books. Then I write kanji. It's difficult. But it's interesting.",
+"Oggi vado a casa di un amico. La casa è accanto alla stazione. La casa del mio amico è grande. Guardiamo un film insieme. Poi ceniamo.":"Today I go to a friend's house. The house is next to the station. My friend's house is big. We watch a movie together. Then we have dinner.",
+"La sera telefono a un amico. «Pronto, buonasera.» «Domani guardiamo un film insieme?» «Sì, va bene!»":"In the evening I call a friend. «Hello, good evening.» «Shall we watch a movie together tomorrow?» «Yes, sounds good!»",
+"Ieri ho comprato delle scarpe nuove. Sono scarpe nere. Sono molto fighe. Ma sono un po' piccole. Perciò domani vado al negozio.":"Yesterday I bought new shoes. They are black shoes. They are very cool. But they are a little small. So tomorrow I go to the shop.",
+"Mi piace moltissimo la musica. Ogni giorno ascolto canzoni. A volte canto. Però sono scarso. Ma è divertente!":"I love music. Every day I listen to songs. Sometimes I sing. But I'm not very good. Still, it's fun!",
+"Oggi c'è bel tempo. È tiepido. Perciò vado a fare una passeggiata al parco. Il parco è animato. I bambini giocano. È molto bello.":"Today the weather is nice. It's warm. So I go for a walk in the park. The park is lively. The children play. It's very nice.",
+"Saluti e presentarsi · pp. 39-43":"Greetings and introductions · pp. 39-43","Comprare · pp. 58-63":"Shopping · pp. 58-63",
+"X è Y":"X is Y","parole interrogative":"question words","B di A (possesso/relazione)":"B of A (possession/relation)","suffisso di cortesia":"polite suffix","pronomi dimostrativi":"demonstrative pronouns","questo/quel + nome":"this/that + noun","luoghi: qui / lì / laggiù":"places: here / there / over there","di chi è (possesso)":"whose it is (possession)","anche":"also","negazione di です":"negation of です","particelle finali":"sentence-final particles","mi dia…, per favore":"give me…, please",
+"は (wa) segna il tema della frase: si scrive は ma si legge wa. です (desu) è la copula cortese è/sono. Il tema già noto spesso si omette.":"は (wa) marks the topic of the sentence: it's written は but read wa. です (desu) is the polite copula is/am/are. A topic already known is often left out.",
+"Aggiungi か (ka) alla fine di una frase per renderla una domanda. In giapponese か fa già da punto interrogativo.":"Add か (ka) at the end of a sentence to make it a question. In Japanese か already acts as the question mark.",
+"なに / なん (nani / nan) vuol dire che cosa, e si combina con altre parole: なんじ (nanji) che ora, なんさい (nansai) quanti anni, なんねんせい (nannensee) che anno, なんばん (nanban) che numero.":"なに / なん (nani / nan) means what, and combines with other words: なんじ (nanji) what time, なんさい (nansai) how old, なんねんせい (nannensee) what year, なんばん (nanban) what number.",
+"の (no) unisce due nomi e il modificatore viene PRIMA: A の B = B di A. Es. だいがくの せんせい (daigaku no sensee) = un professore dell’università.":"の (no) links two nouns and the modifier comes FIRST: A の B = B of A. E.g. だいがくの せんせい (daigaku no sensee) = a university professor.",
+"さん (san) va DOPO il nome della persona (es. やましたさん, Yamashita-san). Non si usa MAI riferendosi a sé stessi.":"さん (san) goes AFTER the person's name (e.g. やましたさん, Yamashita-san). It is NEVER used to refer to yourself.",
+"これ (kore) = questo (vicino a me); それ (sore) = quello (vicino a te); あれ (are) = quello (lontano da entrambi); どれ (dore) = quale. Stanno da soli, come un nome.":"これ (kore) = this (near me); それ (sore) = that (near you); あれ (are) = that (far from both); どれ (dore) = which. They stand alone, like a noun.",
+"この / その / あの NON stanno da soli: vanno SEMPRE davanti a un nome. この ほん = questo libro; あの ひと = quella persona (laggiù). どの = quale (+ nome).":"この / その / あの do NOT stand alone: they always go before a noun. この ほん = this book; あの ひと = that person (over there). どの = which (+ noun).",
+"ここ qui, そこ lì (vicino a te), あそこ laggiù, どこ dove. Versione cortese: こちら / そちら / あちら / どちら.":"ここ here, そこ there (near you), あそこ over there, どこ where. Polite version: こちら / そちら / あちら / どちら.",
+"の lega due nomi (A の B = B di A) e dice di chi è una cosa. だれの = di chi. Il secondo nome si può omettere: わたしの = il mio.":"の links two nouns (A の B = B of A) and says whose something is. だれの = whose. The second noun can be dropped: わたしの = mine.",
+"も (mo) significa \"anche\" e SOSTITUISCE は o を dopo la parola. それも ください = anche quello, per favore.":"も (mo) means \"also\" and REPLACES は or を after the word. それも ください = that one too, please.",
+"La forma negativa cortese di です è じゃないです (o じゃありません). がくせいじゃないです = non sono uno studente.":"The polite negative of です is じゃないです (or じゃありません). がくせいじゃないです = I'm not a student.",
+"ね (ne) a fine frase cerca conferma o accordo con chi ascolta: «…, vero?». よ (yo) dà all’altra persona un’informazione nuova, con enfasi: «te lo assicuro, sai». Vanno in fondo alla frase.":"ね (ne) at the end of a sentence seeks confirmation or agreement from the listener: «…, right?». よ (yo) gives the other person new information, with emphasis: «I assure you». They go at the end of the sentence.",
+"Per chiedere/comprare qualcosa: nome + を ください. これを ください = mi dia questo. Più diretto e pratico di おねがいします quando indichi un oggetto.":"To ask for/buy something: noun + を ください. これを ください = give me this. More direct and practical than おねがいします when pointing at an object.",
+"Io sono uno studente.":"I am a student.","Questo è un libro di giapponese.":"This is a Japanese book.","Quanto costa quello?":"How much is that?","Questo orologio è caro.":"This watch is expensive.","Chi è quella persona?":"Who is that person?","Il bagno è laggiù.":"The restroom is over there.","Di chi è questo ombrello?":"Whose umbrella is this?","È di Mary.":"It's Mary's.","Anche questo è un libro di giapponese.":"This is a Japanese book too.","Io non sono un insegnante.":"I am not a teacher.","È caro, vero?":"It's expensive, isn't it?","Quello è un libro di giapponese, sai.":"That is a Japanese book, you know.","Mi dia questo, per favore.":"Give me this, please.","Dell'acqua, per favore.":"Some water, please.","Dov'è la banca?":"Where is the bank?"
+});
+/* --- form, toast, conferme --- */
+Object.assign(TR, {
+"Lezione":"Lesson","parola":"word","scuola":"school","automatico":"automatic",
+"Rinomina gruppo":"Rename group","Nuovo gruppo":"New group","Nome del gruppo":"Group name","Es. Verbi · Viaggio · Lavoro":"E.g. Verbs · Travel · Work","Elimina":"Delete","Salva":"Save","Scrivi un nome":"Type a name","Hai già un gruppo con questo nome":"You already have a group with this name","Eliminare il gruppo":"Delete the group","e le sue":"and its","parole?":"words?","Nessun gruppo tuo.":"No groups yet.","Tocca “+ Gruppo” per crearne uno.":"Tap “+ Group” to create one.","Ancora nessuna parola tua.":"No words yet.","Tocca “+ Parola” per aggiungerne una.":"Tap “+ Word” to add one.",
+"Nuova parola":"New word","Lettura in kana":"Kana reading","Lascia vuoto se la parola è già in kana.":"Leave empty if the word is already in kana.","Vuoto = lo calcolo io dai kana.":"Empty = I'll work it out from the kana.","(crea un gruppo)":"(create a group)","Puoi metterla anche in un blocco già esistente.":"You can also put it in an existing block.","Eliminare questa parola?":"Delete this word?","Scrivi la parola in giapponese":"Type the word in Japanese","Scrivi la traduzione in italiano":"Type the Italian translation","Nessuna parola disponibile":"No words available",
+"Backup esportato":"Backup exported","File non valido: scegli un backup esportato da Kotoba Swipe":"Invalid file: choose a backup exported from Kotoba Swipe","Progressi azzerati":"Progress reset","Inserisci URL e codice":"Enter URL and code","Salvato sul cloud ✓":"Saved to cloud ✓","Errore: controlla URL e regole":"Error: check URL and rules","Ancora niente nel cloud":"Nothing in the cloud yet","Caricato dal cloud ✓":"Loaded from cloud ✓","Sincronizzato":"Synced","Dati cloud non validi":"Invalid cloud data","Sync automatica attiva":"Auto-sync on"
+});
 const st = id => state.s[id] || 'n';
 function persist(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){ toast('Impossibile salvare: spazio del browser non disponibile'); } touch(); }
 function setStatus(id, v){ if(v==='n') delete state.s[id]; else state.s[id]=v; state.updatedAt=Date.now(); persist(); }
@@ -1849,7 +1946,7 @@ try{ navigator.storage && navigator.storage.persist && navigator.storage.persist
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let toastTimer;
-function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2200); }
+function toast(msg){ const t=$('toast'); t.textContent=(typeof L==='function'?L(msg):msg); t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2200); }
 function counts(list){ const c={k:0,l:0,n:0,h:0,t:0}; list.forEach(x=>{c[st(x.id)]++; c.t++;}); c.vis=c.t-c.h; c.pct=c.vis?Math.round(c.k/c.vis*100):0; return c; }
 const C = 2*Math.PI*15.5;
 function ring(pct, size){
@@ -1869,7 +1966,7 @@ try{ themeMode = localStorage.getItem(THEME_KEY) || 'auto'; }catch(e){}
 function applyTheme(){
   if(themeMode==='auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme=themeMode;
   $('themeBtn').innerHTML = THEME_ICONS[themeMode];
-  $('themeBtn').setAttribute('aria-label', THEME_NAME[themeMode]+' (tocca per cambiare)');
+  $('themeBtn').setAttribute('aria-label', L(THEME_NAME[themeMode])+L(' (tocca per cambiare)'));
   const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
   document.querySelector('meta[name="theme-color"]').setAttribute('content', bg);
 }
@@ -1879,6 +1976,37 @@ $('themeBtn').onclick=()=>{
   applyTheme(); toast(THEME_NAME[themeMode]);
 };
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ()=>{ if(themeMode==='auto') applyTheme(); });
+/* ---------- lingua Italiano / English ---------- */
+const _baseText = new WeakMap();
+const _baseAttr = new Map();
+let _baseReady = false;
+function captureI18nBaseline(){
+  const w=document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+  let n; while(n=w.nextNode()){ if(n.nodeValue && n.nodeValue.trim()) _baseText.set(n, n.nodeValue); }
+  document.querySelectorAll('[aria-label]').forEach(el=>{ if(el.id==='themeBtn'||el.id==='langBtn') return; const o=_baseAttr.get(el)||{}; o.al=el.getAttribute('aria-label'); _baseAttr.set(el,o); });
+  document.querySelectorAll('[placeholder]').forEach(el=>{ const o=_baseAttr.get(el)||{}; o.ph=el.getAttribute('placeholder'); _baseAttr.set(el,o); });
+  _baseReady=true;
+}
+function applyLang(){
+  document.documentElement.lang = prefs.lang;
+  if(_baseReady){
+    const w=document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    let n; while(n=w.nextNode()){
+      const orig=_baseText.get(n); if(orig===undefined) continue;
+      const t=orig.trim(); if(!t) continue;
+      n.nodeValue = (prefs.lang==='en' && TR[t]!=null) ? orig.replace(t, TR[t]) : orig;
+    }
+    _baseAttr.forEach((o,el)=>{ if(o.al!=null) el.setAttribute('aria-label', L(o.al)); if(o.ph!=null) el.setAttribute('placeholder', L(o.ph)); });
+  }
+  const lb=$('langBtn'); if(lb){ lb.textContent = prefs.lang==='en'?'EN':'IT'; lb.setAttribute('aria-label', L('Lingua')); }
+}
+$('langBtn').onclick=()=>{
+  prefs.lang = (prefs.lang==='en'?'it':'en'); savePrefs();
+  applyLang(); applyTheme();
+  renderHome();
+  if(typeof current!=='undefined' && current && current!=='home'){ renderFor(current); }
+  toast(prefs.lang==='en'?'English':'Italiano');
+};
 
 /* ================= NAV ================= */
 const screens=['home','setup','study','done','list','cards','ripasso','build','draw','reading','stories','dict'];
@@ -1913,13 +2041,13 @@ window.addEventListener('popstate', e=>{
 function meter(el, legend, c){
   const vis=c.vis||1;
   el.innerHTML = `<span class="k" style="width:${c.k/vis*100}%"></span><span class="l" style="width:${c.l/vis*100}%"></span>`;
-  legend.innerHTML = `<span><i class="dot-k"></i><span><b>${c.k}</b> la so</span></span><span><i class="dot-l"></i><span><b>${c.l}</b> da imparare</span></span><span><i class="dot-n"></i><span><b>${c.n}</b> nuove</span></span><span class="pct">${c.pct}% appreso</span>`;
+  legend.innerHTML = `<span><i class="dot-k"></i><span><b>${c.k}</b> ${L('la so')}</span></span><span><i class="dot-l"></i><span><b>${c.l}</b> ${L('da imparare')}</span></span><span><i class="dot-n"></i><span><b>${c.n}</b> ${L('nuove')}</span></span><span class="pct">${c.pct}% ${L('appreso')}</span>`;
 }
 function renderHome(){
   const cw=counts(WORDS), ck=counts(ITEMS.filter(x=>x.d==='h'||x.d==='k')), cg=counts(ITEMS.filter(x=>x.d==='g'));
-  $('wordsSub').textContent = `${cw.vis} parole · ${BLOCKS.length} blocchi`;
+  $('wordsSub').textContent = `${cw.vis} ${L('parole')} · ${BLOCKS.length} ${L('blocchi')}`;
   $('kanaSub').textContent = `${ITEMS.filter(x=>x.d==='h').length} hiragana · ${ITEMS.filter(x=>x.d==='k').length} katakana`;
-  $('genkiSub').textContent = `${cg.t} card`;
+  $('genkiSub').textContent = `${cg.t} ${L('card')}`;
   meter($('wordsMeter'),$('wordsLegend'),cw); meter($('kanaMeter'),$('kanaLegend'),ck); meter($('genkiMeter'),$('genkiLegend'),cg);
 }
 $('deckWords').onclick=()=>{ prefs.deck='w'; savePrefs(); renderSetup(); show('setup'); };
@@ -1957,47 +2085,47 @@ const DIRS = {
 };
 function renderSetup(){
   const deck=activeDeck(), isW = deck==='w', isKana = deck==='kana';
-  $('setupTitle').textContent = isW ? 'Parole' : (deck==='g' ? 'GENKI' : (isKana ? (prefs.kkScript==='h'?'Hiragana':'Katakana') : 'Hiragana'));
+  $('setupTitle').textContent = isW ? L('Parole') : (deck==='g' ? 'GENKI' : (isKana ? (prefs.kkScript==='h'?'Hiragana':'Katakana') : 'Hiragana'));
   $('kkSeg').hidden = !isKana;
   if(isKana){ $('kkSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.kk===prefs.kkScript)); }
 
   // riepilogo
   const sel = counts(selection(deck));
-  const label = isW ? (prefs.blocks.length ? (prefs.blocks.length===1 ? `Blocco ${prefs.blocks[0]+1}` : `${prefs.blocks.length} blocchi scelti`) : 'Tutte le parole')
-    : deck==='g' ? (prefs.gch.length ? (prefs.gch.length===1 ? GENKI_CHAPTERS[prefs.gch[0]] : `${prefs.gch.length} lezioni scelte`) : 'Tutte le lezioni')
-    : isKana ? (`${(prefs.kgroups.h||[]).length} gruppi hiragana + ${(prefs.kgroups.k||[]).length} katakana`) : 'Hiragana';
-  $('summary').innerHTML = `${ring(sel.pct,64)}<div class="txt"><b>${esc(label)}: ${sel.pct}% appreso</b><span>${sel.k} la so · ${sel.l} da imparare · ${sel.n} nuove</span></div>`;
+  const label = isW ? (prefs.blocks.length ? (prefs.blocks.length===1 ? `${L('Blocco')} ${prefs.blocks[0]+1}` : `${prefs.blocks.length} ${L('blocchi scelti')}`) : L('Tutte le parole'))
+    : deck==='g' ? (prefs.gch.length ? (prefs.gch.length===1 ? L(GENKI_CHAPTERS[prefs.gch[0]]) : `${prefs.gch.length} ${L('lezioni scelte')}`) : L('Tutte le lezioni'))
+    : isKana ? (`${(prefs.kgroups.h||[]).length} ${L('gruppi hiragana')} + ${(prefs.kgroups.k||[]).length} katakana`) : 'Hiragana';
+  $('summary').innerHTML = `${ring(sel.pct,64)}<div class="txt"><b>${esc(label)}: ${sel.pct}% ${L('appreso')}</b><span>${sel.k} ${L('la so')} · ${sel.l} ${L('da imparare')} · ${sel.n} ${L('nuove')}</span></div>`;
 
   // blocchi (parole) / lezioni (GENKI) / gruppi (kana)
   const showBlocks = isW || deck==='g' || isKana;
   $('blocksLabel').hidden = !showBlocks; $('blocks').hidden = !showBlocks;
-  $('blocksLabel').textContent = deck==='g' ? 'Lezioni' : (isKana ? 'Gruppi' : 'Blocchi');
+  $('blocksLabel').textContent = deck==='g' ? L('Lezioni') : (isKana ? L('Gruppi') : L('Blocchi'));
   const checkSvg = '<span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
   if(isW){
     const all = counts(WORDS);
-    let html = `<button class="block" data-b="all" aria-pressed="${!prefs.blocks.length}">${ring(all.pct,46)}<span class="txt"><small>Tutti</small><b>Tutte le parole</b><span class="sub">${all.k} / ${all.vis} · ${all.l} da imparare</span></span>${checkSvg}</button>`;
+    let html = `<button class="block" data-b="all" aria-pressed="${!prefs.blocks.length}">${ring(all.pct,46)}<span class="txt"><small>${L('Tutti')}</small><b>${L('Tutte le parole')}</b><span class="sub">${all.k} / ${all.vis} · ${all.l} ${L('da imparare')}</span></span>${checkSvg}</button>`;
     BLOCKS.forEach((name,i)=>{
       const c = counts(WORDS.filter(x=>x.b===i));
-      html += `<button class="block" data-b="${i}" aria-pressed="${prefs.blocks.includes(i)}">${ring(c.pct,46)}<span class="txt"><small>Blocco ${i+1}</small><b>${esc(name)}</b><span class="sub">${c.k} / ${c.vis} · ${c.l} da imparare</span></span>${checkSvg}</button>`;
+      html += `<button class="block" data-b="${i}" aria-pressed="${prefs.blocks.includes(i)}">${ring(c.pct,46)}<span class="txt"><small>${L('Blocco')} ${i+1}</small><b>${esc(L(name))}</b><span class="sub">${c.k} / ${c.vis} · ${c.l} ${L('da imparare')}</span></span>${checkSvg}</button>`;
     });
     $('blocks').innerHTML = html;
   } else if(deck==='g'){
     const allG = counts(ITEMS.filter(x=>x.d==='g'));
-    let html = `<button class="block" data-b="all" aria-pressed="${!prefs.gch.length}">${ring(allG.pct,46)}<span class="txt"><small>Tutte</small><b>Tutte le lezioni</b><span class="sub">${allG.k} / ${allG.vis} · ${allG.l} da imparare</span></span>${checkSvg}</button>`;
+    let html = `<button class="block" data-b="all" aria-pressed="${!prefs.gch.length}">${ring(allG.pct,46)}<span class="txt"><small>${L('Tutte')}</small><b>${L('Tutte le lezioni')}</b><span class="sub">${allG.k} / ${allG.vis} · ${allG.l} ${L('da imparare')}</span></span>${checkSvg}</button>`;
     GENKI_CHAPTERS.forEach((name,i)=>{
       const c = counts(ITEMS.filter(x=>x.d==='g' && x.gc===i));
-      html += `<button class="block" data-b="${i}" aria-pressed="${prefs.gch.includes(i)}">${ring(c.pct,46)}<span class="txt"><small>Lezione</small><b>${esc(name)}</b><span class="sub">${c.k} / ${c.vis} · ${c.l} da imparare</span></span>${checkSvg}</button>`;
+      html += `<button class="block" data-b="${i}" aria-pressed="${prefs.gch.includes(i)}">${ring(c.pct,46)}<span class="txt"><small>${L('Lezione')}</small><b>${esc(L(name))}</b><span class="sub">${c.k} / ${c.vis} · ${c.l} ${L('da imparare')}</span></span>${checkSvg}</button>`;
     });
     $('blocks').innerHTML = html;
   } else if(isKana){
     const sc=prefs.kkScript, en=prefs.kgroups[sc]||[];
     const rows=KANA_ROWS.filter(row=>ITEMS.some(x=>x.d===sc && x.grp===row.id));
     const allOn = en.length>=rows.length;
-    let html = `<button class="block" data-b="all" aria-pressed="${allOn}">${ring(counts(ITEMS.filter(x=>x.d===sc)).pct,46)}<span class="txt"><small>tutti</small><b>Tutti i gruppi</b><span class="sub">${allOn?'tocca per togliere tutto':'attiva tutti i gruppi'}</span></span>${checkSvg}</button>`;
+    let html = `<button class="block" data-b="all" aria-pressed="${allOn}">${ring(counts(ITEMS.filter(x=>x.d===sc)).pct,46)}<span class="txt"><small>${L('tutti')}</small><b>${L('Tutti i gruppi')}</b><span class="sub">${allOn?L('tocca per togliere tutto'):L('attiva tutti i gruppi')}</span></span>${checkSvg}</button>`;
     rows.forEach(row=>{
       const items=ITEMS.filter(x=>x.d===sc && x.grp===row.id);
       const c=counts(items);
-      html += `<button class="block" data-b="${row.id}" aria-pressed="${en.includes(row.id)}">${ring(c.pct,46)}<span class="txt"><small>${esc(row.r[0])}–${esc(row.r[row.r.length-1])}</small><b>${esc(row.lab)}</b><span class="sub">${items.map(x=>esc(x.jp)).join(' ')}</span></span>${checkSvg}</button>`;
+      html += `<button class="block" data-b="${row.id}" aria-pressed="${en.includes(row.id)}">${ring(c.pct,46)}<span class="txt"><small>${esc(row.r[0])}–${esc(row.r[row.r.length-1])}</small><b>${esc(L(row.lab))}</b><span class="sub">${items.map(x=>esc(x.jp)).join(' ')}</span></span>${checkSvg}</button>`;
     });
     $('blocks').innerHTML = html;
   }
@@ -2005,16 +2133,16 @@ function renderSetup(){
   // gruppi
   $('groups').innerHTML = GROUPS.map(G=>{
     const n=poolFor(deck,G.k).length;
-    return `<button class="group ${G.cls}" data-g="${G.k}" aria-pressed="${prefs.group===G.k}"><span class="n">${n}</span><b>${G.name}</b><span>${G.sub}</span></button>`;
+    return `<button class="group ${G.cls}" data-g="${G.k}" aria-pressed="${prefs.group===G.k}"><span class="n">${n}</span><b>${L(G.name)}</b><span>${L(G.sub)}</span></button>`;
   }).join('');
 
   // direzione
-  $('dirSeg').innerHTML = DIRS[deck].map(([k,l])=>`<button data-dir="${k}" aria-pressed="${prefs.dir===k}">${l}</button>`).join('');
+  $('dirSeg').innerHTML = DIRS[deck].map(([k,l])=>`<button data-dir="${k}" aria-pressed="${prefs.dir===k}">${L(l)}</button>`).join('');
   $('lenSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', +b.dataset.len===prefs.len));
 
   const n=poolFor(deck,prefs.group).length;
   $('startBtn').disabled = !n;
-  $('startBtn').textContent = n ? `Inizia · ${prefs.len ? Math.min(prefs.len,n) : n} carte` : 'Nessuna carta in questo gruppo';
+  $('startBtn').textContent = n ? `${L('Inizia')} · ${prefs.len ? Math.min(prefs.len,n) : n} ${L('carte')}` : L('Nessuna carta in questo gruppo');
 }
 $('kkSeg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; prefs.kkScript=b.dataset.kk; savePrefs(); renderSetup(); });
 $('blocks').addEventListener('click',e=>{
@@ -2059,29 +2187,29 @@ function faces(x){
   const rev = prefs.dir==='r';
   const tint=DECK_TINT[x.d];
   const deco = `<span class="deco" style="width:220px;height:220px;right:-80px;bottom:-90px;background:${tint[0]}"></span><span class="deco" style="width:90px;height:90px;left:-30px;top:40%;background:${tint[1]}"></span>`;
-  const tagTxt = x.d==='w' ? `Blocco ${x.b+1} · ${x.theme}` : x.theme;
-  const top = `<div class="top"><span class="tag">${esc(tagTxt)}</span><span class="status-tag st-${st(x.id)}">${ST_NAME[st(x.id)]}</span></div>`;
+  const tagTxt = x.d==='w' ? `${L('Blocco')} ${x.b+1} · ${L(x.theme)}` : L(x.theme);
+  const top = `<div class="top"><span class="tag">${esc(tagTxt)}</span><span class="status-tag st-${st(x.id)}">${L(ST_NAME[st(x.id)])}</span></div>`;
   const jpBig = `<div class="big" style="font-size:${jpSize(x.jp)}px">${esc(x.jp)}</div>`;
   let front, back;
   if(x.d==='w'||x.d==='g'){
-    const itBig = `<div class="big it" style="font-size:${itSize(x.it)}px">${esc(x.it)}</div>`;
+    const itBig = `<div class="big it" style="font-size:${itSize(L(x.it))}px">${esc(L(x.it))}</div>`;
     // lato giapponese: parola + lettura + romaji; lato italiano: solo la traduzione
     const jpSide = `${jpBig}${x.kana!==x.jp?`<div class="reading">${esc(x.kana)}</div>`:''}<div class="romaji w-ro">${esc(x.ro)}</div>`;
     front = rev ? itBig : jpSide;
     back = rev ? jpSide : itBig;
   } else if(x.d==='j'){
-    const ex = x.ex.length ? `<div class="examples">${x.ex.map(w=>`<span><span class="jp">${esc(w.jp)}</span>${esc(w.it)}</span>`).join('')}</div>` : '';
-    front = rev ? `<div class="big it" style="font-size:${itSize(x.it)}px">${esc(x.it)}</div>` : jpBig;
-    back = `<div class="big" style="font-size:${rev?110:70}px">${esc(x.jp)}</div><div class="meaning">${esc(x.it)}</div>
+    const ex = x.ex.length ? `<div class="examples">${x.ex.map(w=>`<span><span class="jp">${esc(w.jp)}</span>${esc(L(w.it))}</span>`).join('')}</div>` : '';
+    front = rev ? `<div class="big it" style="font-size:${itSize(L(x.it))}px">${esc(L(x.it))}</div>` : jpBig;
+    back = `<div class="big" style="font-size:${rev?110:70}px">${esc(x.jp)}</div><div class="meaning">${esc(L(x.it))}</div>
       <dl class="kv">${x.on?`<dt>On</dt><dd>${esc(x.on)}</dd>`:''}${x.kun?`<dt>Kun</dt><dd>${esc(x.kun)}</dd>`:''}</dl>${ex}`;
   } else {
     const roBig = `<div class="big it" style="font-size:72px">${esc(x.ro)}</div>`;
     front = rev ? roBig : jpBig;
     back = `${rev?jpBig:`<div class="big" style="font-size:90px">${esc(x.jp)}</div>`}<div class="romaji" style="font-size:34px">${esc(x.ro)}</div>${x.alt?`<div class="reading">katakana: <span class="jp">${esc(x.alt)}</span></div>`:''}`;
   }
-  return `<div class="card"><div class="face front">${deco}${top}<div class="main">${front}</div><div class="hint">Tocca per girare</div></div>
-    <div class="face back">${deco}${top}<div class="main">${back}</div><div class="hint">Scorri: ← ripassare · la so →</div></div></div>
-    <div class="stamp yes">LA SO!</div><div class="stamp no">RIPASSO</div><div class="stamp unseen">MAI VISTA</div>`;
+  return `<div class="card"><div class="face front">${deco}${top}<div class="main">${front}</div><div class="hint">${L('Tocca per girare')}</div></div>
+    <div class="face back">${deco}${top}<div class="main">${back}</div><div class="hint">${L('Scorri: ← ripassare · la so →')}</div></div></div>
+    <div class="stamp yes">${L('LA SO!')}</div><div class="stamp no">${L('RIPASSO')}</div><div class="stamp unseen">${L('MAI VISTA')}</div>`;
 }
 
 let topWrap=null, drag=null, busy=false;
@@ -2164,17 +2292,17 @@ const CYCLE={n:'l', l:'k', k:'h', h:'n'};
 function renderList(){
   $('listSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.d===listDeck));
   const q=$('search').value.trim().toLowerCase();
-  const rows=ITEMS.filter(x=>inDeck(x,listDeck) && (!q || [x.jp,x.kana,x.ro,x.it,x.alt,x.on,x.kun].some(v=>v && v.toLowerCase().includes(q))));
-  if(!rows.length){ $('listBox').innerHTML='<div class="empty">Nessun risultato</div>'; return; }
+  const rows=ITEMS.filter(x=>inDeck(x,listDeck) && (!q || [x.jp,x.kana,x.ro,x.it,L(x.it),x.alt,x.on,x.kun].some(v=>v && v.toLowerCase().includes(q))));
+  if(!rows.length){ $('listBox').innerHTML=`<div class="empty">${L('Nessun risultato')}</div>`; return; }
   $('listBox').innerHTML = rows.map(x=>{
-    const sub = x.d==='w' ? `B${x.b+1} · ${x.kana!==x.jp?x.kana+' · ':''}${x.ro} — ${x.it}` : x.d==='j' ? `${x.it} · ${x.on||''}${x.kun?' · '+x.kun:''}` : x.d==='g' ? `${x.theme} · ${x.ro}${x.it?' — '+x.it:''}` : `${x.theme} · ${x.ro}`;
-    return `<div class="item"><div class="w"><span class="jp">${esc(x.jp)}</span><small>${esc(sub)}</small></div><button class="status-tag st-${st(x.id)}" data-id="${esc(x.id)}">${ST_NAME[st(x.id)]}</button></div>`;
+    const sub = x.d==='w' ? `B${x.b+1} · ${x.kana!==x.jp?x.kana+' · ':''}${x.ro} — ${L(x.it)}` : x.d==='j' ? `${L(x.it)} · ${x.on||''}${x.kun?' · '+x.kun:''}` : x.d==='g' ? `${L(x.theme)} · ${x.ro}${x.it?' — '+L(x.it):''}` : `${L(x.theme)} · ${x.ro}`;
+    return `<div class="item"><div class="w"><span class="jp">${esc(x.jp)}</span><small>${esc(sub)}</small></div><button class="status-tag st-${st(x.id)}" data-id="${esc(x.id)}">${L(ST_NAME[st(x.id)])}</button></div>`;
   }).join('');
 }
 $('listBox').addEventListener('click',e=>{
   const b=e.target.closest('button[data-id]'); if(!b) return;
   const id=b.dataset.id, nv=CYCLE[st(id)]; setStatus(id,nv);
-  b.className='status-tag st-'+nv; b.textContent=ST_NAME[nv];
+  b.className='status-tag st-'+nv; b.textContent=L(ST_NAME[nv]);
 });
 $('listSeg').addEventListener('click',e=>{ const b=e.target.closest('button[data-d]'); if(!b) return; listDeck=b.dataset.d; renderList(); });
 $('search').addEventListener('input',renderList);
@@ -2219,19 +2347,19 @@ function renderCards(){
   const groups = CUSTOM.blocks.length ? CUSTOM.blocks.map((name,i)=>{
     const n = CUSTOM.words.filter(w=>w.block===name).length;
     return `<div class="crow"><span class="rid">${IC_FOLDER}</span>
-      <div class="w"><b>${esc(name)}</b><small>${n} ${n===1?'parola':'parole'}</small></div>
-      <button class="mini-btn" data-gedit="${i}" aria-label="Rinomina gruppo">${IC_EDIT}</button>
-      <button class="mini-btn danger" data-gdel="${i}" aria-label="Elimina gruppo">${IC_DEL}</button></div>`;
+      <div class="w"><b>${esc(name)}</b><small>${n} ${n===1?L('parola'):L('parole')}</small></div>
+      <button class="mini-btn" data-gedit="${i}" aria-label="${L('Rinomina gruppo')}">${IC_EDIT}</button>
+      <button class="mini-btn danger" data-gdel="${i}" aria-label="${L('Elimina gruppo')}">${IC_DEL}</button></div>`;
   }).join('') : '';
-  $('myGroups').innerHTML = groups ? `<div class="card-list">${groups}</div>` : `<div class="cards-empty">Nessun gruppo tuo.<br>Tocca “+ Gruppo” per crearne uno.</div>`;
+  $('myGroups').innerHTML = groups ? `<div class="card-list">${groups}</div>` : `<div class="cards-empty">${L('Nessun gruppo tuo.')}<br>${L('Tocca “+ Gruppo” per crearne uno.')}</div>`;
 
   const words = CUSTOM.words.length ? CUSTOM.words.map(w=>{
     const rd = (w.kana && w.kana!==w.jp ? esc(w.kana)+' · ' : '') + esc(w.ro||romaji(w.kana||w.jp));
     return `<div class="crow"><div class="w"><span class="jp">${esc(w.jp)}</span><small>${rd} — ${esc(w.it)} · ${esc(w.block)}</small></div>
-      <button class="mini-btn" data-wedit="${esc(w.id)}" aria-label="Modifica parola">${IC_EDIT}</button>
-      <button class="mini-btn danger" data-wdel="${esc(w.id)}" aria-label="Elimina parola">${IC_DEL}</button></div>`;
+      <button class="mini-btn" data-wedit="${esc(w.id)}" aria-label="${L('Modifica parola')}">${IC_EDIT}</button>
+      <button class="mini-btn danger" data-wdel="${esc(w.id)}" aria-label="${L('Elimina parola')}">${IC_DEL}</button></div>`;
   }).join('') : '';
-  $('myWords').innerHTML = words ? `<div class="card-list">${words}</div>` : `<div class="cards-empty">Ancora nessuna parola tua.<br>Tocca “+ Parola” per aggiungerne una.</div>`;
+  $('myWords').innerHTML = words ? `<div class="card-list">${words}</div>` : `<div class="cards-empty">${L('Ancora nessuna parola tua.')}<br>${L('Tocca “+ Parola” per aggiungerne una.')}</div>`;
 }
 $('myGroups').addEventListener('click',e=>{
   const ed=e.target.closest('[data-gedit]'); if(ed){ openGroupForm(+ed.dataset.gedit); return; }
@@ -2255,9 +2383,9 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !$('mdl').hidden
 function openGroupForm(gi){
   const editing = Number.isInteger(gi) && gi>=0;
   const name = editing ? CUSTOM.blocks[gi] : '';
-  openModal(`<h2>${editing?'Rinomina gruppo':'Nuovo gruppo'}</h2>
-    <div class="field"><label>Nome del gruppo</label><input id="mg_name" value="${esc(name)}" placeholder="Es. Verbi · Viaggio · Lavoro" maxlength="40"></div>
-    <div class="mdl-actions">${editing?`<button class="btn del" id="mg_del">Elimina</button>`:''}<button class="btn primary" id="mg_save">Salva</button></div>`);
+  openModal(`<h2>${editing?L('Rinomina gruppo'):L('Nuovo gruppo')}</h2>
+    <div class="field"><label>${L('Nome del gruppo')}</label><input id="mg_name" value="${esc(name)}" placeholder="${L('Es. Verbi · Viaggio · Lavoro')}" maxlength="40"></div>
+    <div class="mdl-actions">${editing?`<button class="btn del" id="mg_del">${L('Elimina')}</button>`:''}<button class="btn primary" id="mg_save">${L('Salva')}</button></div>`);
   setTimeout(()=>$('mg_name').focus(),60);
   $('mg_save').onclick=()=>{
     const v=$('mg_name').value.trim(); if(!v){ toast('Scrivi un nome'); return; }
@@ -2272,7 +2400,7 @@ function openGroupForm(gi){
 function delGroup(gi){
   const name=CUSTOM.blocks[gi]; if(name==null) return;
   const inGroup=CUSTOM.words.filter(w=>w.block===name);
-  if(!confirm(inGroup.length ? `Eliminare il gruppo “${name}” e le sue ${inGroup.length} parole?` : `Eliminare il gruppo “${name}”?`)) return;
+  if(!confirm(inGroup.length ? `${L('Eliminare il gruppo')} “${name}” ${L('e le sue')} ${inGroup.length} ${L('parole?')}` : `${L('Eliminare il gruppo')} “${name}”?`)) return;
   inGroup.forEach(w=>{ delete state.s[w.id]; });
   CUSTOM.words = CUSTOM.words.filter(w=>w.block!==name);
   CUSTOM.blocks.splice(gi,1);
@@ -2286,13 +2414,13 @@ function openWordForm(id){
   if(editing && !w) return;
   const allBlocks = [...CUSTOM.blocks, ...BUILTIN_BLOCKS.filter(b=>!CUSTOM.blocks.includes(b))];
   const opts = allBlocks.map(b=>`<option value="${esc(b)}"${b===w.block?' selected':''}>${esc(b)}</option>`).join('');
-  openModal(`<h2>${editing?'Modifica parola':'Nuova parola'}</h2>
-    <div class="field"><label>Giapponese</label><input id="mw_jp" class="jp" value="${esc(w.jp)}" placeholder="学校"></div>
-    <div class="field"><label>Lettura in kana</label><input id="mw_kana" class="jp" value="${esc(w.kana||'')}" placeholder="がっこう"><div class="hintline">Lascia vuoto se la parola è già in kana.</div></div>
-    <div class="field"><label>Italiano</label><input id="mw_it" value="${esc(w.it)}" placeholder="scuola"></div>
-    <div class="field"><label>Romaji</label><input id="mw_ro" value="${esc(w.ro||'')}" placeholder="automatico"><div class="hintline">Vuoto = lo calcolo io dai kana.</div></div>
-    <div class="field"><label>Gruppo</label><select id="mw_g">${opts||'<option value="">(crea un gruppo)</option>'}</select><div class="hintline">Puoi metterla anche in un blocco già esistente.</div></div>
-    <div class="mdl-actions">${editing?`<button class="btn del" id="mw_del">Elimina</button>`:''}<button class="btn primary" id="mw_save">Salva</button></div>`);
+  openModal(`<h2>${editing?L('Modifica parola'):L('Nuova parola')}</h2>
+    <div class="field"><label>${L('Giapponese')}</label><input id="mw_jp" class="jp" value="${esc(w.jp)}" placeholder="学校"></div>
+    <div class="field"><label>${L('Lettura in kana')}</label><input id="mw_kana" class="jp" value="${esc(w.kana||'')}" placeholder="がっこう"><div class="hintline">${L('Lascia vuoto se la parola è già in kana.')}</div></div>
+    <div class="field"><label>${L('Italiano')}</label><input id="mw_it" value="${esc(w.it)}" placeholder="${L('scuola')}"></div>
+    <div class="field"><label>Romaji</label><input id="mw_ro" value="${esc(w.ro||'')}" placeholder="${L('automatico')}"><div class="hintline">${L('Vuoto = lo calcolo io dai kana.')}</div></div>
+    <div class="field"><label>${L('Gruppo')}</label><select id="mw_g">${opts||`<option value="">${L('(crea un gruppo)')}</option>`}</select><div class="hintline">${L('Puoi metterla anche in un blocco già esistente.')}</div></div>
+    <div class="mdl-actions">${editing?`<button class="btn del" id="mw_del">${L('Elimina')}</button>`:''}<button class="btn primary" id="mw_save">${L('Salva')}</button></div>`);
   setTimeout(()=>$('mw_jp').focus(),60);
   $('mw_save').onclick=()=>{
     const jp=$('mw_jp').value.trim(), it=$('mw_it').value.trim();
@@ -2308,7 +2436,7 @@ function openWordForm(id){
   if(editing) $('mw_del').onclick=()=>delWord(id);
 }
 function delWord(id){
-  if(!confirm('Eliminare questa parola?')) return;
+  if(!confirm(L('Eliminare questa parola?'))) return;
   delete state.s[id];
   CUSTOM.words = CUSTOM.words.filter(w=>w.id!==id);
   persist(); saveCustom(); buildItems(); closeModal(); renderCards(); toast('Parola eliminata');
@@ -2539,12 +2667,12 @@ const GENKI_REVIEW = [
 function renderRipasso(){
   const box = $('ripassoBox');
   box.innerHTML = GENKI_REVIEW.map(les => `
-    <p class="label">${les.title} · ${les.sub}</p>
+    <p class="label">${L(les.title)} · ${L(les.sub)}</p>
     ${les.points.map(p=>`
       <div class="gp">
-        <div class="gp-top"><span class="gp-pat">${p.pat}</span><span class="gp-pat-ro">${p.patRo}</span><span class="gp-mean">${p.mean}</span></div>
-        <div class="gp-note">${p.note}</div>
-        ${p.ex.map(e=>`<div class="gp-ex"><span class="gp-jp">${e[0]}</span><span class="gp-ro">${e[1]}</span><span class="gp-it">${e[2]}</span></div>`).join('')}
+        <div class="gp-top"><span class="gp-pat">${p.pat}</span><span class="gp-pat-ro">${p.patRo}</span><span class="gp-mean">${L(p.mean)}</span></div>
+        <div class="gp-note">${L(p.note)}</div>
+        ${p.ex.map(e=>`<div class="gp-ex"><span class="gp-jp">${e[0]}</span><span class="gp-ro">${e[1]}</span><span class="gp-it">${L(e[2])}</span></div>`).join('')}
       </div>`).join('')}
   `).join('');
 }
@@ -2679,8 +2807,8 @@ KANA_ROWS.forEach(r=>{ r.h.forEach((c,i)=>{ KANA_RO[c]=r.r[i]; }); r.k.forEach((
 function startBuild(){ build={dir:(prefs.buildDir==='h2r'?'h2r':'r2h'),queue:shuffle(buildPool()),i:0,ok:0,done:0,item:null,picked:[],bank:[],units:[],checked:false,correct:false}; showBuild(); }
 function showBuild(){
   $('buildScriptSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.ws===prefs.writeScript));
-  $('buildTitle').textContent = prefs.writeScript==='k'?'Scrivi in katakana':'Scrivi in hiragana';
-  if(!build.queue.length){ $('buildBox').innerHTML='<p class="note">Nessuna parola disponibile con i '+(prefs.writeScript==='k'?'katakana':'hiragana')+' sbloccati finora.</p>'; $('buildScore').textContent=''; return; }
+  $('buildTitle').textContent = prefs.writeScript==='k'?L('Scrivi in katakana'):L('Scrivi in hiragana');
+  if(!build.queue.length){ $('buildBox').innerHTML=`<p class="note">${L('Nessuna parola disponibile con i kana sbloccati finora.')}</p>`; $('buildScore').textContent=''; return; }
   if(build.i>=build.queue.length){ build.i=0; build.queue=shuffle(build.queue); }
   const it=build.item=build.queue[build.i];
   build.picked=[]; build.checked=false; build.correct=false;
@@ -2710,18 +2838,17 @@ function renderBuild(){
   const bank=build.bank.map((t,i)=>`<button class="hb-tile${h2r?' hb-tile-ro':''}${t.used?' used':''}" data-tile="${i}"${t.used?' disabled':''}>${esc(t.ch)}</button>`).join('');
   let banner='';
   if(build.checked) banner=build.correct
-    ? `<div class="hb-result ok">Giusto! ${esc(it.jp)} = ${esc(it.ro)}${it.it?' · '+esc(it.it):''}</div>`
-    : `<div class="hb-result bad">Non ancora — togli una tessera o premi Avanti</div>`;
+    ? `<div class="hb-result ok">${L('Giusto!')} ${esc(it.jp)} = ${esc(it.ro)}${it.it?' · '+esc(L(it.it)):''}</div>`
+    : `<div class="hb-result bad">${L('Non ancora — togli una tessera o premi Avanti')}</div>`;
   const prompt = h2r
-    ? `<div class="hb-prompt"><span class="hb-jp">${esc(it.jp)}</span>${it.it?`<span class="hb-it">${esc(it.it)}</span>`:''}</div>`
-    : `<div class="hb-prompt"><span class="hb-ro">${esc(it.ro)}</span>${it.it?`<span class="hb-it">${esc(it.it)}</span>`:''}</div>`;
+    ? `<div class="hb-prompt"><span class="hb-jp">${esc(it.jp)}</span>${it.it?`<span class="hb-it">${esc(L(it.it))}</span>`:''}</div>`
+    : `<div class="hb-prompt"><span class="hb-ro">${esc(it.ro)}</span>${it.it?`<span class="hb-it">${esc(L(it.it))}</span>`:''}</div>`;
   $('buildBox').innerHTML=`${prompt}<div class="hb-slots">${slots}</div>${banner}<div class="hb-bank">${bank}</div>`;
   $('buildScore').textContent=`${build.ok} / ${build.done}`;
-  const sc = prefs.writeScript==='k'?'katakana':'hiragana';
-  $('buildHint').innerHTML = (h2r ? ('Leggi la parola in '+sc+' e componi il romaji, in ordine.') : ('Leggi il romaji e tocca i '+sc+' giusti, in ordine.')) + ' <small>Solo parole coi simboli sbloccati. Tocca una casella piena per toglierla.</small>';
+  $('buildHint').innerHTML = (h2r ? L('Leggi la parola in kana e componi il romaji, in ordine.') : L('Leggi il romaji e tocca i kana giusti, in ordine.')) + ` <small>${L('Solo parole coi simboli sbloccati. Tocca una casella piena per toglierla.')}</small>`;
   $('buildDirSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.bd===build.dir));
   $('buildScriptSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.ws===prefs.writeScript));
-  $('buildTitle').textContent = prefs.writeScript==='k'?'Scrivi in katakana':'Scrivi in hiragana';
+  $('buildTitle').textContent = prefs.writeScript==='k'?L('Scrivi in katakana'):L('Scrivi in hiragana');
 }
 function pickTile(i){
   if(!build || (build.checked && build.correct)) return;
@@ -2759,7 +2886,7 @@ const drawPool=()=>ITEMS.filter(x=>x.d===prefs.writeScript && (prefs.kgroups[pre
 function startDraw(){ draw={queue:shuffle(drawPool()), i:0, item:null, revealed:false}; showDraw(); }
 function showDraw(){
   $('drawScriptSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.ws===prefs.writeScript));
-  $('drawTitle').textContent = prefs.writeScript==='k'?'Disegna i katakana':'Disegna gli hiragana';
+  $('drawTitle').textContent = prefs.writeScript==='k'?L('Disegna i katakana'):L('Disegna gli hiragana');
   if(!draw.queue.length){ $('drawRo').textContent='—'; $('drawJp').textContent='—'; return; }
   if(draw.i>=draw.queue.length){ draw.i=0; draw.queue=shuffle(draw.queue); }
   draw.item=draw.queue[draw.i]; draw.revealed=false;
@@ -2773,7 +2900,7 @@ function renderDraw(){
   $('drawReveal').lastChild.textContent = draw.revealed ? 'Nascondi' : 'Mostra soluzione';
   $('drawScore').textContent=`${draw.i+1} / ${draw.queue.length}`;
   $('drawScriptSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.ws===prefs.writeScript));
-  $('drawTitle').textContent = prefs.writeScript==='k'?'Disegna i katakana':'Disegna gli hiragana';
+  $('drawTitle').textContent = prefs.writeScript==='k'?L('Disegna i katakana'):L('Disegna gli hiragana');
 }
 function sizePad(){
   const c=$('drawPad'); const r=c.getBoundingClientRect(); if(!r.width) return;
@@ -2877,13 +3004,13 @@ function renderReading(){
     $('readMean').textContent=sub;
   } else {
     $('readKana').textContent=it.k;
-    $('readMean').textContent=it.it;
+    $('readMean').textContent=L(it.it);
   }
   $('readCard').classList.toggle('flipped', reading.revealed);
-  $('readReveal').lastChild.textContent = reading.revealed?'Nascondi':'Mostra soluzione';
+  $('readReveal').lastChild.textContent = reading.revealed?L('Nascondi'):L('Mostra soluzione');
   $('readScore').textContent=`${reading.i+1} / ${reading.queue.length}`;
-  $('readLab').textContent = isO ? 'dillo in giapponese' : 'leggi il prezzo';
-  $('readHint').textContent = isO ? "Guarda l'orario e dillo in giapponese, poi gira la carta." : 'Leggi il prezzo ad alta voce, poi gira la carta.';
+  $('readLab').textContent = isO ? L('dillo in giapponese') : L('leggi il prezzo');
+  $('readHint').textContent = isO ? L("Guarda l'orario e dillo in giapponese, poi gira la carta.") : L('Leggi il prezzo ad alta voce, poi gira la carta.');
   $('readSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.m===reading.mode));
   $('readFmtSeg').hidden = !isO;
   if(isO){ $('readFmtSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.f===(prefs.readFmt||'all'))); }
@@ -2983,12 +3110,12 @@ let story={i:0, revealed:false};
 function renderStory(){
   const s=STORIES[story.i]; if(!s) return;
   $('storyTitle').textContent=s.t;
-  $('storyTitleIt').textContent=s.it;
+  $('storyTitleIt').textContent=L(s.it);
   $('storyText').textContent=s.jp;
-  $('storyIt').textContent=s.tr;
+  $('storyIt').textContent=L(s.tr);
   $('storyRo').textContent=s.ro;
   $('storyReveal').hidden=!story.revealed;
-  $('storyRevealBtn').lastChild.textContent = story.revealed?'Nascondi traduzione':'Mostra traduzione';
+  $('storyRevealBtn').lastChild.textContent = story.revealed?L('Nascondi traduzione'):L('Mostra traduzione');
   $('storyScore').textContent=`${story.i+1} / ${STORIES.length}`;
 }
 function goStory(i){ story.i=(i+STORIES.length)%STORIES.length; story.revealed=false; renderStory(); }
@@ -2999,16 +3126,16 @@ $('storyNext').onclick=()=>goStory(story.i+1);
 $('storyRevealBtn').onclick=()=>{ story.revealed=!story.revealed; renderStory(); };
 
 /* ---------- dizionario (ricerca significato) ---------- */
-function dictSrc(x){ return x.custom?'Le mie parole': x.d==='w'?'Parole': x.d==='g'?'GENKI': x.d==='h'?'Hiragana': x.d==='k'?'Katakana':''; }
+function dictSrc(x){ return x.custom?L('Le mie parole'): x.d==='w'?L('Parole'): x.d==='g'?'GENKI': x.d==='h'?'Hiragana': x.d==='k'?'Katakana':''; }
 function renderDict(){
   const box=$('dictResults'); if(!box) return;
   const q=$('dictInput').value.trim().toLowerCase();
-  if(!q){ box.innerHTML='<div class="empty">Scrivi una parola per cercarne il significato.</div>'; return; }
-  const rows=ITEMS.filter(x=>[x.jp,x.kana,x.ro,x.it].some(v=>v && String(v).toLowerCase().includes(q))).slice(0,80);
-  if(!rows.length){ box.innerHTML='<div class="empty">Nessun risultato</div>'; return; }
+  if(!q){ box.innerHTML=`<div class="empty">${L('Scrivi una parola per cercarne il significato.')}</div>`; return; }
+  const rows=ITEMS.filter(x=>[x.jp,x.kana,x.ro,x.it,L(x.it)].some(v=>v && String(v).toLowerCase().includes(q))).slice(0,80);
+  if(!rows.length){ box.innerHTML=`<div class="empty">${L('Nessun risultato')}</div>`; return; }
   box.innerHTML=rows.map(x=>{
     const reading=[(x.kana&&x.kana!==x.jp)?x.kana:'', x.ro].filter(Boolean).join(' · ');
-    const mean=x.it?(' — '+x.it):'';
+    const mean=x.it?(' — '+L(x.it)):'';
     return `<div class="item"><div class="w"><span class="jp">${esc(x.jp)}</span><small>${esc(reading)}${esc(mean)}</small></div><span class="dict-src">${esc(dictSrc(x))}</span></div>`;
   }).join('');
 }
@@ -3034,9 +3161,11 @@ $('dictKbd').addEventListener('click',e=>{
 });
 
 /* ================= BOOT ================= */
+captureI18nBaseline();
 applyTheme();
 buildItems();
 renderHome();
+applyLang();
 window.history.replaceState({screen:'home', depth:0}, '');
 { const c=syncCfg(); if(c.auto && c.url && c.code) syncPull(false); }
 </script>

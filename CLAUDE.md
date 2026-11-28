@@ -66,8 +66,11 @@ serves them directly. `.nojekyll` is present so Pages serves files as-is.
     blocks/chapters/kana-groups, toggles…). Default:
     ```js
     {deck:'w', kk:'kana', group:'n', dir:'f', len:20, blocks:[], gch:[], kkScript:'h',
-     kgroups:{h:KG_DEFAULT.slice(), k:[]}, readFmt:'all', buildDir:'r2h', showRo:true}
+     kgroups:{h:KG_DEFAULT.slice(), k:[]}, readFmt:'all', buildDir:'r2h', showRo:true,
+     writeScript:'h', lang:'it'}
     ```
+    `writeScript` ('h'|'k') = hiragana/katakana for the Scrivi/Disegna exercises; `lang` ('it'|'en')
+    = UI language (see §11). The `kkStartV1` migration enables katakana groups a/ka/sa/ta by default.
     `prefs` has one-time migration guards (e.g. `hExtV2`) — add a new guard when you change
     defaults, so existing users' saved prefs upgrade without clobbering their choices.
   - `kotoba-custom-v1` — user-created words/groups (see §4).
@@ -123,7 +126,12 @@ Content is authored as **raw template strings** parsed by `buildItems()`:
     tiles, uses `KANA_RO` map). Words come from `BUILD_ITEMS` (includes gojūon + dakuten words).
     Yōon stays draw-only.
   - **"Disegna gli hiragana"** (`#draw`, home `openDraw`): canvas tracing; auto-includes any
-    enabled hiragana group.
+    enabled kana group.
+  - Both have a **Hiragana/Katakana toggle** (`buildScriptSeg`/`drawScriptSeg` → shared pref
+    `prefs.writeScript`) to do the exact same exercise with katakana. Build uses `BUILD_ITEMS` for
+    hiragana and a dedicated **`BUILD_ITEMS_K`** (katakana loanwords using only a/ka/sa/ta rows) for
+    katakana; `writeSet()`/`drawPool()` filter by the active script's `kgroups[script]`. `KANA_RO`
+    maps both scripts' chars → romaji (so h2r works for katakana too).
 - **"Leggere"** (`#reading`, home `openReading`): flip-card reading drill with an **Orari / Prezzi**
   segment and a format toggle (`readFmt`: Rōmaji / かな / 漢字 / Tutti). Emphasizes irregular
   readings (よじ/しちじ/くじ, さんびゃく/ろっぴゃく/はっぴゃく, せん/さんぜん/はっせん).
@@ -137,7 +145,8 @@ Content is authored as **raw template strings** parsed by `buildItems()`:
 - **"Dizionario"** (`#dict`, home `openDict`): searches all ITEMS by it/jp/kana/romaji substring,
   with an on-screen **hiragana keyboard** (`buildDictKbd()`).
 - **"Ripasso GENKI"** (`#ripasso`, home `openRipasso`): a grammar "bignami" (`GENKI_REVIEW`),
-  Lezione 1 + Lezione 2.
+  Lezione 1 + Lezione 2 (through p.63: includes the ～ね/～よ sentence-final particles and
+  … を ください). Still standard-GENKI content (no PDF on disk).
 - **Elenco** (`#list`) and **Le mie parole** (`#cards`); Export/Import JSON backup.
 - Home section buttons are tinted by section color: **Parole `#2B9FDA`**, **Kana `#FF6F9F`**,
   **GENKI `#4FA07A`** (`.t-parole` / `.t-kana` / `.t-genki`).
@@ -221,3 +230,25 @@ versionCode/versionName for a release. (If you re-clone the APK project, re-read
   `~/.claude/projects/…`). This file is the distilled substitute; optionally copy those transcripts
   too if you want the raw history.
 - Re-create local verification tooling as needed (static server; headless Edge/Chrome for PDFs).
+
+## 11. Internationalization (Italian / English) — IMPORTANT for any UI change
+
+The app has a full **IT/EN language toggle** (`langBtn` next to the theme button; pref `prefs.lang`).
+Architecture — one mechanism, keyed by the **exact Italian string**:
+- **`TR`** = one big map built via several `Object.assign(TR, {…})` calls (Italian → English): UI
+  strings, all ~588 word/GENKI **meanings**, block/chapter/theme/group names, prices, the 20 story
+  titles+translations, and the grammar (ripasso) notes/means/examples.
+- **`L(s)`** = `prefs.lang==='en' && TR[s]!=null ? TR[s] : s` (falls back to the Italian). Used
+  everywhere a user-visible Italian string is emitted dynamically, e.g. card meanings `L(x.it)`,
+  `L(G.name)`, `toast()` auto-applies `L`.
+- **Static HTML** is NOT marked up per-element. `captureI18nBaseline()` (called at init, before the
+  first render) snapshots every static text node + aria-label/placeholder; `applyLang()` re-walks
+  and replaces each from the baseline via `TR` (Japanese/romaji/numbers aren't keys, so they're left
+  alone). Dynamic containers are re-rendered with `L()` and are skipped by the walk.
+- The lang toggle calls `applyLang()` + `renderHome()` + `renderFor(current)`.
+
+**When you add ANY new user-visible Italian text:** add its exact string as a key to `TR` with the
+English value. If it's rendered dynamically (JS/innerHTML), also wrap it in `L(...)`. Static HTML
+needs no wrapping — just the TR entry. To verify coverage: load, and with `prefs.lang` left at its
+default walk `document.body` text nodes (excluding `<script>`/`<style>` and dynamic-id containers)
+for any whose trimmed text has no `TR[...]` entry — that lists exactly what's missing.
