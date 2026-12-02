@@ -182,6 +182,11 @@ Il repo ha cambiato natura più volte. In ordine:
   ora `window.history.back()` (tornano all'hub). (3) **Ombre più profonde** (variabili `--shadow`/
   `--shadow-lg` a due livelli) per dare profondità a blocchi e sottoblocchi. i18n IT/EN aggiornato
   per tutte le nuove stringhe. Migrazione prefs `yoonOutV1` pulisce eventuali gruppi yōon salvati.
+- *(da committare)* (2026-12-02, rifinitura) — **Ombre più morbide/diffuse** (su esempio dell'owner:
+  offset verso il basso, blur ampio, alpha più leggera) e **rimossi tutti i riferimenti a Duolingo**
+  nella UI: il bottone «Mai vista su Duolingo» è ora solo **«Mai vista»**, note e sub dei gruppi
+  riscritti senza citare Duolingo (i18n aggiornato di conseguenza). NB: il vocabolario resta
+  storicamente derivato da Duolingo, ma non è più citato nell'app.
 
 ---
 

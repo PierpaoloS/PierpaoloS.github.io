@@ -27,7 +27,7 @@
   --known:#2FAE78; --known-soft:#D8F3E6; --learn:#FF6A45; --learn-soft:#FFE4DB;
   --new:#9FB0BC; --new-soft:#E8EEF2; --ramune:#2B9FDA; --ramune-soft:#DDF0FB;
   --sakura:#FF7EAE; --sakura-soft:#FFE3EE; --yuzu:#FFBE2E; --yuzu-soft:#FFF1CC; --yuzu-ink:#B87D00;
-  --shadow:0 2px 6px -2px rgba(27,42,53,.16), 0 16px 34px -14px rgba(27,42,53,.34); --shadow-lg:0 6px 14px -6px rgba(27,42,53,.22), 0 30px 56px -20px rgba(27,42,53,.42);
+  --shadow:0 6px 14px -8px rgba(27,42,53,.10), 0 20px 38px -10px rgba(27,42,53,.20); --shadow-lg:0 10px 20px -10px rgba(27,42,53,.12), 0 30px 58px -14px rgba(27,42,53,.24);
   --jp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
   --display:"Fredoka","Nunito",system-ui,sans-serif;
   --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -39,7 +39,7 @@
     --known:#43C98E; --known-soft:#173A2C; --learn:#FF8261; --learn-soft:#43261E;
     --new:#7F93A0; --new-soft:#22313A; --ramune:#4CB6EC; --ramune-soft:#16334A;
     --sakura:#FF8DB8; --sakura-soft:#44222F; --yuzu:#FFCA4F; --yuzu-soft:#3E3317; --yuzu-ink:#FFCA4F;
-    --shadow:0 2px 6px -2px rgba(0,0,0,.5), 0 16px 34px -14px rgba(0,0,0,.66); --shadow-lg:0 6px 14px -6px rgba(0,0,0,.55), 0 30px 56px -20px rgba(0,0,0,.72);
+    --shadow:0 6px 14px -8px rgba(0,0,0,.45), 0 20px 38px -10px rgba(0,0,0,.6); --shadow-lg:0 10px 20px -10px rgba(0,0,0,.5), 0 30px 58px -14px rgba(0,0,0,.66);
   }
 }
 :root[data-theme="dark"]{
@@ -448,7 +448,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
       <div class="meter" id="genkiMeter"></div>
       <div class="legend" id="genkiLegend"></div>
     </button>
-    <p class="note">Lista ricostruita dal corso Duolingo fino a circa Sezione 2 · Unità 23, divisa in blocchi che seguono l'ordine del corso (circa 2–3 unità ciascuno). Durante lo swipe puoi segnare «Mai vista» le parole che su Duolingo non hai mai incontrato: finiscono in un gruppo a parte.</p>
+    <p class="note">Vocabolario diviso in blocchi che seguono l'ordine di studio (circa 2–3 unità per blocco). Durante lo swipe puoi segnare «Mai vista» le parole che non hai mai incontrato: finiscono in un gruppo a parte.</p>
   </section>
 
   <!-- HUB SEZIONE -->
@@ -497,7 +497,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
       <button class="act flip" id="btnFlip" aria-label="Gira la carta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7"/><path d="M20 4v4.7h-4.7"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.3"/><path d="M4 20v-4.7h4.7"/></svg></button>
       <button class="act util ro ro-tgl" id="btnRomaji" aria-label="Mostra o nascondi il romaji" aria-pressed="true">R</button>
     </div>
-    <button class="unseen-btn" id="btnUnseen" aria-label="Segna come mai vista su Duolingo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7a11 11 0 0 1-5-1.2"/><circle cx="12" cy="12" r="2.5"/><path d="M3 3l18 18"/></svg>Mai vista su Duolingo</button>
+    <button class="unseen-btn" id="btnUnseen" aria-label="Segna come mai vista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7a11 11 0 0 1-5-1.2"/><circle cx="12" cy="12" r="2.5"/><path d="M3 3l18 18"/></svg>Mai vista</button>
   </section>
 
   <!-- DONE -->
@@ -718,7 +718,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
 
 <script>
 /* ================= DATA =================
-   @ = blocco (circa 2-3 unità Duolingo), # = argomento, poi: giapponese|kana|italiano|romaji (opzionale) */
+   @ = blocco (circa 2-3 unità), # = argomento, poi: giapponese|kana|italiano|romaji (opzionale) */
 const RAW_WORDS = `
 @Primi passi
 #Saluti
@@ -1856,7 +1856,7 @@ Object.assign(TR, {
 "p.39 · Espressioni":"p.39 · Expressions","p.39 · Vocaboli":"p.39 · Vocabulary","p.39 · Paesi":"p.39 · Countries","p.39 · Materie":"p.39 · Subjects","p.39-40 · Professioni":"p.39-40 · Professions","p.40 · Famiglia":"p.40 · Family","p.41 · Frasi: X は Y です":"p.41 · Sentences: X は Y です","p.42 · Frasi: domande (か)":"p.42 · Sentences: questions (か)","p.43 · Frasi: Nome の Nome":"p.43 · Sentences: Noun の Noun","Uso comune · Espressioni":"Common use · Expressions","Uso comune · Verbi":"Common use · Verbs","Uso comune · Ristorante e negozi":"Common use · Restaurant and shops","Uso comune · In giro":"Common use · Out and about","Dimostrativi · pronomi (これ/それ/あれ/どれ)":"Demonstratives · pronouns (これ/それ/あれ/どれ)","Dimostrativi · + nome (この/その/あの/どの)":"Demonstratives · + noun (この/その/あの/どの)","Dimostrativi · luoghi (ここ/そこ/あそこ/どこ)":"Demonstratives · places (ここ/そこ/あそこ/どこ)","Dimostrativi · cortese (こちら…)":"Demonstratives · polite (こちら…)","Lezione 2 · Cose":"Lesson 2 · Things","Lezione 2 · Luoghi":"Lesson 2 · Places","Lezione 2 · Utili":"Lesson 2 · Useful","Lezione 2 · Frasi":"Lesson 2 · Sentences","Numeri 0-10":"Numbers 0-10","Lezione 1 · parole in più":"Lesson 1 · extra words",
 "Primi passi":"First steps","Al ristorante":"At the restaurant","Presentarsi e famiglia":"Introductions and family","In città":"In the city","Trasporti e direzioni":"Transport and directions","Orari":"Time","Giorni, stagioni e meteo":"Days, seasons and weather","Casa, oggetti e colori":"Home, objects and colors","Azioni quotidiane":"Daily actions","Descrivere":"Describing","Tempo libero e shopping":"Free time and shopping","Corpo, scuola e lavoro":"Body, school and work","Parole lezioni":"Lesson words",
 "Lezione 1":"Lesson 1","Uso comune":"Common use","Lezione 2":"Lesson 2","Numeri e saluti":"Numbers and greetings",
-"Da imparare":"To learn","Quelle scartate a sinistra":"Swiped left","Nuove":"New","Mai studiate qui":"Never studied here","Le so già":"Known","Ripasso di mantenimento":"Maintenance review","Mai viste":"Never seen","Segnate: mai viste su Duolingo":"Marked: never seen on Duolingo","Mix":"Mix","Tutto, incluse le mai viste":"Everything, including never-seen",
+"Da imparare":"To learn","Quelle scartate a sinistra":"Swiped left","Nuove":"New","Mai studiate qui":"Never studied here","Le so già":"Known","Ripasso di mantenimento":"Maintenance review","Mai viste":"Never seen","Segnate: mai viste":"Marked: never seen","Mix":"Mix","Tutto, incluse le mai viste":"Everything, including never-seen",
 "300 yen · IRREGOLARE: san-byaku":"300 yen · IRREGULAR: san-byaku","600 yen · IRREGOLARE: rop-pyaku":"600 yen · IRREGULAR: rop-pyaku","800 yen · IRREGOLARE: hap-pyaku":"800 yen · IRREGULAR: hap-pyaku","1000 yen · sen (non ichi-sen)":"1000 yen · sen (not ichi-sen)","3000 yen · IRREGOLARE: san-zen":"3000 yen · IRREGULAR: san-zen","8000 yen · IRREGOLARE: has-sen":"8000 yen · IRREGULAR: has-sen","10.000 yen · ichi-man":"10,000 yen · ichi-man","quanto costa? (ikura)":"how much? (ikura)",
 "gamba / piede":"leg / foot","stagno":"pond","pietra":"stone","mucca":"cow","collina":"hill","viso":"face","cachi":"persimmon","voce":"voice","sakè":"sake","sale":"salt","sabbia":"sand","mondo":"world","polpo":"octopus","luna":"moon","stamattina":"this morning","papà":"dad","stoffa":"cloth","nave":"ship","stella":"star","osso":"bone","alto / caro":"tall / expensive","scatola":"box","fiore / naso":"flower / nose","è un gatto":"it's a cat","è un cane":"it's a dog","è un pesce":"it's a fish","gatto e cane":"cat and dog","scarpe rosse":"red shoes","dentro la scatola":"inside the box","casa di pietra":"stone house","la voce del gatto":"the cat's voice","uccello":"bird","orecchie":"ears","pioggia / caramella":"rain / candy","automobile":"car","città":"city","bosco":"woods","sogno":"dream","notte / sera":"night / evening","montagna e mare":"mountain and sea","cielo azzurro":"blue sky","uccello rosso":"red bird","maiale":"pig","vento / raffreddore":"wind / cold","elefante":"elephant","soba / vicino":"soba / near","riso / pasto":"rice / meal","Monte Fuji":"Mount Fuji","bere acqua":"to drink water","mangiare (il pasto)":"to eat (a meal)","cielo":"sky","bacio":"kiss","calamaro":"squid","anguria":"watermelon","cacao":"cocoa","cioccolata calda":"hot chocolate","rinoceronte":"rhinoceros","Tailandia":"Thailand","cotoletta":"cutlet","costo":"cost","oasi":"oasis"
 });
@@ -1864,12 +1864,12 @@ Object.assign(TR, {
 Object.assign(TR, {
 "Cosa ripassiamo oggi?":"What shall we review today?","Scorri a destra se la sai, a sinistra se devi ripassarla.":"Swipe right if you know it, left if you need to review it.",
 "Scrivi i kana":"Write kana","Hiragana o katakana: componi dal romaji":"Hiragana or katakana: build from romaji","Disegna i kana":"Draw kana","Hiragana o katakana: scrivi col dito":"Hiragana or katakana: write with your finger","Ripasso GENKI":"GENKI review","Regole di grammatica ed esempi dalle lezioni":"Grammar rules and examples from the lessons","Leggere orari e prezzi":"Reading times and prices","Allena la lettura veloce di 時 e 円":"Practice quick reading of 時 and 円","Storie in hiragana":"Stories in hiragana","20 storielle brevi da leggere, solo hiragana":"20 short stories to read, hiragana only","Le mie parole":"My words","Crea gruppi e aggiungi le tue parole":"Create groups and add your own words","Dizionario":"Dictionary","Cerca una parola (italiano, giapponese o romaji)":"Search a word (Italian, Japanese or romaji)","Elenco e backup":"List and backup","Cerca, sposta tra i gruppi, salva i progressi":"Search, move between groups, save progress",
-"Lista ricostruita dal corso Duolingo fino a circa Sezione 2 · Unità 23, divisa in blocchi che seguono l'ordine del corso (circa 2–3 unità ciascuno). Durante lo swipe puoi segnare «Mai vista» le parole che su Duolingo non hai mai incontrato: finiscono in un gruppo a parte.":"Word list rebuilt from the Duolingo course up to about Section 2 · Unit 23, divided into blocks following the course order (about 2–3 units each). While swiping you can mark words you've never met on Duolingo as «Never seen»: they go into a separate group.",
-"Tema":"Theme","Lingua":"Language","Indietro":"Back","Chiudi sessione":"Close session","Annulla ultima scelta":"Undo last choice","Gira la carta":"Flip the card","Mostra o nascondi il romaji":"Show or hide the romaji","Segna come mai vista su Duolingo":"Mark as never seen on Duolingo","Tastiera hiragana":"Hiragana keyboard","Modifica parola":"Edit word","Elimina parola":"Delete word","Modifica gruppo":"Edit group","Elimina gruppo":"Delete group",
+"Vocabolario diviso in blocchi che seguono l'ordine di studio (circa 2–3 unità per blocco). Durante lo swipe puoi segnare «Mai vista» le parole che non hai mai incontrato: finiscono in un gruppo a parte.":"Vocabulary split into blocks that follow the study order (about 2–3 units per block). While swiping you can mark words you've never met as «Never seen»: they go into a separate group.",
+"Tema":"Theme","Lingua":"Language","Indietro":"Back","Chiudi sessione":"Close session","Annulla ultima scelta":"Undo last choice","Gira la carta":"Flip the card","Mostra o nascondi il romaji":"Show or hide the romaji","Segna come mai vista":"Mark as never seen","Tastiera hiragana":"Hiragana keyboard","Modifica parola":"Edit word","Elimina parola":"Delete word","Modifica gruppo":"Edit group","Elimina gruppo":"Delete group",
 "Tema automatico":"Auto theme","Tema chiaro":"Light theme","Tema scuro":"Dark theme"," (tocca per cambiare)":" (tap to change)",
 "Parole":"Words","Blocchi":"Blocks","Gruppo":"Group","Mostra prima":"Show first","Quante carte":"How many cards","Tutte":"All","Inizia":"Start","Lezioni":"Lessons","Gruppi":"Groups","Tutte le parole":"All words","Tutte le lezioni":"All lessons","carte":"cards","Nessuna carta in questo gruppo":"No cards in this group","blocchi scelti":"blocks selected","lezioni scelte":"lessons selected","appreso":"learned","la so":"known","da imparare":"to learn","nuove":"new","Tutti i gruppi":"All groups","tutti":"all","Tutti":"All","attiva tutti i gruppi":"enable all groups","tocca per togliere tutto":"tap to clear all","gruppi hiragana":"hiragana groups","parole":"words","blocchi":"blocks","card":"cards",
 "Giapponese":"Japanese","Italiano":"Italian","Simbolo":"Symbol","Significato":"Meaning",
-"← Da ripassare":"← To review","La so →":"I know it →","Mai vista su Duolingo":"Never seen on Duolingo",
+"← Da ripassare":"← To review","La so →":"I know it →",
 "Nuova":"New","Da imparare":"To learn","La so":"I know it","Mai vista":"Never seen",
 "Tocca per girare":"Tap to flip","Scorri: ← ripassare · la so →":"Swipe: ← review · I know it →","LA SO!":"I KNOW IT!","RIPASSO":"REVIEW","MAI VISTA":"NEVER SEEN","Blocco":"Block",
 "Sessione finita!":"Session complete!","Da ripassare":"To review","Ripassa quelle sbagliate":"Review the wrong ones","Nuova sessione uguale":"New session, same settings","Torna alla home":"Back to home",
@@ -2137,7 +2137,7 @@ const GROUPS = [
   {k:'l', cls:'g-l', name:'Da imparare', sub:'Quelle scartate a sinistra'},
   {k:'n', cls:'g-n', name:'Nuove', sub:'Mai studiate qui'},
   {k:'k', cls:'g-k', name:'Le so già', sub:'Ripasso di mantenimento'},
-  {k:'h', cls:'g-x', name:'Mai viste', sub:'Segnate: mai viste su Duolingo'},
+  {k:'h', cls:'g-x', name:'Mai viste', sub:'Segnate: mai viste'},
   {k:'m', cls:'g-m', name:'Mix', sub:'Tutto, incluse le mai viste'}
 ];
 function selection(deck){
