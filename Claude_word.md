@@ -172,7 +172,7 @@ Il repo ha cambiato natura più volte. In ordine:
 ### 2026-12
 - *(commit di creazione)* (2026-12-02) — **Creato questo file `Claude_word.md`** (diario di bordo
   completo + regola di auto-aggiornamento) e aggiunto in `CLAUDE.md` un rimando ad esso.
-- *(da committare)* (2026-12-02) — **Home a sezioni + sezione Pronunce (yōon) + ombre.**
+- `c1c7a3e` (2026-12-02) — **Home a sezioni + sezione Pronunce (yōon) + ombre.**
   (1) **Yōon fuori dal mazzo kana**: le 11 righe yōon di `KANA_ROWS` ora hanno flag `yoon:1` e
   NON generano simboli nel mazzo Kana (ora 71+71). Spostate in una **nuova sezione "Pronunce
   (yōon)"** (`#yoon`): swipe su 59 parole vere che contengono yōon (fronte = parola, retro =
@@ -182,7 +182,7 @@ Il repo ha cambiato natura più volte. In ordine:
   ora `window.history.back()` (tornano all'hub). (3) **Ombre più profonde** (variabili `--shadow`/
   `--shadow-lg` a due livelli) per dare profondità a blocchi e sottoblocchi. i18n IT/EN aggiornato
   per tutte le nuove stringhe. Migrazione prefs `yoonOutV1` pulisce eventuali gruppi yōon salvati.
-- *(da committare)* (2026-12-02, rifinitura) — **Ombre più morbide/diffuse** (su esempio dell'owner:
+- `7e286b3` (2026-12-02, rifinitura) — **Ombre più morbide/diffuse** (su esempio dell'owner:
   offset verso il basso, blur ampio, alpha più leggera) e **rimossi tutti i riferimenti a Duolingo**
   nella UI: il bottone «Mai vista su Duolingo» è ora solo **«Mai vista»**, note e sub dei gruppi
   riscritti senza citare Duolingo (i18n aggiornato di conseguenza). NB: il vocabolario resta
@@ -192,8 +192,7 @@ Il repo ha cambiato natura più volte. In ordine:
 
 ## 6. Stato attuale (aggiornato 2026-12-02)
 
-- **Branch attivo:** `main`. ⚠️ **Ultimo lavoro (home a sezioni + yōon + ombre) committato in
-  locale ma NON ancora pushato** — in attesa del "Pusha" dell'owner.
+- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta `7e286b3`).
 - **Root del dominio:** portfolio CV "Serrano Pierpaolo" (statico Bootstrap).
 - **`/kotoba/`:** Kotoba Swipe, PWA monofile. Mazzi: **Parole** (`w`), **Kana** (`kk` → hiragana+
   katakana a gruppi, **solo gojūon+dakuten = 71+71**, yōon spostati fuori), **GENKI** (`g`, ~170
