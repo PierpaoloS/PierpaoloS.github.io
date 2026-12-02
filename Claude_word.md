@@ -172,22 +172,36 @@ Il repo ha cambiato natura più volte. In ordine:
 ### 2026-12
 - *(commit di creazione)* (2026-12-02) — **Creato questo file `Claude_word.md`** (diario di bordo
   completo + regola di auto-aggiornamento) e aggiunto in `CLAUDE.md` un rimando ad esso.
+- *(da committare)* (2026-12-02) — **Home a sezioni + sezione Pronunce (yōon) + ombre.**
+  (1) **Yōon fuori dal mazzo kana**: le 11 righe yōon di `KANA_ROWS` ora hanno flag `yoon:1` e
+  NON generano simboli nel mazzo Kana (ora 71+71). Spostate in una **nuova sezione "Pronunce
+  (yōon)"** (`#yoon`): swipe su 59 parole vere che contengono yōon (fronte = parola, retro =
+  romaji + significato; flag `yoonSession`) + **ripasso chart** dei 33 combo (hiragana/katakana/
+  romaji). (2) **Home ristrutturata**: mostra solo i **3 blocchi** (Parole/Kana/GENKI); toccandone
+  uno si apre un **hub** (`#hub`, config `SECTIONS`) con tutte le sottosezioni. Pulsanti indietro
+  ora `window.history.back()` (tornano all'hub). (3) **Ombre più profonde** (variabili `--shadow`/
+  `--shadow-lg` a due livelli) per dare profondità a blocchi e sottoblocchi. i18n IT/EN aggiornato
+  per tutte le nuove stringhe. Migrazione prefs `yoonOutV1` pulisce eventuali gruppi yōon salvati.
 
 ---
 
 ## 6. Stato attuale (aggiornato 2026-12-02)
 
-- **Branch attivo:** `main` (pulito, allineato a `origin/main`).
+- **Branch attivo:** `main`. ⚠️ **Ultimo lavoro (home a sezioni + yōon + ombre) committato in
+  locale ma NON ancora pushato** — in attesa del "Pusha" dell'owner.
 - **Root del dominio:** portfolio CV "Serrano Pierpaolo" (statico Bootstrap).
-- **`/kotoba/`:** Kotoba Swipe, PWA monofile. Mazzi: **Parole** (`w`), **Kana** (`kk`→hiragana+
-  katakana a gruppi), **GENKI** (`g`, ~166 card: Lezione 1, Uso comune, Lezione 2, Numeri e saluti).
-- **Sezioni/schermi:** `home, setup, study, done, list, cards, ripasso, build, draw, reading,
-  stories, dict`.
+- **`/kotoba/`:** Kotoba Swipe, PWA monofile. Mazzi: **Parole** (`w`), **Kana** (`kk` → hiragana+
+  katakana a gruppi, **solo gojūon+dakuten = 71+71**, yōon spostati fuori), **GENKI** (`g`, ~170
+  card: Lezione 1, Uso comune, Lezione 2 fino a p.63, Numeri e saluti).
+- **Home:** solo i **3 blocchi** (Parole/Kana/GENKI); ognuno apre un **hub** con le sue sottosezioni.
+- **Sezioni/schermi:** `home, hub, setup, study, done, list, cards, ripasso, build, draw, reading,
+  stories, yoon, dict`.
 - **Feature principali attive:** studio a swipe (una mano, toggle R romaji), setup/filtri con
   gruppi e %, esercizi **Scrivi** (bidirezionale, hiragana+katakana) e **Disegna**, **Leggere**
-  (orari/prezzi), **Storie in hiragana** (20), **Dizionario** (con tastiera hiragana),
-  **Ripasso GENKI** (Lezione 1 + 2 fino a p.63), **Le mie parole**, Export/Import JSON,
-  **toggle lingua IT/EN** completo, tema chiaro/scuro.
+  (orari/prezzi), **Storie in hiragana** (20), **Pronunce (yōon)** (parole a swipe + ripasso chart),
+  **Dizionario** (con tastiera hiragana), **Ripasso GENKI** (Lezione 1 + 2 fino a p.63),
+  **Le mie parole**, Export/Import JSON, **toggle lingua IT/EN** completo, tema chiaro/scuro,
+  ombre profonde per dare rilievo ai blocchi.
 - **APK Android (TWA):** v1.0.1 (versionCode 2), apre `/kotoba/`, aggiornamenti contenuto senza
   rebuild. Progetto + keystore fuori dal repo (`D:\Kotoba-APK`).
 - **Feature rimosse/dismesse:** Canzoni/karaoke, Frase del giorno (IA Gemini), pagina "conti"

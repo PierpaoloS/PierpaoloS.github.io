@@ -27,7 +27,7 @@
   --known:#2FAE78; --known-soft:#D8F3E6; --learn:#FF6A45; --learn-soft:#FFE4DB;
   --new:#9FB0BC; --new-soft:#E8EEF2; --ramune:#2B9FDA; --ramune-soft:#DDF0FB;
   --sakura:#FF7EAE; --sakura-soft:#FFE3EE; --yuzu:#FFBE2E; --yuzu-soft:#FFF1CC; --yuzu-ink:#B87D00;
-  --shadow:0 10px 30px -12px rgba(27,42,53,.28); --shadow-lg:0 24px 50px -18px rgba(27,42,53,.35);
+  --shadow:0 2px 6px -2px rgba(27,42,53,.16), 0 16px 34px -14px rgba(27,42,53,.34); --shadow-lg:0 6px 14px -6px rgba(27,42,53,.22), 0 30px 56px -20px rgba(27,42,53,.42);
   --jp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
   --display:"Fredoka","Nunito",system-ui,sans-serif;
   --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -39,7 +39,7 @@
     --known:#43C98E; --known-soft:#173A2C; --learn:#FF8261; --learn-soft:#43261E;
     --new:#7F93A0; --new-soft:#22313A; --ramune:#4CB6EC; --ramune-soft:#16334A;
     --sakura:#FF8DB8; --sakura-soft:#44222F; --yuzu:#FFCA4F; --yuzu-soft:#3E3317; --yuzu-ink:#FFCA4F;
-    --shadow:0 10px 30px -12px rgba(0,0,0,.6); --shadow-lg:0 24px 50px -18px rgba(0,0,0,.7);
+    --shadow:0 2px 6px -2px rgba(0,0,0,.5), 0 16px 34px -14px rgba(0,0,0,.66); --shadow-lg:0 6px 14px -6px rgba(0,0,0,.55), 0 30px 56px -20px rgba(0,0,0,.72);
   }
 }
 :root[data-theme="dark"]{
@@ -131,6 +131,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
 .story-reveal{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
 .story-it{font-size:15px;line-height:1.55;margin:0 0 8px}
 .story-ro{font-size:13px;line-height:1.5;margin:0;color:var(--muted)}
+.yoon-chart{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.yc{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:10px 6px;text-align:center}
+.yc .k{font-family:var(--jp);font-size:21px;font-weight:700;line-height:1.15}
+.yc .kk{font-family:var(--jp);font-size:14px;color:var(--muted)}
+.yc .r{font-family:var(--display);font-weight:700;font-size:13px;color:var(--ramune);margin-top:3px}
+.deck:active,.row-btn:active,.group:active{transform:translateY(1px) scale(.995)}
 
 /* ---------- setup ---------- */
 .label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 -8px 4px}
@@ -423,7 +429,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
       <button class="icon-btn" id="themeBtn" aria-label="Tema"></button>
     </div>
     <p class="hello"><span class="jp">おかえり！</span> Cosa ripassiamo oggi?
-      <small>Scorri a destra se la sai, a sinistra se devi ripassarla.</small></p>
+      <small>Tocca una sezione per aprirne gli esercizi.</small></p>
     <button class="deck words" id="deckWords">
       <span class="deco"></span>
       <div class="head"><div><h2>Parole</h2><p id="wordsSub"></p></div><span class="badge"><span>語</span></span></div>
@@ -436,45 +442,23 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
       <div class="meter" id="kanaMeter"></div>
       <div class="legend" id="kanaLegend"></div>
     </button>
-    <button class="row-btn t-kana" id="openBuild">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg></span>
-      <span><b>Scrivi i kana</b><span>Hiragana o katakana: componi dal romaji</span></span>
-    </button>
-    <button class="row-btn t-kana" id="openDraw">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7a2.1 2.1 0 0 0-3-3l-7 7-1 4z"/><path d="M5 20h6"/></svg></span>
-      <span><b>Disegna i kana</b><span>Hiragana o katakana: scrivi col dito</span></span>
-    </button>
     <button class="deck genki" id="deckGenki">
       <span class="deco"></span>
       <div class="head"><div><h2>GENKI</h2><p id="genkiSub"></p></div><span class="badge"><span>文</span></span></div>
       <div class="meter" id="genkiMeter"></div>
       <div class="legend" id="genkiLegend"></div>
     </button>
-    <button class="row-btn t-genki" id="openRipasso">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></span>
-      <span><b>Ripasso GENKI</b><span>Regole di grammatica ed esempi dalle lezioni</span></span>
-    </button>
-    <button class="row-btn t-genki" id="openReading">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5l3.2 2"/></svg></span>
-      <span><b>Leggere orari e prezzi</b><span>Allena la lettura veloce di 時 e 円</span></span>
-    </button>
-    <button class="row-btn t-genki" id="openStories">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-1.6-1-3.9-1.5-6-1.5S2 6 2 6v12s1.9-.5 4-.5 4.4.5 6 1.5c1.6-1 3.9-1.5 6-1.5s4 .5 4 .5V6s-1.9-.5-4-.5-4.4.5-6 1.5z"/><path d="M12 7v12"/></svg></span>
-      <span><b>Storie in hiragana</b><span>20 storielle brevi da leggere, solo hiragana</span></span>
-    </button>
-    <button class="row-btn t-parole" id="openCards">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
-      <span><b>Le mie parole</b><span>Crea gruppi e aggiungi le tue parole</span></span>
-    </button>
-    <button class="row-btn t-parole" id="openDict">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
-      <span><b>Dizionario</b><span>Cerca una parola (italiano, giapponese o romaji)</span></span>
-    </button>
-    <button class="row-btn" id="openList">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg></span>
-      <span><b>Elenco e backup</b><span>Cerca, sposta tra i gruppi, salva i progressi</span></span>
-    </button>
     <p class="note">Lista ricostruita dal corso Duolingo fino a circa Sezione 2 · Unità 23, divisa in blocchi che seguono l'ordine del corso (circa 2–3 unità ciascuno). Durante lo swipe puoi segnare «Mai vista» le parole che su Duolingo non hai mai incontrato: finiscono in un gruppo a parte.</p>
+  </section>
+
+  <!-- HUB SEZIONE -->
+  <section class="screen" id="hub" hidden>
+    <div class="bar">
+      <button class="icon-btn" id="hubBack" aria-label="Indietro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1 id="hubTitle">Sezione</h1>
+    </div>
+    <p class="hello" id="hubSub" style="font-size:16px;font-weight:600"></p>
+    <div id="hubBox"></div>
   </section>
 
   <!-- SETUP -->
@@ -696,6 +680,23 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
       <button class="tool" id="storyRevealBtn" style="grid-column:1/-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Mostra traduzione</button>
     </div>
     <p class="note">Le storie usano solo le parole dei blocchi Parole e delle lezioni GENKI che stai studiando. Prova a leggerle senza romaji!</p>
+  </section>
+
+  <!-- PRONUNCE (YŌON) -->
+  <section class="screen" id="yoon" hidden>
+    <div class="bar">
+      <button class="icon-btn" id="yoonBack" aria-label="Indietro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1>Pronunce (yōon)</h1>
+    </div>
+    <p class="hello" style="font-size:16px;font-weight:600">Le pronunce contratte きゃ・しゃ・ちょ…
+      <small>I suoni piccoli ゃ ゅ ょ che uniti a una sillaba ne cambiano il suono.</small></p>
+    <button class="row-btn t-kana" id="yoonStudy">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="13" height="15" rx="2"/><path d="M3 7v11a2 2 0 0 0 2 2h9"/></svg></span>
+      <span><b>Studia le parole (swipe)</b><span>Leggi la parola, gira per romaji e significato</span></span>
+    </button>
+    <p class="label">Ripasso delle pronunce</p>
+    <div id="yoonChart" class="yoon-chart"></div>
+    <p class="note">Queste combinazioni non stanno nei gruppi dei simboli base: qui le ripassi e le alleni nelle parole vere che le contengono.</p>
   </section>
 
   <!-- DIZIONARIO -->
@@ -1769,6 +1770,10 @@ const KANA_ROWS = [
   {id:'bya',lab:'Yōon · びゃ', h:['びゃ','びゅ','びょ'], k:['ビャ','ビュ','ビョ'], r:['bya','byu','byo']},
   {id:'pya',lab:'Yōon · ぴゃ', h:['ぴゃ','ぴゅ','ぴょ'], k:['ピャ','ピュ','ピョ'], r:['pya','pyu','pyo']},
 ];
+// yōon = macro-gruppi di pronuncia: NON nel mazzo kana (simboli), ma nella sezione "Pronunce"
+KANA_ROWS.forEach(r=>{ if(r.lab.indexOf('Yōon')===0) r.yoon=1; });
+const YOON_ROWS = KANA_ROWS.filter(r=>r.yoon);
+const YOON_SET = new Set(); YOON_ROWS.forEach(r=>r.h.forEach(c=>YOON_SET.add(c)));
 function buildItems(){
   ITEMS.length=0; BLOCKS.length=0; GENKI_CHAPTERS.length=0;
   // parole di serie
@@ -1798,6 +1803,7 @@ function buildItems(){
   });
   // KANA: hiragana (d:'h') + katakana (d:'k'), ogni simbolo marcato col gruppo (grp) del libro
   KANA_ROWS.forEach(row=>{
+    if(row.yoon) return; // yōon non entra nel mazzo kana (va nella sezione "Pronunce")
     row.h.forEach((ch,i)=>{ if(ch) ITEMS.push({id:'h:'+ch, d:'h', grp:row.id, theme:row.lab, jp:ch, ro:row.r[i]}); });
     row.k.forEach((ch,i)=>{ if(ch) ITEMS.push({id:'k:'+ch, d:'k', grp:row.id, theme:row.lab, jp:ch, ro:row.r[i]}); });
   });
@@ -1835,6 +1841,7 @@ if(prefs.readFmt==null) prefs.readFmt='all';
 if(prefs.writeScript!=='h' && prefs.writeScript!=='k') prefs.writeScript='h';
 if(prefs.lang!=='it' && prefs.lang!=='en') prefs.lang='it';
 if(!prefs.kkStartV1){ if(!prefs.kgroups.k.length) prefs.kgroups.k=['a','ka','sa','ta']; prefs.kkStartV1=1; }
+if(!prefs.yoonOutV1){ const YO=new Set(KANA_ROWS.filter(r=>r.yoon).map(r=>r.id)); prefs.kgroups.h=prefs.kgroups.h.filter(id=>!YO.has(id)); prefs.kgroups.k=prefs.kgroups.k.filter(id=>!YO.has(id)); prefs.yoonOutV1=1; }
 const savePrefs=()=>{ try{localStorage.setItem(PREF_KEY,JSON.stringify(prefs));}catch(e){} };
 /* ================= I18N (Italiano / English) ================= */
 const TR = {};
@@ -1931,6 +1938,15 @@ Object.assign(TR, {
 "Nuova parola":"New word","Lettura in kana":"Kana reading","Lascia vuoto se la parola è già in kana.":"Leave empty if the word is already in kana.","Vuoto = lo calcolo io dai kana.":"Empty = I'll work it out from the kana.","(crea un gruppo)":"(create a group)","Puoi metterla anche in un blocco già esistente.":"You can also put it in an existing block.","Eliminare questa parola?":"Delete this word?","Scrivi la parola in giapponese":"Type the word in Japanese","Scrivi la traduzione in italiano":"Type the Italian translation","Nessuna parola disponibile":"No words available",
 "Backup esportato":"Backup exported","File non valido: scegli un backup esportato da Kotoba Swipe":"Invalid file: choose a backup exported from Kotoba Swipe","Progressi azzerati":"Progress reset","Inserisci URL e codice":"Enter URL and code","Salvato sul cloud ✓":"Saved to cloud ✓","Errore: controlla URL e regole":"Error: check URL and rules","Ancora niente nel cloud":"Nothing in the cloud yet","Caricato dal cloud ✓":"Loaded from cloud ✓","Sincronizzato":"Synced","Dati cloud non validi":"Invalid cloud data","Sync automatica attiva":"Auto-sync on"
 });
+/* --- hub sezioni + pronunce (yōon) --- */
+Object.assign(TR, {
+"Tocca una sezione per aprirne gli esercizi.":"Tap a section to open its exercises.","Sezione":"Section",
+"Vocabolario a blocchi: dallo studio al dizionario.":"Vocabulary in blocks: from study to dictionary.","Hiragana e katakana: simboli, scrittura e pronunce.":"Hiragana and katakana: symbols, writing and pronunciations.","Il libro GENKI: card, grammatica e letture.":"The GENKI book: cards, grammar and readings.",
+"Studia con le carte":"Study with cards","Swipe: la so / da ripassare":"Swipe: known / to review","20 storielle brevi da leggere":"20 short stories to read","Cerca una parola (it, jp o romaji)":"Search a word (it, jp or romaji)",
+"Studia i simboli":"Study the symbols","Hiragana e katakana, swipe":"Hiragana and katakana, swipe","Pronunce (yōon)":"Pronunciations (yōon)","きゃ しゃ ちょ… parole e ripasso":"きゃ しゃ ちょ… words and review",
+"Regole di grammatica ed esempi":"Grammar rules and examples","Allena la lettura di 時 e 円":"Practice reading 時 and 円",
+"Le pronunce contratte きゃ・しゃ・ちょ…":"The contracted sounds きゃ・しゃ・ちょ…","I suoni piccoli ゃ ゅ ょ che uniti a una sillaba ne cambiano il suono.":"The small ゃ ゅ ょ that, joined to a syllable, change its sound.","Studia le parole (swipe)":"Study the words (swipe)","Leggi la parola, gira per romaji e significato":"Read the word, flip for romaji and meaning","Ripasso delle pronunce":"Pronunciation review","Queste combinazioni non stanno nei gruppi dei simboli base: qui le ripassi e le alleni nelle parole vere che le contengono.":"These combinations aren't in the base-symbol groups: here you review them and practice them in real words that contain them.","Nessuna parola con questi suoni":"No words with these sounds"
+});
 const st = id => state.s[id] || 'n';
 function persist(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){ toast('Impossibile salvare: spazio del browser non disponibile'); } touch(); }
 function setStatus(id, v){ if(v==='n') delete state.s[id]; else state.s[id]=v; state.updatedAt=Date.now(); persist(); }
@@ -2009,11 +2025,13 @@ $('langBtn').onclick=()=>{
 };
 
 /* ================= NAV ================= */
-const screens=['home','setup','study','done','list','cards','ripasso','build','draw','reading','stories','dict'];
+const screens=['home','hub','setup','study','done','list','cards','ripasso','build','draw','reading','stories','yoon','dict'];
 let current='home', navDepth=0;
 function _show(name){ screens.forEach(s=>$(s).hidden = s!==name); current=name; window.scrollTo(0,0); }
 function renderFor(name){
   if(name==='home') renderHome();
+  else if(name==='hub') renderHub();
+  else if(name==='yoon') renderYoonChart();
   else if(name==='setup') renderSetup();
   else if(name==='list') renderList();
   else if(name==='cards') renderCards();
@@ -2050,11 +2068,68 @@ function renderHome(){
   $('genkiSub').textContent = `${cg.t} ${L('card')}`;
   meter($('wordsMeter'),$('wordsLegend'),cw); meter($('kanaMeter'),$('kanaLegend'),ck); meter($('genkiMeter'),$('genkiLegend'),cg);
 }
-$('deckWords').onclick=()=>{ prefs.deck='w'; savePrefs(); renderSetup(); show('setup'); };
-$('deckKana').onclick=()=>{ prefs.deck='kk'; savePrefs(); renderSetup(); show('setup'); };
-$('deckGenki').onclick=()=>{ prefs.deck='g'; savePrefs(); renderSetup(); show('setup'); };
-$('openList').onclick=()=>{ renderList(); show('list'); };
-$('openCards').onclick=()=>{ renderCards(); show('cards'); };
+/* ---------- hub di sezione (home → 3 sezioni → sottosezioni) ---------- */
+const SVG_ = (inner,sw)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw||2.3}" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+const HUB_IC = {
+  study:'<rect x="6" y="4" width="13" height="15" rx="2"/><path d="M3 7v11a2 2 0 0 0 2 2h9"/>',
+  stories:'<path d="M12 7c-1.6-1-3.9-1.5-6-1.5S2 6 2 6v12s1.9-.5 4-.5 4.4.5 6 1.5c1.6-1 3.9-1.5 6-1.5s4 .5 4 .5V6s-1.9-.5-4-.5-4.4.5-6 1.5z"/><path d="M12 7v12"/>',
+  dict:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+  cards:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor" stroke="none"/>',
+  build:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/>',
+  draw:'<path d="M12 19l7-7a2.1 2.1 0 0 0-3-3l-7 7-1 4z"/><path d="M5 20h6"/>',
+  yoon:'<path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/>',
+  ripasso:'<path d="M4 19.5V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h8M8 11h8M8 15h5"/>',
+  reading:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5l3.2 2"/>',
+};
+const SECTIONS = {
+  w:   { title:'Parole', tint:'t-parole', sub:'Vocabolario a blocchi: dallo studio al dizionario.', items:[
+    {b:'Studia con le carte', s:'Swipe: la so / da ripassare', act:'study'},
+    {b:'Storie in hiragana', s:'20 storielle brevi da leggere', act:'stories'},
+    {b:'Dizionario', s:'Cerca una parola (it, jp o romaji)', act:'dict'},
+    {b:'Le mie parole', s:'Crea gruppi e aggiungi le tue parole', act:'cards'},
+    {b:'Elenco e backup', s:'Cerca, sposta tra i gruppi, salva i progressi', act:'list'},
+  ]},
+  kana:{ title:'Kana', tint:'t-kana', sub:'Hiragana e katakana: simboli, scrittura e pronunce.', items:[
+    {b:'Studia i simboli', s:'Hiragana e katakana, swipe', act:'study'},
+    {b:'Scrivi i kana', s:'Hiragana o katakana: componi dal romaji', act:'build'},
+    {b:'Disegna i kana', s:'Hiragana o katakana: scrivi col dito', act:'draw'},
+    {b:'Pronunce (yōon)', s:'きゃ しゃ ちょ… parole e ripasso', act:'yoon'},
+  ]},
+  g:   { title:'GENKI', tint:'t-genki', sub:'Il libro GENKI: card, grammatica e letture.', items:[
+    {b:'Studia con le carte', s:'Swipe: la so / da ripassare', act:'study'},
+    {b:'Ripasso GENKI', s:'Regole di grammatica ed esempi', act:'ripasso'},
+    {b:'Leggere orari e prezzi', s:'Allena la lettura di 時 e 円', act:'reading'},
+  ]},
+};
+let hubKey='w';
+function openSection(key){ hubKey=key; renderHub(); show('hub'); }
+function renderHub(){
+  const sec=SECTIONS[hubKey]; if(!sec) return;
+  $('hubTitle').textContent = L(sec.title);
+  $('hubSub').textContent = L(sec.sub);
+  $('hubBox').innerHTML = sec.items.map(it=>`<button class="row-btn ${sec.tint}" data-act="${it.act}"><span class="ic">${SVG_(HUB_IC[it.act]||HUB_IC.study)}</span><span><b>${L(it.b)}</b><span>${L(it.s)}</span></span></button>`).join('');
+}
+function hubAction(act){
+  const deck = hubKey==='kana'?'kk':hubKey;
+  switch(act){
+    case 'study': prefs.deck=deck; savePrefs(); renderSetup(); show('setup'); break;
+    case 'stories': show('stories'); renderStory(); break;
+    case 'dict': show('dict'); buildDictKbd(); renderDict(); break;
+    case 'cards': renderCards(); show('cards'); break;
+    case 'list': renderList(); show('list'); break;
+    case 'build': startBuild(); show('build'); break;
+    case 'draw': show('draw'); startDraw(); break;
+    case 'yoon': show('yoon'); renderYoonChart(); break;
+    case 'ripasso': renderRipasso(); show('ripasso'); break;
+    case 'reading': show('reading'); startReading(reading?reading.mode:'orari'); break;
+  }
+}
+$('hubBox').addEventListener('click',e=>{ const b=e.target.closest('button[data-act]'); if(b) hubAction(b.dataset.act); });
+$('hubBack').onclick=()=>{ renderHome(); show('home'); };
+$('deckWords').onclick=()=>openSection('w');
+$('deckKana').onclick=()=>openSection('kana');
+$('deckGenki').onclick=()=>openSection('g');
 
 /* ================= SETUP ================= */
 const activeDeck = () => prefs.deck==='w' ? 'w' : (prefs.deck==='g' ? 'g' : 'kana');
@@ -2165,8 +2240,9 @@ $('blocks').addEventListener('click',e=>{
 $('groups').addEventListener('click',e=>{ const b=e.target.closest('button[data-g]'); if(!b) return; prefs.group=b.dataset.g; savePrefs(); renderSetup(); });
 $('dirSeg').addEventListener('click',e=>{ const b=e.target.closest('button[data-dir]'); if(!b) return; prefs.dir=b.dataset.dir; savePrefs(); renderSetup(); });
 $('lenSeg').addEventListener('click',e=>{ const b=e.target.closest('button[data-len]'); if(!b) return; prefs.len=+b.dataset.len; savePrefs(); renderSetup(); });
-$('setupBack').onclick=()=>{ renderHome(); show('home'); };
+$('setupBack').onclick=()=>{ window.history.back(); };
 function newSession(){
+  yoonSession=false;
   const pool=shuffle(poolFor(activeDeck(),prefs.group));
   if(!pool.length){ renderSetup(); show('setup'); return; }
   startSession(prefs.len ? pool.slice(0,prefs.len) : pool);
@@ -2174,7 +2250,7 @@ function newSession(){
 $('startBtn').onclick=newSession;
 
 /* ================= STUDY ================= */
-let queue=[], idx=0, history=[], results={};
+let queue=[], idx=0, history=[], results={}, yoonSession=false;
 function shuffle(a){ a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 function startSession(items){ queue=items; idx=0; history=[]; results={}; show('study'); applyRo(); renderCard(); }
 
@@ -2193,10 +2269,17 @@ function faces(x){
   let front, back;
   if(x.d==='w'||x.d==='g'){
     const itBig = `<div class="big it" style="font-size:${itSize(L(x.it))}px">${esc(L(x.it))}</div>`;
-    // lato giapponese: parola + lettura + romaji; lato italiano: solo la traduzione
-    const jpSide = `${jpBig}${x.kana!==x.jp?`<div class="reading">${esc(x.kana)}</div>`:''}<div class="romaji w-ro">${esc(x.ro)}</div>`;
-    front = rev ? itBig : jpSide;
-    back = rev ? jpSide : itBig;
+    if(yoonSession){
+      // yōon: davanti la parola (leggila), girando romaji + significato
+      const wordSide = `${jpBig}${x.kana!==x.jp?`<div class="reading">${esc(x.kana)}</div>`:''}`;
+      const roSide = `<div class="big" style="font-size:52px">${esc(x.ro)}</div><div class="meaning">${esc(L(x.it))}</div>`;
+      front = wordSide; back = roSide;
+    } else {
+      // lato giapponese: parola + lettura + romaji; lato italiano: solo la traduzione
+      const jpSide = `${jpBig}${x.kana!==x.jp?`<div class="reading">${esc(x.kana)}</div>`:''}<div class="romaji w-ro">${esc(x.ro)}</div>`;
+      front = rev ? itBig : jpSide;
+      back = rev ? jpSide : itBig;
+    }
   } else if(x.d==='j'){
     const ex = x.ex.length ? `<div class="examples">${x.ex.map(w=>`<span><span class="jp">${esc(w.jp)}</span>${esc(L(w.it))}</span>`).join('')}</div>` : '';
     front = rev ? `<div class="big it" style="font-size:${itSize(L(x.it))}px">${esc(L(x.it))}</div>` : jpBig;
@@ -2263,7 +2346,7 @@ $('btnUnseen').onclick=()=>decide('h');
 $('btnFlip').onclick=flip;
 $('undoBtn').onclick=undo;
 $('studyClose').onclick=()=>{ renderHome(); show('home'); };
-function applyRo(){ const s=$('study'); if(s) s.classList.toggle('hide-ro', !prefs.showRo); const b=$('btnRomaji'); if(b){ b.setAttribute('aria-pressed', prefs.showRo?'true':'false'); b.style.display=(activeDeck()==='kana')?'none':''; } }
+function applyRo(){ const s=$('study'); if(s) s.classList.toggle('hide-ro', !prefs.showRo); const b=$('btnRomaji'); if(b){ b.setAttribute('aria-pressed', prefs.showRo?'true':'false'); b.style.display=(activeDeck()==='kana'||yoonSession)?'none':''; } }
 $('btnRomaji').onclick=()=>{ prefs.showRo=!prefs.showRo; savePrefs(); applyRo(); };
 document.addEventListener('keydown',e=>{
   if(current!=='study') return;
@@ -2306,7 +2389,7 @@ $('listBox').addEventListener('click',e=>{
 });
 $('listSeg').addEventListener('click',e=>{ const b=e.target.closest('button[data-d]'); if(!b) return; listDeck=b.dataset.d; renderList(); });
 $('search').addEventListener('input',renderList);
-$('listBack').onclick=()=>{ renderHome(); show('home'); };
+$('listBack').onclick=()=>{ window.history.back(); };
 
 $('exportBtn').onclick=()=>{
   const blob=new Blob([JSON.stringify({app:'kotoba-swipe', ...state, custom:CUSTOM})],{type:'application/json'});
@@ -2371,7 +2454,7 @@ $('myWords').addEventListener('click',e=>{
 });
 $('addGroupBtn').onclick=()=>openGroupForm();
 $('addWordBtn').onclick=()=>openWordForm();
-$('cardsBack').onclick=()=>{ renderHome(); show('home'); };
+$('cardsBack').onclick=()=>{ window.history.back(); };
 
 /* modale */
 function openModal(html){ $('mdlBox').innerHTML=html; $('mdl').hidden=false; }
@@ -2676,8 +2759,7 @@ function renderRipasso(){
       </div>`).join('')}
   `).join('');
 }
-$('openRipasso').onclick=()=>{ renderRipasso(); show('ripasso'); };
-$('ripassoBack').onclick=()=>{ renderHome(); show('home'); };
+$('ripassoBack').onclick=()=>{ window.history.back(); };
 
 /* ---------- scrivi in hiragana (romaji -> tocca gli hiragana) ---------- */
 /* Solo parole/frasi scrivibili con gli hiragana sbloccati; il filtro usa il set attivo,
@@ -2874,8 +2956,7 @@ $('buildBox').addEventListener('click',e=>{
 });
 $('buildClear').onclick=()=>{ if(!build||!build.item) return; build.picked.forEach(bi=>build.bank[bi].used=false); build.picked=[]; build.checked=false; renderBuild(); };
 $('buildNext').onclick=()=>{ if(!build) return; build.i++; showBuild(); };
-$('openBuild').onclick=()=>{ startBuild(); show('build'); };
-$('buildBack').onclick=()=>{ renderHome(); show('home'); };
+$('buildBack').onclick=()=>{ window.history.back(); };
 $('buildDirSeg').addEventListener('click',e=>{ const b=e.target.closest('button[data-bd]'); if(!b) return; prefs.buildDir=b.dataset.bd; savePrefs(); startBuild(); });
 $('buildScriptSeg').addEventListener('click',e=>{ const b=e.target.closest('button[data-ws]'); if(!b) return; prefs.writeScript=b.dataset.ws; savePrefs(); startBuild(); });
 
@@ -2931,8 +3012,7 @@ function setupPadOnce(){
   c.addEventListener('pointerup',end); c.addEventListener('pointercancel',end); c.addEventListener('pointerleave',end);
   window.addEventListener('resize', ()=>{ if(current==='draw') sizePad(); });
 }
-$('openDraw').onclick=()=>{ show('draw'); startDraw(); };
-$('drawBack').onclick=()=>{ show('home'); };
+$('drawBack').onclick=()=>{ window.history.back(); };
 $('drawCard').onclick=()=>{ if(!draw) return; draw.revealed=!draw.revealed; renderDraw(); };
 $('drawReveal').onclick=()=>{ if(!draw) return; draw.revealed=!draw.revealed; renderDraw(); };
 $('drawClear').onclick=()=>{ clearPad(); };
@@ -3015,8 +3095,7 @@ function renderReading(){
   $('readFmtSeg').hidden = !isO;
   if(isO){ $('readFmtSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.f===(prefs.readFmt||'all'))); }
 }
-$('openReading').onclick=()=>{ show('reading'); startReading(reading?reading.mode:'orari'); };
-$('readBack').onclick=()=>{ show('home'); };
+$('readBack').onclick=()=>{ window.history.back(); };
 $('readSeg').addEventListener('click',e=>{ const b=e.target.closest('button[data-m]'); if(!b) return; startReading(b.dataset.m); });
 $('readFmtSeg').addEventListener('click',e=>{ const b=e.target.closest('button[data-f]'); if(!b) return; prefs.readFmt=b.dataset.f; savePrefs(); renderReading(); });
 $('readCard').onclick=()=>{ if(!reading) return; reading.revealed=!reading.revealed; renderReading(); };
@@ -3119,11 +3198,24 @@ function renderStory(){
   $('storyScore').textContent=`${story.i+1} / ${STORIES.length}`;
 }
 function goStory(i){ story.i=(i+STORIES.length)%STORIES.length; story.revealed=false; renderStory(); }
-$('openStories').onclick=()=>{ show('stories'); renderStory(); };
-$('storyBack').onclick=()=>{ show('home'); };
+$('storyBack').onclick=()=>{ window.history.back(); };
 $('storyPrev').onclick=()=>goStory(story.i-1);
 $('storyNext').onclick=()=>goStory(story.i+1);
 $('storyRevealBtn').onclick=()=>{ story.revealed=!story.revealed; renderStory(); };
+
+/* ---------- pronunce (yōon): parole a swipe + ripasso ---------- */
+function yoonPool(){ return ITEMS.filter(x=>(x.d==='w'||x.d==='g') && x.kana && [...YOON_SET].some(c=>x.kana.includes(c))); }
+function startYoon(){
+  const pool=shuffle(yoonPool());
+  if(!pool.length){ toast('Nessuna parola con questi suoni'); return; }
+  yoonSession=true; startSession(pool);
+}
+function renderYoonChart(){
+  const box=$('yoonChart'); if(!box) return;
+  box.innerHTML = YOON_ROWS.map(row=>row.h.map((h,i)=>`<div class="yc"><div class="k">${esc(h)}</div><div class="kk">${esc(row.k[i])}</div><div class="r">${esc(row.r[i])}</div></div>`).join('')).join('');
+}
+$('yoonStudy').onclick=()=>startYoon();
+$('yoonBack').onclick=()=>{ window.history.back(); };
 
 /* ---------- dizionario (ricerca significato) ---------- */
 function dictSrc(x){ return x.custom?L('Le mie parole'): x.d==='w'?L('Parole'): x.d==='g'?'GENKI': x.d==='h'?'Hiragana': x.d==='k'?'Katakana':''; }
@@ -3147,8 +3239,7 @@ function buildDictKbd(){
   html+='<div class="kbd-row"><button class="kbd-k wide" data-c=" ">␣</button><button class="kbd-k" data-act="back">⌫</button><button class="kbd-k" data-act="clear">✕</button></div>';
   $('dictKbd').innerHTML=html;
 }
-$('openDict').onclick=()=>{ show('dict'); buildDictKbd(); renderDict(); };
-$('dictBack').onclick=()=>{ show('home'); };
+$('dictBack').onclick=()=>{ window.history.back(); };
 $('dictInput').addEventListener('input',renderDict);
 $('dictKbdToggle').onclick=()=>{ $('dictKbd').hidden=!$('dictKbd').hidden; };
 $('dictKbd').addEventListener('click',e=>{

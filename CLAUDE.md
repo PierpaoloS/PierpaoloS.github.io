@@ -61,8 +61,12 @@ serves them directly. `.nojekyll` is present so Pages serves files as-is.
   History API must always be called as **`window.history`**, never bare `history`.
   Current screens:
   ```
-  ['home','setup','study','done','list','cards','ripasso','build','draw','reading','stories','dict']
+  ['home','hub','setup','study','done','list','cards','ripasso','build','draw','reading','stories','yoon','dict']
   ```
+  The home shows only the **3 section cards** (Parole/Kana/GENKI); tapping one opens the **`#hub`**
+  screen (`openSection`/`renderHub`/`hubAction`, config in `const SECTIONS`) with that section's
+  sub-exercises as `row-btn`s. All back arrows call `window.history.back()` (step back one screen,
+  i.e. to the hub they came from) — the popstate handler re-renders. `studyClose`/done still go home.
 - **Decks** (`prefs.deck`): `'w'` = Parole/words, `'kk'` = Kana, `'g'` = GENKI.
   `activeDeck()` maps → `'w'` / `'kana'` / `'g'`. Kana items are tagged `d:'h'` (hiragana) or
   `d:'k'` (katakana).
@@ -101,8 +105,10 @@ Content is authored as **raw template strings** parsed by `buildItems()`:
   disk**; if the owner re-shares the GENKI PDF, verify/refine the exact per-page vocab.
 - **`KANA_ROWS`** — `const` array of **26 rows** as the book divides kana: 10 gojūon + 5
   dakuten/handakuten + 11 yōon. Each row `{id, lab, h:[hiragana], k:[katakana], r:[romaji]}`.
-  `buildItems` generates **104 hiragana + 104 katakana** items, each tagged `grp:row.id`. To add
-  more kana later, append rows here.
+  The 11 **yōon rows are flagged `yoon:1`** (`KANA_ROWS.forEach(... r.yoon=1)`) and are **excluded
+  from the kana deck** (`buildItems` skips them) — so the Kana deck has **71 hiragana + 71 katakana**
+  (gojūon+dakuten only). Yōon lives in its own **Pronunce** section (see §5). `YOON_ROWS`/`YOON_SET`
+  hold the yōon rows / their hiragana combos. To add more kana, append rows here.
 - **`ORARI`** (times) and **`PREZZI`** (prices) — arrays used by the "Leggere" drill. `ORARI`
   items are `{west, kanji, hira, ro}` (front shows western time like `4:00`, flip shows Japanese).
 - **`CUSTOM`** = `{v, blocks[], words[{id:'cw:*', jp, kana, it, ro, block}]}` → the **"Le mie
@@ -149,7 +155,13 @@ Content is authored as **raw template strings** parsed by `buildItems()`:
   です/ます grammar). UI: prev/next through the 20, a "Mostra traduzione" reveal that shows
   `tr` + `ro`. To add more, append objects to `STORIES`. This is the in-app analogue of the §7 PDF
   worksheets.
-- **"Dizionario"** (`#dict`, home `openDict`): searches all ITEMS by it/jp/kana/romaji substring,
+- **"Pronunce (yōon)"** (`#yoon`, reached from the Kana hub): the yōon sounds (きゃ・しゃ・ちょ…)
+  pulled out of the kana symbol deck into their own section. It has (a) **"Studia le parole (swipe)"**
+  → `startYoon()` runs a normal study swipe over the **59 real words whose kana reading contains a
+  yōon** (`yoonPool()` filters ITEMS by `YOON_SET`), with a special card layout (global flag
+  `yoonSession`: front = the word, back = romaji + meaning, R toggle hidden); and (b) a **review
+  chart** (`renderYoonChart()` from `YOON_ROWS`: hiragana + katakana + romaji for all 33 combos).
+- **"Dizionario"** (`#dict`, Parole hub): searches all ITEMS by it/jp/kana/romaji substring,
   with an on-screen **hiragana keyboard** (`buildDictKbd()`).
 - **"Ripasso GENKI"** (`#ripasso`, home `openRipasso`): a grammar "bignami" (`GENKI_REVIEW`),
   Lezione 1 + Lezione 2 (through p.63: includes the ～ね/～よ sentence-final particles and
