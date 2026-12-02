@@ -7,6 +7,13 @@
 >
 > No secrets are stored in this file (it may be in a public repo). See **§8** for what must be
 > copied over manually (keystore, APK project folder).
+>
+> **Companion log — [`Claude_word.md`](Claude_word.md):** a committed, full chronological record
+> of *everything done* in this project (including across the `Revive-Website` and
+> `backup-sito-vecchio` forks). This `CLAUDE.md` says *how* the app is built and *how* to work;
+> `Claude_word.md` is the *history of what was done*. **Read it at session start, and after ANY
+> change to the project update it** (add a timeline entry + refresh its "current state") and
+> commit it alongside your changes. Keep both files current.
 
 ---
 

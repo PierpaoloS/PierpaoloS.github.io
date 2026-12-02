@@ -1,0 +1,222 @@
+# Claude_word.md — Diario di bordo completo del progetto
+
+> **A OGNI CLAUDE CHE APRE QUESTO PROGETTO (su qualsiasi dispositivo): LEGGI QUESTO.**
+>
+> Questo file è il **registro completo di tutto ciò che è stato fatto** in questo progetto —
+> incluso il lavoro svolto nei suoi **fork e sottofork** (i branch git `main`,
+> `Revive-Website`, `backup-sito-vecchio`). Serve perché, aprendo il progetto da un altro
+> dispositivo o account, tu sappia *esattamente* a che punto siamo arrivati senza dover
+> ricostruire la storia dai commit.
+>
+> ### 🔴 REGOLA DI MANUTENZIONE (obbligatoria)
+> **Questo file è committato e va tenuto aggiornato.** Ogni volta che fai una modifica al
+> progetto (codice, contenuti, APK, PDF, struttura…), **prima di chiudere il lavoro aggiorna
+> questo file**: aggiungi una voce in fondo alla *§5 Timeline* con la data, cosa hai fatto e
+> l'hash del commit (se già committato), e aggiorna la *§6 Stato attuale* se è cambiato.
+> Poi committa `Claude_word.md` insieme alle altre modifiche. Questa regola vale per ogni
+> Claude futuro: **tramandala, non rimuoverla.**
+>
+> **Rapporto con `CLAUDE.md`:** `CLAUDE.md` (che si carica da solo a inizio sessione) resta la
+> guida su *com'è fatta* l'app e *come si lavora* (architettura, convenzioni, deploy, APK).
+> *Questo* file è invece la *storia di cosa è stato fatto nel tempo*. Tienili entrambi
+> aggiornati; non duplicare l'architettura qui, rimanda a `CLAUDE.md`.
+
+---
+
+## 1. Cos'è questo progetto (in breve)
+
+Repository **`PierpaoloS.github.io`** — sito GitHub Pages personale dell'owner
+(**Pierpaolo**, utente GitHub **PierpaoloS**), servito su **https://pierpaolos.github.io**.
+Sito **statico**, nessun build/framework/CI: si modificano i file e si pusha.
+
+Due cose indipendenti sullo stesso dominio:
+
+| URL | Cosa |
+|-----|------|
+| `/` (root) | **"Serrano Pierpaolo Portfolio"** — sito personale/CV (sito statico Bootstrap classico). |
+| `/kotoba/` | **Kotoba Swipe** — PWA vanilla-JS per studiare giapponese. **Qui avviene ~tutto lo sviluppo attivo.** |
+
+L'owner è **italiano**, sta **imparando il giapponese** (livello GENKI lezione 1–2), usa Kotoba
+per studiare. **Comunicazione, UI e messaggi di commit: tutti in italiano.** Push: si committa
+in locale e si aspetta il **"Pusha"** esplicito prima di `git push origin main`.
+
+> Dettagli completi di architettura, content model, feature, deploy, APK e i18n: vedi
+> **`CLAUDE.md`** (nella stessa cartella).
+
+---
+
+## 2. Dove vive ogni cosa
+
+- **Nel repo:** `index.html` + `css/ js/ img/ fonts/ html/ vendor/` (portfolio) e la cartella
+  **`kotoba/`** (`index.html` monofile ~2860 righe + `manifest.webmanifest` + icone).
+  `.nojekyll` e `.well-known/assetlinks.json` stanno nella root del dominio (servono alla TWA).
+- **Fuori dal repo** (NON arrivano con un `git clone`, vanno copiati a mano — vedi `CLAUDE.md` §8):
+  - `D:\Kotoba-APK` — progetto TWA Bubblewrap dell'**APK Android** + keystore + password.
+  - `D:\Android\Sdk` — copia pulita dell'Android SDK (fuori da `%LOCALAPPDATA%` di proposito).
+  - I PDF di esercizi generati su richiesta (consegnati via chat, vedi §7).
+  - I transcript delle chat originali (vivevano sotto `~/.claude/projects/…` del vecchio account).
+
+---
+
+## 3. I fork e sottofork (branch git) — cosa c'è in ognuno
+
+Il repo ha **3 branch**. Tutti sono raggiungibili da `main` (le loro punte sono antenati di
+`main`): niente lavoro è rimasto "orfano" fuori da `main`.
+
+| Branch | Cos'è | Punta |
+|--------|-------|-------|
+| **`main`** | Branch di lavoro e default. Contiene tutta la storia attuale: portfolio alla root + Kotoba in `/kotoba/`. | `578d82d` |
+| **`Revive-Website`** | Il fork dove è stata **caricata la prima versione dell'app giapponese (Kotoba)** prima di sostituire il sito. Interamente confluito in `main` col merge `e5ffb7c`. | `0f16420` |
+| **`backup-sito-vecchio`** | Backup di un **vecchio sito diverso: "Retro Cam"**, un'app fotocamera/photo-booth con filtro AR (faccia di cane). ⚠️ **Non è il sito giusto**: un errore passato lo restaurò per sbaglio; il portfolio corretto era al commit `3af1b33`. Tenere solo come backup storico. | `daf6816` |
+
+---
+
+## 4. Le "ere" del progetto (sintesi)
+
+Il repo ha cambiato natura più volte. In ordine:
+
+1. **2023 — Sito CV/portfolio "Serrano Pierpaolo"** (Bootstrap statico). È la versione oggi
+   restaurata alla root del dominio.
+2. **2026-03 → 07 — Esperimenti vari**: test AR (modelli 3D), un sito di prova "travel japan",
+   una pagina di gestione spese vacanze.
+3. **2026-09 (fork `backup-sito-vecchio`) — "Retro Cam"**: app fotocamera con photo-booth 2016
+   e filtro AR a faccia di cane (molte iterazioni di allineamento/rilevamento). Ramo laterale,
+   poi abbandonato.
+4. **2026-09-24 (fork `Revive-Website`) — nasce Kotoba Swipe**: l'app di flashcard giapponesi
+   sostituisce il sito su `main`.
+5. **2026-09-25 → oggi — Sviluppo continuo di Kotoba Swipe** (vedi timeline dettagliata §5).
+
+---
+
+## 5. Timeline dettagliata (tutto il lavoro, con hash commit)
+
+> Ordine cronologico. Hash = commit git. Le voci marcate *(fuori repo)* non hanno commit qui.
+
+### 2023 — Portfolio CV originale (branch poi confluito in `main`)
+- `dad4bb9`..`3af1b33` (2023-08-29 → 09-07) — Creazione e messa online del sito CV/portfolio
+  "Serrano Pierpaolo" (Bootstrap): esperienze, foto innovazione, logo, header, vari fix.
+  **`3af1b33` è la versione "buona" del portfolio** poi restaurata alla root nel 2026-11.
+
+### 2026 — Esperimenti
+- `38c6bf6` `83731c3` `0e46554` `586bf87` (2026-03) — Test realtà aumentata (AR), cambio modello 3D.
+- `018e7da` (2026-07-15) — Sito di prova "travel japan".
+- `749dc92` `7c728ab` (2026-07-31) — Pagina spese + gestione spese vacanze; major fix.
+
+### 2026-09 — Fork `backup-sito-vecchio`: "Retro Cam" (app fotocamera, poi abbandonata)
+- `5950716` `206c487` `f3f47ee` `9f2f7b0` `4b7bcc0` (2026-09-04) — Photo booth 2016, foto, edit.
+- `99144a8`..`daf6816` (2026-09-04, v3→v12) — Filtro AR "cane": cache-busting, rimozione
+  crossOrigin, rilevamento keypoints/telefono (delegate CPU, camera Full HD), vari fix di
+  allineamento (orientamento occhi→bocca, tetto larghezza, debug puntini viso). Ultimo: fix
+  `coverBox` con argomenti sbagliati.
+
+### 2026-09-24 — Nasce Kotoba Swipe (da fork `Revive-Website`)
+- `0f16420` (su `Revive-Website`) — **"Uploading Japanese Word App"**: prima versione dell'app.
+- `e5ffb7c` — Merge su `main`: **il sito viene sostituito da Kotoba Swipe**.
+- `713cde6` — Card parole: romaji sul lato giapponese, solo italiano sul lato traduzione.
+
+### 2026-09 → 10 — Prime feature di Kotoba
+- `2c4e8cd` (2026-09-25) — **"Le mie parole"**: editor di gruppi/parole personalizzati (schermo
+  `#cards`), salvate in localStorage `kotoba-custom-v1`, incluse nel backup Esporta/Importa.
+- `b4545c6` `71ef642` (2026-09-27) — **Canzoni/karaoke** (player YouTube con evidenziazione righe)
+  + **sync tra dispositivi** (Firebase RTDB via REST). *(Le canzoni verranno poi rimosse.)*
+- `f2e0d6e` `ca881c4` `4138ea5` `3302ba6` (2026-10-05) — Sezione **Ripasso** + **Frase del
+  giorno** (IA Gemini) + nuove parole nelle card + bug fix (chiavi, ecc.).
+- `152e7e3` (2026-10-06) — Frase del giorno: **banca statica** di frasi (istantanea) oltre all'IA.
+- `4666750` (2026-10-21) — Aggiunta pagina **"conti"** (gestione spese). *(Poi eliminata.)*
+- `93e8406` (2026-10-25) — Edit su hiragana e parole; stato **"Mai vista"** ridefinito.
+- `2eb23f4` (2026-10-29) — **Semplificazione**: rimosse Canzoni e Ripasso-lezioni; mazzo simboli
+  limitato ai soli hiragana.
+
+### 2026-11 — Rework GENKI, kana, esercizi di scrittura, spostamento in `/kotoba/`
+- `5e15b17` (2026-11-02) — **Mazzo "GENKI"** (terzo mazzo, verde): card dal libro GENKI (`RAW_GENKI`).
+- `c828134` (2026-11-05) — Nuovi capitoli GENKI ("Uso comune") + sezione lezioni.
+- `d6ee283` (2026-11-06) — **Ripasso GENKI** reintrodotto (leggero, `GENKI_REVIEW`, Lezione 1).
+- `d007eb9` (2026-11-08) — Filtro GENKI per-lezione (`@Chapter`) + esercizio **"Scrivi in hiragana"**
+  (costruzione a tessere, `#build`).
+- `5232adf` (2026-11-09) — **"Switch to App apk"**: predisposizione per l'app Android (TWA).
+- `6da75dc` (2026-11-09) — Updates.
+- `0493a5f` (2026-11-09) — **Ripristino sito vecchio + hiragana/katakana pieni**: l'app Kotoba
+  viene spostata nel sottofolder **`/kotoba/`**, la **root torna al portfolio CV** (restaurato
+  da `3af1b33`); nuovo sistema **kana a gruppi** (26 righe `KANA_ROWS`, 104 hiragana + 104 katakana).
+- `b3a05f1` (2026-11-13) — Updates app: gojūon completo negli esercizi, **rimossa "Frase del
+  giorno"** dalla UI, pulsanti home colorati per sezione, Orari con toggle formato.
+- `dd9b6ff` (2026-11-14) — Toggle **"R"** per mostrare/nascondere il romaji nelle card di studio.
+- `d36a044` (2026-11-14) — Esercizio "Scrivi" **bidirezionale** (hiragana→romaji + toggle direzione).
+- `86747cd` (2026-11-14) — Hiragana completi (gojūon+dakuten), Ripasso Lezione 2, capitolo GENKI
+  "Numeri e saluti", Orari (toggle romaji/kana/kanji), pulsanti home colorati.
+- `032913f` (2026-11-15) — **Studio con una sola mano**: rimossi i pulsanti X/✓ (solo swipe);
+  barra in basso = Indietro · Gira · R.
+- `c90cdcc` (2026-11-16) — Nel mazzo kana, **hiragana e katakana selezionati si studiano e
+  contano insieme** (editing resta diviso per script).
+
+### 2026-11 (fuori repo) — APK e PDF
+- *(fuori repo)* **2026-11-09 — APK Android (TWA)** costruita con Bubblewrap in `D:\Kotoba-APK`.
+  Wrappa il sito live e apre `/kotoba/`. **Rilascio v1.0.1 (versionCode 2).** Gli aggiornamenti
+  di contenuto **non richiedono rebuild** (la TWA carica il sito live). Keystore + password in
+  `D:\Kotoba-APK` (CRITICI, mai perdere). Dettagli build: `CLAUDE.md` §8.
+- *(fuori repo)* **2026-11-21 — PDF esercizi di lettura**: generato `Kotoba-esercizi-lettura.pdf`
+  (7 pagine) — frasi + storielle + mini-fumetti in soli hiragana, dalle parole che l'owner già
+  conosce (HTML stilizzato → Edge headless print-to-pdf). Ricetta: `CLAUDE.md` §7.
+
+### 2026-11 → 12 — Documentazione, storie, katakana, GENKI L2, bilingue
+- `f979f71` (2026-11-24) — **Aggiunto `CLAUDE.md`**: handoff completo per onboarding su nuovo account.
+- `da8995d` (2026-11-25) — Nuova sezione **"Storie in hiragana"**: 20 storielle brevi solo
+  hiragana (con traduzione e romaji), schermo `#stories`.
+- `98ab2e5` (2026-11-28) — Esercizi **Scrivi e Disegna con switch Hiragana/Katakana** (gruppi
+  katakana a-ta abilitati, parole katakana dedicate `BUILD_ITEMS_K`).
+- `b63c2d0` (2026-11-28) — **GENKI Lezione 2 fino a p.63**: aggiunte particelle finali ね/よ e
+  … を ください (ripasso + card).
+- `578d82d` (2026-11-28) — **Pulsante lingua Italiano/English** con traduzione completa
+  (interfaccia + ~588 significati + storie + grammatica). Meccanismo i18n: `CLAUDE.md` §11.
+
+### 2026-12
+- *(commit di creazione)* (2026-12-02) — **Creato questo file `Claude_word.md`** (diario di bordo
+  completo + regola di auto-aggiornamento) e aggiunto in `CLAUDE.md` un rimando ad esso.
+
+---
+
+## 6. Stato attuale (aggiornato 2026-12-02)
+
+- **Branch attivo:** `main` (pulito, allineato a `origin/main`).
+- **Root del dominio:** portfolio CV "Serrano Pierpaolo" (statico Bootstrap).
+- **`/kotoba/`:** Kotoba Swipe, PWA monofile. Mazzi: **Parole** (`w`), **Kana** (`kk`→hiragana+
+  katakana a gruppi), **GENKI** (`g`, ~166 card: Lezione 1, Uso comune, Lezione 2, Numeri e saluti).
+- **Sezioni/schermi:** `home, setup, study, done, list, cards, ripasso, build, draw, reading,
+  stories, dict`.
+- **Feature principali attive:** studio a swipe (una mano, toggle R romaji), setup/filtri con
+  gruppi e %, esercizi **Scrivi** (bidirezionale, hiragana+katakana) e **Disegna**, **Leggere**
+  (orari/prezzi), **Storie in hiragana** (20), **Dizionario** (con tastiera hiragana),
+  **Ripasso GENKI** (Lezione 1 + 2 fino a p.63), **Le mie parole**, Export/Import JSON,
+  **toggle lingua IT/EN** completo, tema chiaro/scuro.
+- **APK Android (TWA):** v1.0.1 (versionCode 2), apre `/kotoba/`, aggiornamenti contenuto senza
+  rebuild. Progetto + keystore fuori dal repo (`D:\Kotoba-APK`).
+- **Feature rimosse/dismesse:** Canzoni/karaoke, Frase del giorno (IA Gemini), pagina "conti"
+  spese. Codice morto innocuo lasciato in `index.html`: `RAW_PHRASES`, `RAW_KANJI`, `LESSONS`.
+
+---
+
+## 7. Note e trabocchetti da ricordare (oltre a `CLAUDE.md` §9)
+
+- **`window.history` vs `history`**: esiste una variabile globale JS `history` (array undo dello
+  studio), quindi la History API del browser va chiamata **sempre come `window.history`**.
+- La **root del dominio è il portfolio CV**, non un'app foto: un errore passato restaurò per
+  sbaglio "Retro Cam" dal branch `backup-sito-vecchio`; il portfolio giusto era a `3af1b33`.
+- Gli id delle card GENKI devono essere **unici** (una collisione su `あの` fu risolta scrivendo
+  i dimostrativi della Lezione 2 come `この〜/その〜/あの〜/どの〜`).
+- Il vocabolario GENKI per-pagina è **basato sul GENKI standard**; il PDF del libro **non è su
+  disco** — per rifinire pagine specifiche serve che l'owner lo ri-condivida.
+- **i18n**: ogni nuovo testo italiano visibile va aggiunto come chiave a `TR` (valore inglese) e,
+  se reso dinamicamente, avvolto in `L(...)`. Vedi `CLAUDE.md` §11.
+
+---
+
+## 8. Come aggiornare questo file (promemoria operativo)
+
+1. Fai le tue modifiche al progetto come al solito.
+2. **Aggiungi una voce in fondo alla §5 Timeline** (data, cosa hai fatto, hash se committato).
+3. Se è cambiato lo stato, **aggiorna la §6**.
+4. Aggiorna la data in cima alla §6 e, se serve, aggiungi trabocchetti alla §7.
+5. `git add Claude_word.md` insieme al resto, committa in italiano (con la riga Co-Authored-By),
+   **aspetta il "Pusha"** dell'owner prima di `git push`.
+
+*Fine. Mantieni questo file vivo: è la memoria condivisa del progetto tra tutti i dispositivi.*
