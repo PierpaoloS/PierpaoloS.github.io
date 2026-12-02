@@ -187,6 +187,13 @@ Il repo ha cambiato natura più volte. In ordine:
   nella UI: il bottone «Mai vista su Duolingo» è ora solo **«Mai vista»**, note e sub dei gruppi
   riscritti senza citare Duolingo (i18n aggiornato di conseguenza). NB: il vocabolario resta
   storicamente derivato da Duolingo, ma non è più citato nell'app.
+- *(da committare)* (2026-12-02, rifiniture 2) — Fix segnalati dall'owner: (1) negli **hub** i
+  blocchi erano attaccati → aggiunto `#hubBox{display:flex;flex-direction:column;gap:14px}`;
+  (2) **ombre più evidenti** (meno spread negativo, alpha più alta, sempre verso il basso) come
+  nell'esempio foto; (3) nella sezione **Pronunce** aggiunte le **parole con la doppia (piccolo っ
+  / sokuon)**: `yoonPool()` ora include anche le parole con っ (pool 59→72, 18 con doppia), titolo
+  sezione → "Pronunce", nuova card esplicativa del っ (raddoppia la consonante: がっこう=gak-kō) +
+  chart yōon invariata. i18n aggiornato.
 
 ---
 

@@ -27,7 +27,7 @@
   --known:#2FAE78; --known-soft:#D8F3E6; --learn:#FF6A45; --learn-soft:#FFE4DB;
   --new:#9FB0BC; --new-soft:#E8EEF2; --ramune:#2B9FDA; --ramune-soft:#DDF0FB;
   --sakura:#FF7EAE; --sakura-soft:#FFE3EE; --yuzu:#FFBE2E; --yuzu-soft:#FFF1CC; --yuzu-ink:#B87D00;
-  --shadow:0 6px 14px -8px rgba(27,42,53,.10), 0 20px 38px -10px rgba(27,42,53,.20); --shadow-lg:0 10px 20px -10px rgba(27,42,53,.12), 0 30px 58px -14px rgba(27,42,53,.24);
+  --shadow:0 6px 14px -4px rgba(27,42,53,.14), 0 22px 42px -6px rgba(27,42,53,.28); --shadow-lg:0 10px 22px -6px rgba(27,42,53,.16), 0 34px 62px -8px rgba(27,42,53,.32);
   --jp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
   --display:"Fredoka","Nunito",system-ui,sans-serif;
   --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -39,7 +39,7 @@
     --known:#43C98E; --known-soft:#173A2C; --learn:#FF8261; --learn-soft:#43261E;
     --new:#7F93A0; --new-soft:#22313A; --ramune:#4CB6EC; --ramune-soft:#16334A;
     --sakura:#FF8DB8; --sakura-soft:#44222F; --yuzu:#FFCA4F; --yuzu-soft:#3E3317; --yuzu-ink:#FFCA4F;
-    --shadow:0 6px 14px -8px rgba(0,0,0,.45), 0 20px 38px -10px rgba(0,0,0,.6); --shadow-lg:0 10px 20px -10px rgba(0,0,0,.5), 0 30px 58px -14px rgba(0,0,0,.66);
+    --shadow:0 6px 14px -4px rgba(0,0,0,.5), 0 22px 42px -6px rgba(0,0,0,.62); --shadow-lg:0 10px 22px -6px rgba(0,0,0,.55), 0 34px 62px -8px rgba(0,0,0,.68);
   }
 }
 :root[data-theme="dark"]{
@@ -110,6 +110,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
 .dot-k{background:#1B2A35}.dot-l{background:#fff}.dot-n{background:rgba(255,255,255,.5)}
 
 .row-btn{display:flex;align-items:center;gap:14px;background:var(--surface);border-radius:24px;padding:14px 16px;box-shadow:var(--shadow);text-align:left}
+#hubBox{display:flex;flex-direction:column;gap:14px;margin-top:4px}
 .row-btn .ic{width:42px;height:42px;border-radius:14px;background:var(--yuzu-soft);display:inline-flex;align-items:center;justify-content:center;flex:none}
 .row-btn .ic svg{width:22px;height:22px;display:block}
 .row-btn b{display:block;font-family:var(--display);font-size:17px;font-weight:600}
@@ -136,6 +137,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
 .yc .k{font-family:var(--jp);font-size:21px;font-weight:700;line-height:1.15}
 .yc .kk{font-family:var(--jp);font-size:14px;color:var(--muted)}
 .yc .r{font-family:var(--display);font-weight:700;font-size:13px;color:var(--ramune);margin-top:3px}
+.yoon-sokuon{display:flex;align-items:center;gap:14px;background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;margin-top:4px}
+.yoon-sokuon .sk{flex:none;width:52px;height:52px;border-radius:14px;background:var(--sakura-soft);color:var(--sakura);display:flex;align-items:center;justify-content:center;font-family:var(--jp);font-weight:800;font-size:30px}
+.yoon-sokuon .skt{font-size:13.5px;line-height:1.6}
+.yoon-sokuon .skt .jp{font-weight:700}
 .deck:active,.row-btn:active,.group:active{transform:translateY(1px) scale(.995)}
 
 /* ---------- setup ---------- */
@@ -686,17 +691,19 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
   <section class="screen" id="yoon" hidden>
     <div class="bar">
       <button class="icon-btn" id="yoonBack" aria-label="Indietro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <h1>Pronunce (yōon)</h1>
+      <h1>Pronunce</h1>
     </div>
-    <p class="hello" style="font-size:16px;font-weight:600">Le pronunce contratte きゃ・しゃ・ちょ…
-      <small>I suoni piccoli ゃ ゅ ょ che uniti a una sillaba ne cambiano il suono.</small></p>
+    <p class="hello" style="font-size:16px;font-weight:600">I suoni speciali: piccoli ゃ ゅ ょ e doppia っ
+      <small>I piccoli ゃ ゅ ょ cambiano la sillaba (きゃ = kya); il piccolo っ raddoppia la consonante dopo (がっこう = gakkō).</small></p>
     <button class="row-btn t-kana" id="yoonStudy">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="13" height="15" rx="2"/><path d="M3 7v11a2 2 0 0 0 2 2h9"/></svg></span>
       <span><b>Studia le parole (swipe)</b><span>Leggi la parola, gira per romaji e significato</span></span>
     </button>
-    <p class="label">Ripasso delle pronunce</p>
+    <p class="label">La doppia · piccolo っ</p>
+    <div class="yoon-sokuon"><div class="sk"><b>っ</b></div><div class="skt">Raddoppia la consonante che segue.<br><span class="jp">がっこう</span> = gak-kō · <span class="jp">きっぷ</span> = kip-pu · <span class="jp">ざっし</span> = zas-shi</div></div>
+    <p class="label">Yōon · suoni contratti</p>
     <div id="yoonChart" class="yoon-chart"></div>
-    <p class="note">Queste combinazioni non stanno nei gruppi dei simboli base: qui le ripassi e le alleni nelle parole vere che le contengono.</p>
+    <p class="note">Questi suoni non stanno nei gruppi dei simboli base: qui li ripassi e li alleni nelle parole vere che li contengono.</p>
   </section>
 
   <!-- DIZIONARIO -->
@@ -1945,7 +1952,8 @@ Object.assign(TR, {
 "Studia con le carte":"Study with cards","Swipe: la so / da ripassare":"Swipe: known / to review","20 storielle brevi da leggere":"20 short stories to read","Cerca una parola (it, jp o romaji)":"Search a word (it, jp or romaji)",
 "Studia i simboli":"Study the symbols","Hiragana e katakana, swipe":"Hiragana and katakana, swipe","Pronunce (yōon)":"Pronunciations (yōon)","きゃ しゃ ちょ… parole e ripasso":"きゃ しゃ ちょ… words and review",
 "Regole di grammatica ed esempi":"Grammar rules and examples","Allena la lettura di 時 e 円":"Practice reading 時 and 円",
-"Le pronunce contratte きゃ・しゃ・ちょ…":"The contracted sounds きゃ・しゃ・ちょ…","I suoni piccoli ゃ ゅ ょ che uniti a una sillaba ne cambiano il suono.":"The small ゃ ゅ ょ that, joined to a syllable, change its sound.","Studia le parole (swipe)":"Study the words (swipe)","Leggi la parola, gira per romaji e significato":"Read the word, flip for romaji and meaning","Ripasso delle pronunce":"Pronunciation review","Queste combinazioni non stanno nei gruppi dei simboli base: qui le ripassi e le alleni nelle parole vere che le contengono.":"These combinations aren't in the base-symbol groups: here you review them and practice them in real words that contain them.","Nessuna parola con questi suoni":"No words with these sounds"
+"Le pronunce contratte きゃ・しゃ・ちょ…":"The contracted sounds きゃ・しゃ・ちょ…","I suoni piccoli ゃ ゅ ょ che uniti a una sillaba ne cambiano il suono.":"The small ゃ ゅ ょ that, joined to a syllable, change its sound.","Studia le parole (swipe)":"Study the words (swipe)","Leggi la parola, gira per romaji e significato":"Read the word, flip for romaji and meaning","Ripasso delle pronunce":"Pronunciation review","Queste combinazioni non stanno nei gruppi dei simboli base: qui le ripassi e le alleni nelle parole vere che le contengono.":"These combinations aren't in the base-symbol groups: here you review them and practice them in real words that contain them.","Nessuna parola con questi suoni":"No words with these sounds",
+"Pronunce":"Pronunciations","yōon きゃ・しゃ e doppie っ: parole e ripasso":"yōon きゃ・しゃ and doubles っ: words and review","I suoni speciali: piccoli ゃ ゅ ょ e doppia っ":"Special sounds: small ゃ ゅ ょ and double っ","I piccoli ゃ ゅ ょ cambiano la sillaba (きゃ = kya); il piccolo っ raddoppia la consonante dopo (がっこう = gakkō).":"The small ゃ ゅ ょ change the syllable (きゃ = kya); the small っ doubles the following consonant (がっこう = gakkō).","La doppia · piccolo っ":"The double · small っ","Raddoppia la consonante che segue.":"Doubles the consonant that follows.","Yōon · suoni contratti":"Yōon · contracted sounds","Questi suoni non stanno nei gruppi dei simboli base: qui li ripassi e li alleni nelle parole vere che li contengono.":"These sounds aren't in the base-symbol groups: here you review them and practice them in real words that contain them."
 });
 const st = id => state.s[id] || 'n';
 function persist(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){ toast('Impossibile salvare: spazio del browser non disponibile'); } touch(); }
@@ -2094,7 +2102,7 @@ const SECTIONS = {
     {b:'Studia i simboli', s:'Hiragana e katakana, swipe', act:'study'},
     {b:'Scrivi i kana', s:'Hiragana o katakana: componi dal romaji', act:'build'},
     {b:'Disegna i kana', s:'Hiragana o katakana: scrivi col dito', act:'draw'},
-    {b:'Pronunce (yōon)', s:'きゃ しゃ ちょ… parole e ripasso', act:'yoon'},
+    {b:'Pronunce', s:'yōon きゃ・しゃ e doppie っ: parole e ripasso', act:'yoon'},
   ]},
   g:   { title:'GENKI', tint:'t-genki', sub:'Il libro GENKI: card, grammatica e letture.', items:[
     {b:'Studia con le carte', s:'Swipe: la so / da ripassare', act:'study'},
@@ -3204,7 +3212,7 @@ $('storyNext').onclick=()=>goStory(story.i+1);
 $('storyRevealBtn').onclick=()=>{ story.revealed=!story.revealed; renderStory(); };
 
 /* ---------- pronunce (yōon): parole a swipe + ripasso ---------- */
-function yoonPool(){ return ITEMS.filter(x=>(x.d==='w'||x.d==='g') && x.kana && [...YOON_SET].some(c=>x.kana.includes(c))); }
+function yoonPool(){ return ITEMS.filter(x=>(x.d==='w'||x.d==='g') && x.kana && (x.kana.includes('っ') || [...YOON_SET].some(c=>x.kana.includes(c)))); }
 function startYoon(){
   const pool=shuffle(yoonPool());
   if(!pool.length){ toast('Nessuna parola con questi suoni'); return; }
