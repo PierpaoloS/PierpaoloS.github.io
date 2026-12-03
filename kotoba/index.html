@@ -141,6 +141,17 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
 .yoon-sokuon .sk{flex:none;width:52px;height:52px;border-radius:14px;background:var(--sakura-soft);color:var(--sakura);display:flex;align-items:center;justify-content:center;font-family:var(--jp);font-weight:800;font-size:30px}
 .yoon-sokuon .skt{font-size:13.5px;line-height:1.6}
 .yoon-sokuon .skt .jp{font-weight:700}
+.tw{cursor:pointer;border-radius:6px;padding:0 2px;margin:0 -1px;transition:background .12s}
+.tw.sel{background:var(--ramune-soft)}
+.tap-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-6px 2px 2px}
+.tap-note{font-size:12px;color:var(--muted);font-weight:600}
+.wt-tgl{flex:none;font-size:12.5px;font-weight:800;color:var(--ramune);background:var(--ramune-soft);border-radius:999px;padding:5px 12px}
+.wt-tgl[aria-pressed="true"]{background:var(--ramune);color:#fff}
+#wtip{position:fixed;z-index:60;background:var(--ink);color:var(--bg);border-radius:13px;padding:8px 13px;box-shadow:var(--shadow-lg);text-align:center;transform:translateX(-50%);pointer-events:none;max-width:82vw}
+#wtip[hidden]{display:none}
+#wtip .tr-ro{font-family:var(--display);font-weight:800;font-size:18px;line-height:1.15}
+#wtip .tr-mean{font-size:13px;opacity:.9;margin-top:2px}
+#wtip::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}
 .deck:active,.row-btn:active,.group:active{transform:translateY(1px) scale(.995)}
 
 /* ---------- setup ---------- */
@@ -671,6 +682,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
       <span class="hb-count" id="storyScore"></span>
     </div>
     <p class="hello" id="storyHint">Leggi la storia ad alta voce, poi mostra la traduzione per controllare.</p>
+    <div class="tap-row"><span class="tap-note">Tocca una parola per il romaji</span><button class="wt-tgl" id="storyTransTgl" aria-pressed="false">+ traduzione</button></div>
     <div class="story-box">
       <div class="story-top"><b class="jp" id="storyTitle">—</b><span id="storyTitleIt"></span></div>
       <p class="jp story-text" id="storyText">—</p>
@@ -685,6 +697,30 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
       <button class="tool" id="storyRevealBtn" style="grid-column:1/-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Mostra traduzione</button>
     </div>
     <p class="note">Le storie usano solo le parole dei blocchi Parole e delle lezioni GENKI che stai studiando. Prova a leggerle senza romaji!</p>
+  </section>
+
+  <!-- FRASI MISTE (HIRAGANA + KATAKANA) -->
+  <section class="screen" id="mixed" hidden>
+    <div class="bar">
+      <button class="icon-btn" id="mixedBack" aria-label="Indietro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1>Frasi miste</h1>
+      <span class="hb-count" id="mixedScore"></span>
+    </div>
+    <p class="hello" id="mixedHint">Frasi con hiragana e katakana insieme: leggile ad alta voce.</p>
+    <div class="tap-row"><span class="tap-note">Tocca una parola per il romaji</span><button class="wt-tgl" id="mixedTransTgl" aria-pressed="false">+ traduzione</button></div>
+    <div class="story-box">
+      <p class="jp story-text" id="mixedText" style="font-size:28px">—</p>
+      <div class="story-reveal" id="mixedReveal" hidden>
+        <p class="story-it" id="mixedIt"></p>
+        <p class="story-ro" id="mixedRo"></p>
+      </div>
+    </div>
+    <div class="tools" style="margin-top:12px">
+      <button class="tool" id="mixedPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Indietro</button>
+      <button class="tool" id="mixedNext">Avanti<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button class="tool" id="mixedRevealBtn" style="grid-column:1/-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Mostra traduzione</button>
+    </div>
+    <p class="note">Solo parole che conosci: hiragana (parole e GENKI) e prestiti in katakana leggibili con i gruppi che hai imparato.</p>
   </section>
 
   <!-- PRONUNCE (YŌON) -->
@@ -1681,6 +1717,9 @@ const RAW_GENKI = `
 Tシャツ||maglietta|tii shatsu
 じてんしゃ||bicicletta|jitensha
 しんぶん||giornale|shinbun
+きょうかしょ||libro di testo|kyookasho
+じしょ||dizionario|jisho
+かさ||ombrello|kasa
 #Lezione 2 · Luoghi
 ぎんこう||banca|ginkoo
 びょういん||ospedale|byooin
@@ -1743,6 +1782,7 @@ Tシャツ||maglietta|tii shatsu
 `;
 
 const ITEMS = [], BLOCKS = [], GENKI_CHAPTERS = [];
+let WORD_MEAN=null;
 let WORDS = [], BUILTIN_BLOCKS = [];
 const KANA_BASE = 'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん';
 const KANA_DAK = 'がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽ';
@@ -1782,7 +1822,7 @@ KANA_ROWS.forEach(r=>{ if(r.lab.indexOf('Yōon')===0) r.yoon=1; });
 const YOON_ROWS = KANA_ROWS.filter(r=>r.yoon);
 const YOON_SET = new Set(); YOON_ROWS.forEach(r=>r.h.forEach(c=>YOON_SET.add(c)));
 function buildItems(){
-  ITEMS.length=0; BLOCKS.length=0; GENKI_CHAPTERS.length=0;
+  ITEMS.length=0; BLOCKS.length=0; GENKI_CHAPTERS.length=0; WORD_MEAN=null;
   // parole di serie
   let theme='', block=-1;
   RAW_WORDS.trim().split('\n').forEach(line=>{
@@ -1835,7 +1875,7 @@ const LS_KEY='kotoba-swipe-v1', PREF_KEY='kotoba-swipe-prefs', THEME_KEY='kotoba
 let state = {v:1, updatedAt:0, s:{}};
 try{ const j=JSON.parse(localStorage.getItem(LS_KEY)); if(j && j.s) state=j; }catch(e){}
 const KG_DEFAULT = ['a','ka','sa','ta','na','ha','ma','ya','ra','wa'];
-let prefs = {deck:'w', kk:'kana', group:'n', dir:'f', len:20, blocks:[], gch:[], kkScript:'h', kgroups:{h:KG_DEFAULT.slice(), k:[]}, readFmt:'all', buildDir:'r2h', showRo:true, writeScript:'h', lang:'it'};
+let prefs = {deck:'w', kk:'kana', group:'n', dir:'f', len:20, blocks:[], gch:[], kkScript:'h', kgroups:{h:KG_DEFAULT.slice(), k:[]}, readFmt:'all', buildDir:'r2h', showRo:true, writeScript:'h', lang:'it', tapTrans:false};
 try{ Object.assign(prefs, JSON.parse(localStorage.getItem(PREF_KEY))||{}); }catch(e){}
 if(!Array.isArray(prefs.blocks)) prefs.blocks=[];
 if(!Array.isArray(prefs.gch)) prefs.gch=[];
@@ -1848,6 +1888,7 @@ if(prefs.readFmt==null) prefs.readFmt='all';
 if(prefs.writeScript!=='h' && prefs.writeScript!=='k') prefs.writeScript='h';
 if(prefs.lang!=='it' && prefs.lang!=='en') prefs.lang='it';
 if(!prefs.kkStartV1){ if(!prefs.kgroups.k.length) prefs.kgroups.k=['a','ka','sa','ta']; prefs.kkStartV1=1; }
+if(!prefs.kkExtV1){ ['na','ha','ma','ra','wa'].forEach(id=>{ if(!prefs.kgroups.k.includes(id)) prefs.kgroups.k.push(id); }); prefs.kkExtV1=1; }
 if(!prefs.yoonOutV1){ const YO=new Set(KANA_ROWS.filter(r=>r.yoon).map(r=>r.id)); prefs.kgroups.h=prefs.kgroups.h.filter(id=>!YO.has(id)); prefs.kgroups.k=prefs.kgroups.k.filter(id=>!YO.has(id)); prefs.yoonOutV1=1; }
 const savePrefs=()=>{ try{localStorage.setItem(PREF_KEY,JSON.stringify(prefs));}catch(e){} };
 /* ================= I18N (Italiano / English) ================= */
@@ -1953,7 +1994,21 @@ Object.assign(TR, {
 "Studia i simboli":"Study the symbols","Hiragana e katakana, swipe":"Hiragana and katakana, swipe","Pronunce (yōon)":"Pronunciations (yōon)","きゃ しゃ ちょ… parole e ripasso":"きゃ しゃ ちょ… words and review",
 "Regole di grammatica ed esempi":"Grammar rules and examples","Allena la lettura di 時 e 円":"Practice reading 時 and 円",
 "Le pronunce contratte きゃ・しゃ・ちょ…":"The contracted sounds きゃ・しゃ・ちょ…","I suoni piccoli ゃ ゅ ょ che uniti a una sillaba ne cambiano il suono.":"The small ゃ ゅ ょ that, joined to a syllable, change its sound.","Studia le parole (swipe)":"Study the words (swipe)","Leggi la parola, gira per romaji e significato":"Read the word, flip for romaji and meaning","Ripasso delle pronunce":"Pronunciation review","Queste combinazioni non stanno nei gruppi dei simboli base: qui le ripassi e le alleni nelle parole vere che le contengono.":"These combinations aren't in the base-symbol groups: here you review them and practice them in real words that contain them.","Nessuna parola con questi suoni":"No words with these sounds",
-"Pronunce":"Pronunciations","yōon きゃ・しゃ e doppie っ: parole e ripasso":"yōon きゃ・しゃ and doubles っ: words and review","I suoni speciali: piccoli ゃ ゅ ょ e doppia っ":"Special sounds: small ゃ ゅ ょ and double っ","I piccoli ゃ ゅ ょ cambiano la sillaba (きゃ = kya); il piccolo っ raddoppia la consonante dopo (がっこう = gakkō).":"The small ゃ ゅ ょ change the syllable (きゃ = kya); the small っ doubles the following consonant (がっこう = gakkō).","La doppia · piccolo っ":"The double · small っ","Raddoppia la consonante che segue.":"Doubles the consonant that follows.","Yōon · suoni contratti":"Yōon · contracted sounds","Questi suoni non stanno nei gruppi dei simboli base: qui li ripassi e li alleni nelle parole vere che li contengono.":"These sounds aren't in the base-symbol groups: here you review them and practice them in real words that contain them."
+"Pronunce":"Pronunciations","yōon きゃ・しゃ e doppie っ: parole e ripasso":"yōon きゃ・しゃ and doubles っ: words and review","I suoni speciali: piccoli ゃ ゅ ょ e doppia っ":"Special sounds: small ゃ ゅ ょ and double っ","I piccoli ゃ ゅ ょ cambiano la sillaba (きゃ = kya); il piccolo っ raddoppia la consonante dopo (がっこう = gakkō).":"The small ゃ ゅ ょ change the syllable (きゃ = kya); the small っ doubles the following consonant (がっこう = gakkō).","La doppia · piccolo っ":"The double · small っ","Raddoppia la consonante che segue.":"Doubles the consonant that follows.","Yōon · suoni contratti":"Yōon · contracted sounds","Questi suoni non stanno nei gruppi dei simboli base: qui li ripassi e li alleni nelle parole vere che li contengono.":"These sounds aren't in the base-symbol groups: here you review them and practice them in real words that contain them.",
+"Tocca una parola per il romaji":"Tap a word for the romaji","+ traduzione":"+ translation","ramune (bibita)":"ramune (soda)","promemoria":"memo",
+"melone":"melon","asciugamano":"towel","mascherina":"face mask","vino":"wine","coltello":"knife","maratona":"marathon","prosciutto":"ham","mouse":"mouse",
+"Lunedì mattina":"Monday morning","Un giorno di neve":"A snowy day","La mia stanza":"My room","Al parco":"At the park","Un nuovo amico":"A new friend","La montagna in autunno":"The mountain in autumn","Una cosa che voglio":"Something I want",
+"Oggi è lunedì. La mattina mi sveglio alle 7. Faccio colazione. Poi vado all'università. Oggi studio giapponese. È difficile. Ma è divertente.":"Today is Monday. In the morning I wake up at 7. I have breakfast. Then I go to university. Today I study Japanese. It's difficult. But it's fun.",
+"Oggi è inverno. Fuori nevica. Fa molto freddo. Io, a casa, bevo un tè caldo. E guardo la neve dalla finestra. È bellissima.":"Today it's winter. Outside it's snowing. It's very cold. At home, I drink a hot tea. And I watch the snow from the window. It's beautiful.",
+"Questa è la mia stanza. La stanza è piccola, ma è carina. La scrivania è nuova. La sedia è blu. La finestra è grande. Ci sono molti libri.":"This is my room. The room is small, but it's nice. The desk is new. The chair is blue. The window is big. There are many books.",
+"Nel weekend vado al parco. Al parco i bambini giocano. Anche i cani corrono. Io cammino per la strada. Il tempo è bello. È divertente.":"On the weekend I go to the park. At the park the children play. The dogs run too. I walk along the street. The weather is nice. It's fun.",
+"All'università incontro un nuovo amico. Si chiama Ken. Ken è uno studente. È molto gentile. Mangiamo insieme. È divertente.":"At university I meet a new friend. His name is Ken. Ken is a student. He is very kind. We eat together. It's fun.",
+"Io lavoro ogni giorno. La mattina mi sveglio presto. Vado in azienda in treno. La sera torno a casa. E ceno.":"I work every day. In the morning I wake up early. I go to the company by train. In the evening I go home. And I have dinner.",
+"In autunno fa fresco. Vado in montagna con la famiglia. La montagna è bellissima. Scatto delle foto. È una bella giornata.":"In autumn it's cool. I go to the mountains with my family. The mountain is beautiful. I take photos. It's a lovely day.",
+"Voglio un libro nuovo. Ma è caro. Perciò oggi non lo compro. La settimana prossima lo compro.":"I want a new book. But it's expensive. So today I don't buy it. Next week I'll buy it.",
+"28 storielle brevi da leggere":"28 short stories to read","Frasi miste":"Mixed phrases","Frasi miste (hira + kata)":"Mixed phrases (hira + kata)","Leggi frasi con entrambi gli alfabeti":"Read phrases with both alphabets","Frasi con hiragana e katakana insieme: leggile ad alta voce.":"Phrases with hiragana and katakana together: read them aloud.","Solo parole che conosci: hiragana (parole e GENKI) e prestiti in katakana leggibili con i gruppi che hai imparato.":"Only words you know: hiragana (words and GENKI) and katakana loanwords readable with the groups you've learned.",
+"Bevo un caffè.":"I drink a coffee.","Il ramen è molto buono.":"The ramen is very good.","Scatto foto con la macchina fotografica.":"I take photos with the camera.","Vado alla stazione in taxi.":"I go to the station by taxi.","Mangio una torta.":"I eat a cake.","L'hotel è accanto alla stazione.":"The hotel is next to the station.","Il bagno è laggiù.":"The restroom is over there.","Compro pomodori e verdura.":"I buy tomatoes and vegetables.","Adoro gli anime.":"I love anime.","Il tennis è divertente.":"Tennis is fun.","Bevo del vino.":"I drink wine.","Il melone è dolce.":"The melon is sweet.","Scrivo sul quaderno.":"I write in the notebook.","Il curry è un po' piccante.":"The curry is a bit spicy.","Un caffè e una torta, per favore.":"A coffee and a cake, please.",
+"libro di testo":"textbook","dizionario":"dictionary"
 });
 const st = id => state.s[id] || 'n';
 function persist(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){ toast('Impossibile salvare: spazio del browser non disponibile'); } touch(); }
@@ -2033,9 +2088,9 @@ $('langBtn').onclick=()=>{
 };
 
 /* ================= NAV ================= */
-const screens=['home','hub','setup','study','done','list','cards','ripasso','build','draw','reading','stories','yoon','dict'];
+const screens=['home','hub','setup','study','done','list','cards','ripasso','build','draw','reading','stories','mixed','yoon','dict'];
 let current='home', navDepth=0;
-function _show(name){ screens.forEach(s=>$(s).hidden = s!==name); current=name; window.scrollTo(0,0); }
+function _show(name){ screens.forEach(s=>$(s).hidden = s!==name); current=name; window.scrollTo(0,0); hideWtip(); }
 function renderFor(name){
   if(name==='home') renderHome();
   else if(name==='hub') renderHub();
@@ -2049,6 +2104,7 @@ function renderFor(name){
   else if(name==='reading'){ if(reading) renderReading(); }
   else if(name==='dict') renderDict();
   else if(name==='stories') renderStory();
+  else if(name==='mixed') renderMixed();
 }
 // Tasto "Indietro" (Android/browser): naviga tra le schermate invece di uscire dall'app.
 function show(name){
@@ -2089,11 +2145,13 @@ const HUB_IC = {
   yoon:'<path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/>',
   ripasso:'<path d="M4 19.5V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h8M8 11h8M8 15h5"/>',
   reading:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5l3.2 2"/>',
+  mixed:'<rect x="3" y="4" width="18" height="13" rx="3"/><path d="M7 9h10M7 12.5h6"/><path d="M8 17l-2 3"/>',
 };
 const SECTIONS = {
   w:   { title:'Parole', tint:'t-parole', sub:'Vocabolario a blocchi: dallo studio al dizionario.', items:[
     {b:'Studia con le carte', s:'Swipe: la so / da ripassare', act:'study'},
-    {b:'Storie in hiragana', s:'20 storielle brevi da leggere', act:'stories'},
+    {b:'Storie in hiragana', s:'28 storielle brevi da leggere', act:'stories'},
+    {b:'Frasi miste (hira + kata)', s:'Leggi frasi con entrambi gli alfabeti', act:'mixed'},
     {b:'Dizionario', s:'Cerca una parola (it, jp o romaji)', act:'dict'},
     {b:'Le mie parole', s:'Crea gruppi e aggiungi le tue parole', act:'cards'},
     {b:'Elenco e backup', s:'Cerca, sposta tra i gruppi, salva i progressi', act:'list'},
@@ -2123,6 +2181,7 @@ function hubAction(act){
   switch(act){
     case 'study': prefs.deck=deck; savePrefs(); renderSetup(); show('setup'); break;
     case 'stories': show('stories'); renderStory(); break;
+    case 'mixed': show('mixed'); renderMixed(); break;
     case 'dict': show('dict'); buildDictKbd(); renderDict(); break;
     case 'cards': renderCards(); show('cards'); break;
     case 'list': renderList(); show('list'); break;
@@ -2888,6 +2947,22 @@ const BUILD_ITEMS_K = [
   {jp:'カツ',ro:'katsu',it:'cotoletta'},
   {jp:'コスト',ro:'kosuto',it:'costo'},
   {jp:'オアシス',ro:'oashisu',it:'oasi'},
+  {jp:'カメラ',ro:'kamera',it:'macchina fotografica'},
+  {jp:'ホテル',ro:'hoteru',it:'hotel'},
+  {jp:'テニス',ro:'tenisu',it:'tennis'},
+  {jp:'ミルク',ro:'miruku',it:'latte'},
+  {jp:'メロン',ro:'meron',it:'melone'},
+  {jp:'アニメ',ro:'anime',it:'anime'},
+  {jp:'タオル',ro:'taoru',it:'asciugamano'},
+  {jp:'マスク',ro:'masuku',it:'mascherina'},
+  {jp:'トマト',ro:'tomato',it:'pomodoro'},
+  {jp:'ワイン',ro:'wain',it:'vino'},
+  {jp:'ナイフ',ro:'naifu',it:'coltello'},
+  {jp:'マラソン',ro:'marason',it:'maratona'},
+  {jp:'ラムネ',ro:'ramune',it:'ramune (bibita)'},
+  {jp:'ハム',ro:'hamu',it:'prosciutto'},
+  {jp:'メモ',ro:'memo',it:'promemoria'},
+  {jp:'マウス',ro:'mausu',it:'mouse'},
 ];
 let build=null;
 const writeSet = () => new Set(ITEMS.filter(x=>x.d===prefs.writeScript && (prefs.kgroups[prefs.writeScript]||[]).includes(x.grp)).map(x=>x.jp));
@@ -3192,24 +3267,128 @@ const STORIES = [
    jp:`きょうは いい てんきです。あたたかいです。だから こうえんへ さんぽに いきます。こうえんは にぎやかです。こどもが あそびます。とても きれいです。`,
    tr:`Oggi c'è bel tempo. È tiepido. Perciò vado a fare una passeggiata al parco. Il parco è animato. I bambini giocano. È molto bello.`,
    ro:`Kyoo wa ii tenki desu. Atatakai desu. Dakara kooen e sanpo ni ikimasu. Kooen wa nigiyaka desu. Kodomo ga asobimasu. Totemo kirei desu.`},
+  {t:`げつようびの あさ`, it:`Lunedì mattina`,
+   jp:`きょうは げつようびです。あさ しちじに おきます。あさごはんを たべます。そして だいがくへ いきます。きょうは にほんごを べんきょうします。むずかしいです。でも たのしいです。`,
+   tr:`Oggi è lunedì. La mattina mi sveglio alle 7. Faccio colazione. Poi vado all'università. Oggi studio giapponese. È difficile. Ma è divertente.`,
+   ro:`Kyoo wa getsuyoobi desu. Asa shichi-ji ni okimasu. Asagohan o tabemasu. Soshite daigaku e ikimasu. Kyoo wa nihongo o benkyoo shimasu. Muzukashii desu. Demo tanoshii desu.`},
+  {t:`ゆきの ひ`, it:`Un giorno di neve`,
+   jp:`きょうは ふゆです。そとは ゆきです。とても さむいです。わたしは うちで あたたかい おちゃを のみます。そして まどから ゆきを みます。きれいです。`,
+   tr:`Oggi è inverno. Fuori nevica. Fa molto freddo. Io, a casa, bevo un tè caldo. E guardo la neve dalla finestra. È bellissima.`,
+   ro:`Kyoo wa fuyu desu. Soto wa yuki desu. Totemo samui desu. Watashi wa uchi de atatakai ocha o nomimasu. Soshite mado kara yuki o mimasu. Kirei desu.`},
+  {t:`わたしの へや`, it:`La mia stanza`,
+   jp:`これは わたしの へやです。へやは ちいさいですが、きれいです。つくえは あたらしいです。いすは あおです。まどは おおきいです。ほんが おおいです。`,
+   tr:`Questa è la mia stanza. La stanza è piccola, ma è carina. La scrivania è nuova. La sedia è blu. La finestra è grande. Ci sono molti libri.`,
+   ro:`Kore wa watashi no heya desu. Heya wa chiisai desu ga, kirei desu. Tsukue wa atarashii desu. Isu wa ao desu. Mado wa ookii desu. Hon ga ooi desu.`},
+  {t:`こうえんで`, it:`Al parco`,
+   jp:`しゅうまつ、こうえんへ いきます。こうえんで こどもが あそびます。いぬも はしります。わたしは みちを あるきます。てんきが いいです。たのしいです。`,
+   tr:`Nel weekend vado al parco. Al parco i bambini giocano. Anche i cani corrono. Io cammino per la strada. Il tempo è bello. È divertente.`,
+   ro:`Shuumatsu, kooen e ikimasu. Kooen de kodomo ga asobimasu. Inu mo hashirimasu. Watashi wa michi o arukimasu. Tenki ga ii desu. Tanoshii desu.`},
+  {t:`あたらしい ともだち`, it:`Un nuovo amico`,
+   jp:`だいがくで あたらしい ともだちに あいます。なまえは けんです。けんは がくせいです。とても やさしいです。いっしょに ごはんを たべます。たのしいです。`,
+   tr:`All'università incontro un nuovo amico. Si chiama Ken. Ken è uno studente. È molto gentile. Mangiamo insieme. È divertente.`,
+   ro:`Daigaku de atarashii tomodachi ni aimasu. Namae wa Ken desu. Ken wa gakusee desu. Totemo yasashii desu. Issho ni gohan o tabemasu. Tanoshii desu.`},
+  {t:`まいにち`, it:`Ogni giorno`,
+   jp:`わたしは まいにち はたらきます。あさ はやく おきます。でんしゃで かいしゃへ いきます。よる、うちへ かえります。そして ばんごはんを たべます。`,
+   tr:`Io lavoro ogni giorno. La mattina mi sveglio presto. Vado in azienda in treno. La sera torno a casa. E ceno.`,
+   ro:`Watashi wa mainichi hatarakimasu. Asa hayaku okimasu. Densha de kaisha e ikimasu. Yoru, uchi e kaerimasu. Soshite bangohan o tabemasu.`},
+  {t:`あきの やま`, it:`La montagna in autunno`,
+   jp:`あきは すずしいです。かぞくと やまへ いきます。やまは とても きれいです。しゃしんを とります。たのしい ひです。`,
+   tr:`In autunno fa fresco. Vado in montagna con la famiglia. La montagna è bellissima. Scatto delle foto. È una bella giornata.`,
+   ro:`Aki wa suzushii desu. Kazoku to yama e ikimasu. Yama wa totemo kirei desu. Shashin o torimasu. Tanoshii hi desu.`},
+  {t:`ほしい もの`, it:`Una cosa che voglio`,
+   jp:`あたらしい ほんが ほしいです。でも たかいです。だから きょうは かいません。らいしゅう かいます。`,
+   tr:`Voglio un libro nuovo. Ma è caro. Perciò oggi non lo compro. La settimana prossima lo compro.`,
+   ro:`Atarashii hon ga hoshii desu. Demo takai desu. Dakara kyoo wa kaimasen. Raishuu kaimasu.`},
 ];
 let story={i:0, revealed:false};
 function renderStory(){
   const s=STORIES[story.i]; if(!s) return;
+  hideWtip();
   $('storyTitle').textContent=s.t;
   $('storyTitleIt').textContent=L(s.it);
-  $('storyText').textContent=s.jp;
+  $('storyText').innerHTML=tappableJP(s.jp);
   $('storyIt').textContent=L(s.tr);
   $('storyRo').textContent=s.ro;
   $('storyReveal').hidden=!story.revealed;
   $('storyRevealBtn').lastChild.textContent = story.revealed?L('Nascondi traduzione'):L('Mostra traduzione');
   $('storyScore').textContent=`${story.i+1} / ${STORIES.length}`;
+  applyTapTrans();
 }
 function goStory(i){ story.i=(i+STORIES.length)%STORIES.length; story.revealed=false; renderStory(); }
 $('storyBack').onclick=()=>{ window.history.back(); };
 $('storyPrev').onclick=()=>goStory(story.i-1);
 $('storyNext').onclick=()=>goStory(story.i+1);
 $('storyRevealBtn').onclick=()=>{ story.revealed=!story.revealed; renderStory(); };
+$('storyTransTgl').onclick=()=>{ prefs.tapTrans=!prefs.tapTrans; savePrefs(); applyTapTrans(); hideWtip(); };
+
+/* ---------- tap sulle parole: romaji + traduzione opzionale (storie + miste) ---------- */
+const TAP_PUNCT = /[、。「」『』！？…・～\s　]/g;
+const TAP_PART = new Set(['は','が','を','に','へ','と','も','の','で','や','ね','よ','か']);
+function wordMeanMap(){ if(!WORD_MEAN){ WORD_MEAN={}; ITEMS.forEach(x=>{ if(x.d==='w'||x.d==='g'){ if(x.kana && !(x.kana in WORD_MEAN)) WORD_MEAN[x.kana]=x.it; if(x.jp && !(x.jp in WORD_MEAN)) WORD_MEAN[x.jp]=x.it; } }); } return WORD_MEAN; }
+function tappableJP(text){ return String(text).split(' ').map(tok=> tok ? `<span class="tw">${esc(tok)}</span>` : '').join(' '); }
+let wtip=null;
+function ensureWtip(){ if(!wtip){ wtip=document.createElement('div'); wtip.id='wtip'; wtip.hidden=true; document.body.appendChild(wtip); } return wtip; }
+function hideWtip(){ if(wtip) wtip.hidden=true; document.querySelectorAll('.tw.sel').forEach(e=>e.classList.remove('sel')); }
+function showWordTip(span){
+  const clean=(span.textContent||'').replace(TAP_PUNCT,''); if(!clean) return;
+  const map=wordMeanMap();
+  const last=clean.slice(-1), stem=clean.slice(0,-1);
+  let mean=map[clean];
+  if(!mean && clean.length>1 && TAP_PART.has(last)) mean=map[stem];
+  let ro;
+  if(clean==='は') ro='wa'; else if(clean==='へ') ro='e'; else if(clean==='を') ro='o';
+  else if(clean.length>1 && last==='を') ro=romaji(stem)+' o';
+  else if(clean.length>1 && last==='へ') ro=romaji(stem)+' e';
+  else if(clean.length>1 && last==='は' && clean!=='はは') ro=romaji(stem)+' wa';
+  else ro=romaji(clean);
+  const t=ensureWtip();
+  document.querySelectorAll('.tw.sel').forEach(e=>e.classList.remove('sel')); span.classList.add('sel');
+  t.innerHTML=`<div class="tr-ro">${esc(ro)}</div>${(prefs.tapTrans && mean)?`<div class="tr-mean">${esc(L(mean))}</div>`:''}`;
+  t.hidden=false;
+  const r=span.getBoundingClientRect(), tw=t.offsetWidth;
+  let left=Math.max(tw/2+8, Math.min(r.left+r.width/2, window.innerWidth-tw/2-8));
+  t.style.left=left+'px'; t.style.top=(r.top-t.offsetHeight-8)+'px';
+}
+document.addEventListener('click', e=>{ const w=e.target.closest('.tw'); if(w){ e.stopPropagation(); showWordTip(w); } else { hideWtip(); } });
+window.addEventListener('scroll', hideWtip, true);
+function applyTapTrans(){ document.querySelectorAll('.wt-tgl').forEach(b=>b.setAttribute('aria-pressed', prefs.tapTrans?'true':'false')); }
+
+/* ---------- frasi miste (hiragana + katakana) ---------- */
+const MIXED = [
+  {jp:`コーヒーを のみます。`, ro:`Koohii o nomimasu.`, it:`Bevo un caffè.`},
+  {jp:`ラーメンは とても おいしいです。`, ro:`Raamen wa totemo oishii desu.`, it:`Il ramen è molto buono.`},
+  {jp:`カメラで しゃしんを とります。`, ro:`Kamera de shashin o torimasu.`, it:`Scatto foto con la macchina fotografica.`},
+  {jp:`タクシーで えきへ いきます。`, ro:`Takushii de eki e ikimasu.`, it:`Vado alla stazione in taxi.`},
+  {jp:`ケーキを たべます。`, ro:`Keeki o tabemasu.`, it:`Mangio una torta.`},
+  {jp:`ホテルは えきの となりです。`, ro:`Hoteru wa eki no tonari desu.`, it:`L'hotel è accanto alla stazione.`},
+  {jp:`トイレは あそこです。`, ro:`Toire wa asoko desu.`, it:`Il bagno è laggiù.`},
+  {jp:`トマトと やさいを かいます。`, ro:`Tomato to yasai o kaimasu.`, it:`Compro pomodori e verdura.`},
+  {jp:`アニメが だいすきです。`, ro:`Anime ga daisuki desu.`, it:`Adoro gli anime.`},
+  {jp:`テニスは たのしいです。`, ro:`Tenisu wa tanoshii desu.`, it:`Il tennis è divertente.`},
+  {jp:`ワインを のみます。`, ro:`Wain o nomimasu.`, it:`Bevo del vino.`},
+  {jp:`メロンは あまいです。`, ro:`Meron wa amai desu.`, it:`Il melone è dolce.`},
+  {jp:`ノートに かきます。`, ro:`Nooto ni kakimasu.`, it:`Scrivo sul quaderno.`},
+  {jp:`カレーは すこし からいです。`, ro:`Karee wa sukoshi karai desu.`, it:`Il curry è un po' piccante.`},
+  {jp:`コーヒーと ケーキを ください。`, ro:`Koohii to keeki o kudasai.`, it:`Un caffè e una torta, per favore.`},
+];
+let mixI={i:0, revealed:false};
+function renderMixed(){
+  const m=MIXED[mixI.i]; if(!m) return;
+  hideWtip();
+  $('mixedText').innerHTML=tappableJP(m.jp);
+  $('mixedIt').textContent=L(m.it);
+  $('mixedRo').textContent=m.ro;
+  $('mixedReveal').hidden=!mixI.revealed;
+  $('mixedRevealBtn').lastChild.textContent = mixI.revealed?L('Nascondi traduzione'):L('Mostra traduzione');
+  $('mixedScore').textContent=`${mixI.i+1} / ${MIXED.length}`;
+  applyTapTrans();
+}
+function goMixed(i){ mixI.i=(i+MIXED.length)%MIXED.length; mixI.revealed=false; renderMixed(); }
+$('mixedBack').onclick=()=>{ window.history.back(); };
+$('mixedPrev').onclick=()=>goMixed(mixI.i-1);
+$('mixedNext').onclick=()=>goMixed(mixI.i+1);
+$('mixedRevealBtn').onclick=()=>{ mixI.revealed=!mixI.revealed; renderMixed(); };
+$('mixedTransTgl').onclick=()=>{ prefs.tapTrans=!prefs.tapTrans; savePrefs(); applyTapTrans(); hideWtip(); };
 
 /* ---------- pronunce (yōon): parole a swipe + ripasso ---------- */
 function yoonPool(){ return ITEMS.filter(x=>(x.d==='w'||x.d==='g') && x.kana && (x.kana.includes('っ') || [...YOON_SET].some(c=>x.kana.includes(c)))); }

@@ -187,6 +187,17 @@ Il repo ha cambiato natura più volte. In ordine:
   nella UI: il bottone «Mai vista su Duolingo» è ora solo **«Mai vista»**, note e sub dei gruppi
   riscritti senza citare Duolingo (i18n aggiornato di conseguenza). NB: il vocabolario resta
   storicamente derivato da Duolingo, ma non è più citato nell'app.
+- *(da committare)* (2026-12-03) — **Tap parole + vocabolario esteso + katakana esteso + sezione
+  mista + GENKI p.63/64.** (1) Nelle **Storie** (e nuova sezione Miste): **tocca una parola** →
+  tooltip con il **romaji** (particella finale を/は/へ gestita; はは in eccezione) e, con il toggle
+  `+ traduzione` (`prefs.tapTrans`), anche il **significato** (mappa `WORD_MEAN` kana/jp→it).
+  Sistema condiviso: `tappableJP()`, `#wtip`, `hideWtip()`. (2) **+8 storie** (totale 28) con
+  vocabolario fino al **blocco 11** (verbi, aggettivi, meteo, casa/colori). (3) **Katakana scrittura**:
+  abilitati i gruppi **Na/Ha/Ma/Ra/Wa** (+ wa/wo/n) via migrazione `kkExtV1`; +16 parole katakana in
+  `BUILD_ITEMS_K`. (4) Nuova **sezione "Frasi miste (hira + kata)"** (`#mixed`, hub Parole): 15 frasi
+  con hiragana + prestiti katakana leggibili, tap+reveal, reader come le storie. (5) **GENKI**: +3
+  vocaboli L2 (きょうかしょ, じしょ, かさ → 173 card); il Ripasso L2 era già completo fino a p.63/64.
+  i18n IT/EN aggiornato per tutto.
 - `5764dc9` (2026-12-02, rifiniture 2) — Fix segnalati dall'owner: (1) negli **hub** i
   blocchi erano attaccati → aggiunto `#hubBox{display:flex;flex-direction:column;gap:14px}`;
   (2) **ombre più evidenti** (meno spread negativo, alpha più alta, sempre verso il basso) come
@@ -199,17 +210,19 @@ Il repo ha cambiato natura più volte. In ordine:
 
 ## 6. Stato attuale (aggiornato 2026-12-02)
 
-- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta `7e286b3`).
+- **Branch attivo:** `main`. ⚠️ **Lavoro del 2026-12-03 (tap parole, +storie, katakana esteso,
+  sezione Miste, GENKI p.63/64) committato in locale ma NON ancora pushato** — attendo il "Pusha".
 - **Root del dominio:** portfolio CV "Serrano Pierpaolo" (statico Bootstrap).
 - **`/kotoba/`:** Kotoba Swipe, PWA monofile. Mazzi: **Parole** (`w`), **Kana** (`kk` → hiragana+
-  katakana a gruppi, **solo gojūon+dakuten = 71+71**, yōon spostati fuori), **GENKI** (`g`, ~170
-  card: Lezione 1, Uso comune, Lezione 2 fino a p.63, Numeri e saluti).
+  katakana a gruppi, **solo gojūon+dakuten = 71+71**, yōon spostati fuori), **GENKI** (`g`, ~173
+  card: Lezione 1, Uso comune, Lezione 2 fino a p.63/64, Numeri e saluti).
 - **Home:** solo i **3 blocchi** (Parole/Kana/GENKI); ognuno apre un **hub** con le sue sottosezioni.
 - **Sezioni/schermi:** `home, hub, setup, study, done, list, cards, ripasso, build, draw, reading,
-  stories, yoon, dict`.
+  stories, mixed, yoon, dict`.
 - **Feature principali attive:** studio a swipe (una mano, toggle R romaji), setup/filtri con
-  gruppi e %, esercizi **Scrivi** (bidirezionale, hiragana+katakana) e **Disegna**, **Leggere**
-  (orari/prezzi), **Storie in hiragana** (20), **Pronunce (yōon)** (parole a swipe + ripasso chart),
+  gruppi e %, esercizi **Scrivi** (bidirezionale, hiragana + katakana a/ka/sa/ta/na/ha/ma/ra/wa) e
+  **Disegna**, **Leggere** (orari/prezzi), **Storie in hiragana** (28, con tap-parola per
+  romaji/traduzione), **Frasi miste** (hira+kata), **Pronunce (yōon)** (parole a swipe + ripasso),
   **Dizionario** (con tastiera hiragana), **Ripasso GENKI** (Lezione 1 + 2 fino a p.63),
   **Le mie parole**, Export/Import JSON, **toggle lingua IT/EN** completo, tema chiaro/scuro,
   ombre profonde per dare rilievo ai blocchi.

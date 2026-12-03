@@ -61,7 +61,7 @@ serves them directly. `.nojekyll` is present so Pages serves files as-is.
   History API must always be called as **`window.history`**, never bare `history`.
   Current screens:
   ```
-  ['home','hub','setup','study','done','list','cards','ripasso','build','draw','reading','stories','yoon','dict']
+  ['home','hub','setup','study','done','list','cards','ripasso','build','draw','reading','stories','mixed','yoon','dict']
   ```
   The home shows only the **3 section cards** (Parole/Kana/GENKI); tapping one opens the **`#hub`**
   screen (`openSection`/`renderHub`/`hubAction`, config in `const SECTIONS`) with that section's
@@ -144,17 +144,25 @@ Content is authored as **raw template strings** parsed by `buildItems()`:
     `prefs.writeScript`) to do the exact same exercise with katakana. Build uses `BUILD_ITEMS` for
     hiragana and a dedicated **`BUILD_ITEMS_K`** (katakana loanwords using only a/ka/sa/ta rows) for
     katakana; `writeSet()`/`drawPool()` filter by the active script's `kgroups[script]`. `KANA_RO`
-    maps both scripts' chars → romaji (so h2r works for katakana too).
+    maps both scripts' chars → romaji (so h2r works for katakana too). Default enabled katakana
+    groups (migrations `kkStartV1`+`kkExtV1`): **a/ka/sa/ta/na/ha/ma/ra/wa** (+wa row = wa/wo/n);
+    `BUILD_ITEMS_K` has no-ー loanwords playable with those rows.
 - **"Leggere"** (`#reading`, home `openReading`): flip-card reading drill with an **Orari / Prezzi**
   segment and a format toggle (`readFmt`: Rōmaji / かな / 漢字 / Tutti). Emphasizes irregular
   readings (よじ/しちじ/くじ, さんびゃく/ろっぴゃく/はっぴゃく, せん/さんぜん/はっせん).
-- **"Storie in hiragana"** (`#stories`, home `openStories`): a reading-practice reader — a
-  **`const STORIES`** array of 20 short stories, each `{t, it, jp, tr, ro}` (title, title-IT,
-  hiragana story, Italian translation, romaji). The `jp` is **hiragana-only** (no kanji/katakana —
-  there's a test for this), built from the owner's known vocab (Parole + GENKI, simple
-  です/ます grammar). UI: prev/next through the 20, a "Mostra traduzione" reveal that shows
-  `tr` + `ro`. To add more, append objects to `STORIES`. This is the in-app analogue of the §7 PDF
-  worksheets.
+- **"Storie in hiragana"** (`#stories`, Parole hub): a reading-practice reader — a
+  **`const STORIES`** array of **28** short stories, each `{t, it, jp, tr, ro}` (title, title-IT,
+  hiragana story, Italian translation, romaji). The `jp` is **hiragana-only**, built from the
+  owner's known vocab (Parole blocks **1–11** + GENKI, simple です/ます grammar). UI: prev/next,
+  a "Mostra traduzione" reveal (`tr` + `ro`). To add more, append objects to `STORIES`.
+- **Tap-a-word (stories + mixed)**: story/mixed text is rendered with `tappableJP()` (each
+  space-token → `<span class="tw">`); tapping shows a floating `#wtip` bubble with the word's
+  **romaji** (trailing particle を/は/へ handled → "… o/wa/e"; はは excepted) and, when the
+  **`.wt-tgl`** toggle is on (pref `prefs.tapTrans`), its **meaning** (looked up in `WORD_MEAN`,
+  a kana/jp→it map built from ITEMS). `hideWtip()` clears it on nav / screen change / outside click.
+- **"Frasi miste (hira + kata)"** (`#mixed`, Parole hub): a reader like Stories over
+  **`const MIXED`** (15 short `{jp, ro, it}` phrases mixing hiragana + **katakana loanwords**
+  readable with the owner's known katakana rows). Same tap-a-word + reveal.
 - **"Pronunce (yōon)"** (`#yoon`, reached from the Kana hub): the yōon sounds (きゃ・しゃ・ちょ…)
   pulled out of the kana symbol deck into their own section. It has (a) **"Studia le parole (swipe)"**
   → `startYoon()` runs a normal study swipe over the **59 real words whose kana reading contains a
@@ -163,9 +171,10 @@ Content is authored as **raw template strings** parsed by `buildItems()`:
   chart** (`renderYoonChart()` from `YOON_ROWS`: hiragana + katakana + romaji for all 33 combos).
 - **"Dizionario"** (`#dict`, Parole hub): searches all ITEMS by it/jp/kana/romaji substring,
   with an on-screen **hiragana keyboard** (`buildDictKbd()`).
-- **"Ripasso GENKI"** (`#ripasso`, home `openRipasso`): a grammar "bignami" (`GENKI_REVIEW`),
-  Lezione 1 + Lezione 2 (through p.63: includes the ～ね/～よ sentence-final particles and
-  … を ください). Still standard-GENKI content (no PDF on disk).
+- **"Ripasso GENKI"** (`#ripasso`, GENKI hub): a grammar "bignami" (`GENKI_REVIEW`),
+  Lezione 1 + Lezione 2 **through p.63/64** (all L2 grammar: demonstratives, …の/だれの, も,
+  じゃないです, ～ね/～よ, … を ください). GENKI deck ≈173 cards. Still standard-GENKI content
+  (no PDF on disk).
 - **Elenco** (`#list`) and **Le mie parole** (`#cards`); Export/Import JSON backup.
 - Home section buttons are tinted by section color: **Parole `#2B9FDA`**, **Kana `#FF6F9F`**,
   **GENKI `#4FA07A`** (`.t-parole` / `.t-kana` / `.t-genki`).
