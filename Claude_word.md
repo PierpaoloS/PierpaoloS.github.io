@@ -187,7 +187,7 @@ Il repo ha cambiato natura più volte. In ordine:
   nella UI: il bottone «Mai vista su Duolingo» è ora solo **«Mai vista»**, note e sub dei gruppi
   riscritti senza citare Duolingo (i18n aggiornato di conseguenza). NB: il vocabolario resta
   storicamente derivato da Duolingo, ma non è più citato nell'app.
-- *(da committare)* (2026-12-03) — **Tap parole + vocabolario esteso + katakana esteso + sezione
+- `ed55106` (2026-12-03) — **Tap parole + vocabolario esteso + katakana esteso + sezione
   mista + GENKI p.63/64.** (1) Nelle **Storie** (e nuova sezione Miste): **tocca una parola** →
   tooltip con il **romaji** (particella finale を/は/へ gestita; はは in eccezione) e, con il toggle
   `+ traduzione` (`prefs.tapTrans`), anche il **significato** (mappa `WORD_MEAN` kana/jp→it).
@@ -210,8 +210,7 @@ Il repo ha cambiato natura più volte. In ordine:
 
 ## 6. Stato attuale (aggiornato 2026-12-02)
 
-- **Branch attivo:** `main`. ⚠️ **Lavoro del 2026-12-03 (tap parole, +storie, katakana esteso,
-  sezione Miste, GENKI p.63/64) committato in locale ma NON ancora pushato** — attendo il "Pusha".
+- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta `ed55106`).
 - **Root del dominio:** portfolio CV "Serrano Pierpaolo" (statico Bootstrap).
 - **`/kotoba/`:** Kotoba Swipe, PWA monofile. Mazzi: **Parole** (`w`), **Kana** (`kk` → hiragana+
   katakana a gruppi, **solo gojūon+dakuten = 71+71**, yōon spostati fuori), **GENKI** (`g`, ~173
