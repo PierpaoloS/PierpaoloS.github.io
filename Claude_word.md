@@ -219,7 +219,7 @@ Il repo ha cambiato natura più volte. In ordine:
   gruppo); le parole restano filtrate dai gruppi scelti in "Studia i simboli". Se c'è ッ, tra le
   tessere compare apposta anche la ツ grande come trappola. In kana→romaji le parole con ー/ッ
   sono saltate. Traduzioni EN aggiunte.
-- *(questo commit)* (2026-12-07) — **"Storie in hiragana" → "Storie e fumetti"**, rifatta da capo
+- `e237319` (2026-12-07, pushato) — **"Storie in hiragana" → "Storie e fumetti"**, rifatta da capo
   su richiesta dell'owner: (1) **lista** da cui scegliere (gruppi Fumetti / Storie lunghe / Storie
   brevi, filtro Tutte · Da leggere · Lette, spunta ✓ sulle lette, pulsante "Segna come letta" nel
   lettore, salvato in `prefs.storyRead`); (2) **10 storie lunghe nuove con hiragana + katakana**
@@ -235,7 +235,7 @@ Il repo ha cambiato natura più volte. In ordine:
 
 ## 6. Stato attuale (aggiornato 2026-12-07)
 
-- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `4406175`).
+- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `e237319`).
 - **Root del dominio:** portfolio CV "Serrano Pierpaolo" (statico Bootstrap).
 - **`/kotoba/`:** Kotoba Swipe, PWA monofile. Mazzi: **Parole** (`w`), **Kana** (`kk` → hiragana+
   katakana a gruppi, **solo gojūon+dakuten = 71+71**, yōon spostati fuori), **GENKI** (`g`, ~173
