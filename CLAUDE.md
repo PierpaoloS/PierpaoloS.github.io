@@ -61,7 +61,7 @@ serves them directly. `.nojekyll` is present so Pages serves files as-is.
   History API must always be called as **`window.history`**, never bare `history`.
   Current screens:
   ```
-  ['home','hub','setup','study','done','list','cards','ripasso','build','draw','reading','stories','mixed','yoon','dict']
+  ['home','hub','setup','study','done','list','cards','ripasso','build','draw','reading','stories','story','mixed','yoon','dict']
   ```
   The home shows only the **3 section cards** (Parole/Kana/GENKI); tapping one opens the **`#hub`**
   screen (`openSection`/`renderHub`/`hubAction`, config in `const SECTIONS`) with that section's
@@ -160,16 +160,32 @@ Content is authored as **raw template strings** parsed by `buildItems()`:
 - **"Leggere"** (`#reading`, home `openReading`): flip-card reading drill with an **Orari / Prezzi**
   segment and a format toggle (`readFmt`: Rōmaji / かな / 漢字 / Tutti). Emphasizes irregular
   readings (よじ/しちじ/くじ, さんびゃく/ろっぴゃく/はっぴゃく, せん/さんぜん/はっせん).
-- **"Storie in hiragana"** (`#stories`, Parole hub): a reading-practice reader — a
-  **`const STORIES`** array of **28** short stories, each `{t, it, jp, tr, ro}` (title, title-IT,
-  hiragana story, Italian translation, romaji). The `jp` is **hiragana-only**, built from the
-  owner's known vocab (Parole blocks **1–11** + GENKI, simple です/ます grammar). UI: prev/next,
-  a "Mostra traduzione" reveal (`tr` + `ro`). To add more, append objects to `STORIES`.
-- **Tap-a-word (stories + mixed)**: story/mixed text is rendered with `tappableJP()` (each
-  space-token → `<span class="tw">`); tapping shows a floating `#wtip` bubble with the word's
-  **romaji** (trailing particle を/は/へ handled → "… o/wa/e"; はは excepted) and, when the
-  **`.wt-tgl`** toggle is on (pref `prefs.tapTrans`), its **meaning** (looked up in `WORD_MEAN`,
-  a kana/jp→it map built from ITEMS). `hideWtip()` clears it on nav / screen change / outside click.
+- **"Storie e fumetti"** (Parole hub): two screens — **`#stories`** = the **list** (grouped
+  Fumetti / Storie lunghe / Storie brevi, filter Tutte · Da leggere · Lette, ✓ on read ones,
+  `renderStoriesList()`), **`#story`** = the **reader** (`openStory(i)`, `renderStory()`,
+  prev/next = pages of a comic, then the next/previous item). Read state: `prefs.storyRead`
+  (`{id:1}`), toggled by the "Segna come letta" button; filter in `prefs.storyFilter`.
+  `storyCatalog()` merges three sources, each item with a **stable `id`**:
+  - **`COMICS`** (`C1…`): multi-page comics `{id,t,it,ten,pages:[[panel…]…]}`, panel
+    `{bg, cap:[jp,it,en]?, l:[[who,jp,it,en]…]}`; `bg` ∈ street/shop/home/park/school/cafe/night;
+    characters in `CAST` (ken, yui, mario, ten, sensei, mike = cat, pochi = dog) drawn as inline
+    SVG by `avatarSVG()`. "Mostra traduzione" shows it/en + auto-romaji under each bubble.
+  - **`LONG_STORIES`** (`L1…`): longer hiragana+katakana stories `{id,t,it,ten,jp,tr,en}`,
+    one line of `jp` = one paragraph; romaji is **generated** (`autoRomaji()`).
+  - **`STORIES`** (ids `h1…h28`): the original 28 short hiragana-only stories `{t,it,jp,tr,ro}`.
+  New content must use the owner's vocab (all Parole blocks + GENKI + katakana loanwords) and put
+  **spaces between words** (bunsetsu): that's what makes each word tappable.
+- **Tap-a-word (stories, comics, mixed)**: text → `tappableJP()` (`splitSent()` first splits
+  glued sentences after 。！？、 and between 」「; each token → `<span class="tw">`). Tapping shows
+  `#wtip` above the word; a **Romaji / Traduzione / Entrambi** seg (`.tapmode`, pref
+  `prefs.tapMode`, migrated from the old `tapTrans`) picks what it shows. The gloss comes from
+  **`glossOf(word)`**: `STORY_GLOSS` (manual `[romaji, it, en]` for names, conjugations and words
+  outside the vocab) → exact vocab item → polite verb forms (ます/ました/ません/ませんでした/
+  ましょう/たい… via `masuStem()` on the vocab verbs) → い-adj past/negative → copula (です/
+  でした/じゃないです…) → 〜さん, 〜な → trailing particles (`PARTS`, glossed with `P_IT`/`P_EN`).
+  `meanText()` builds the text (IT/EN). **When adding stories, check that every token has a gloss**
+  (in the browser: every `tappableJP` token where `glossOf(token.replace(TAP_PUNCT,''))` is
+  null) and add the missing ones to `STORY_GLOSS`.
 - **"Frasi miste (hira + kata)"** (`#mixed`, Parole hub): a reader like Stories over
   **`const MIXED`** (15 short `{jp, ro, it}` phrases mixing hiragana + **katakana loanwords**
   readable with the owner's known katakana rows). Same tap-a-word + reveal.

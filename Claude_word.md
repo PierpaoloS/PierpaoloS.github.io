@@ -213,12 +213,23 @@ Il repo ha cambiato natura più volte. In ordine:
   un'etichetta colorata che dice quale alfabeto usare; le tessere sotto sono sempre mischiate tra
   i due alfabeti (con i "gemelli" か↔カ come trappola). Funziona in entrambe le direzioni
   (romaji→kana e kana→romaji). Riusa lo schermo `#build` (`build.mix`); i18n IT/EN aggiunto.
-- *(da pushare)* (2026-12-07) — **Parole katakana da 28 a 115** per "Scrivi" e "Miscuglio": ora
+- `16a22bd` (2026-12-07, pushato) — **Parole katakana da 28 a 115** per "Scrivi" e "Miscuglio": ora
   coprono anche le righe Y e quelle con i puntini (G/Z/D/B/P), e includono parole con la lineetta
   **ー** e la piccola **ッ** (コーヒー, チケット, ベッド…). ー e ッ/っ sono sempre ammesse (non sono un
   gruppo); le parole restano filtrate dai gruppi scelti in "Studia i simboli". Se c'è ッ, tra le
   tessere compare apposta anche la ツ grande come trappola. In kana→romaji le parole con ー/ッ
   sono saltate. Traduzioni EN aggiunte.
+- *(questo commit)* (2026-12-07) — **"Storie in hiragana" → "Storie e fumetti"**, rifatta da capo
+  su richiesta dell'owner: (1) **lista** da cui scegliere (gruppi Fumetti / Storie lunghe / Storie
+  brevi, filtro Tutte · Da leggere · Lette, spunta ✓ sulle lette, pulsante "Segna come letta" nel
+  lettore, salvato in `prefs.storyRead`); (2) **10 storie lunghe nuove con hiragana + katakana**
+  (vocabolario di tutti i blocchi Parole + GENKI, personaggi ricorrenti Mario/Yui/Ken/Mike/Pochi);
+  (3) **4 fumetti a più pagine** (2–3 pagine ciascuno, vignette in HTML/CSS con personaggi SVG e
+  nuvolette toccabili); (4) le 28 storie brevi restano come gruppo a parte; (5) **tap-parola
+  sistemato**: interruttore Romaji / Traduzione / Entrambi, glossario `glossOf()` che riconosce
+  parole del vocabolario, verbi coniugati, aggettivi, です e particelle (verificato: tutte le 667
+  parole di storie, fumetti e frasi miste hanno romaji e traduzione), e le frasi attaccate dopo 。
+  ora si separano. Romaji delle storie nuove generato in automatico. IT/EN completi.
 
 ---
 
@@ -231,11 +242,12 @@ Il repo ha cambiato natura più volte. In ordine:
   card: Lezione 1, Uso comune, Lezione 2 fino a p.63/64, Numeri e saluti).
 - **Home:** solo i **3 blocchi** (Parole/Kana/GENKI); ognuno apre un **hub** con le sue sottosezioni.
 - **Sezioni/schermi:** `home, hub, setup, study, done, list, cards, ripasso, build, draw, reading,
-  stories, mixed, yoon, dict`.
+  stories, story, mixed, yoon, dict`.
 - **Feature principali attive:** studio a swipe (una mano, toggle R romaji), setup/filtri con
   gruppi e %, esercizi **Scrivi** (bidirezionale, hiragana + katakana a/ka/sa/ta/na/ha/ma/ra/wa),
-  **Miscuglio** (Scrivi con hiragana + katakana mischiati) e **Disegna**, **Leggere** (orari/prezzi), **Storie in hiragana** (28, con tap-parola per
-  romaji/traduzione), **Frasi miste** (hira+kata), **Pronunce (yōon)** (parole a swipe + ripasso),
+  **Miscuglio** (Scrivi con hiragana + katakana mischiati) e **Disegna**, **Leggere** (orari/prezzi), **Storie e fumetti** (lista con
+  lette/da leggere: 4 fumetti a pagine, 10 storie lunghe hira+kata, 28 storie brevi; tap-parola
+  con romaji/traduzione/entrambi), **Frasi miste** (hira+kata), **Pronunce (yōon)** (parole a swipe + ripasso),
   **Dizionario** (con tastiera hiragana), **Ripasso GENKI** (Lezione 1 + 2 fino a p.63),
   **Le mie parole**, Export/Import JSON, **toggle lingua IT/EN** completo, tema chiaro/scuro,
   ombre profonde per dare rilievo ai blocchi.

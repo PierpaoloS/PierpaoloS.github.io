@@ -152,6 +152,39 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
 #wtip .tr-ro{font-family:var(--display);font-weight:800;font-size:18px;line-height:1.15}
 #wtip .tr-mean{font-size:13px;opacity:.9;margin-top:2px}
 #wtip::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}
+/* ---------- storie e fumetti ---------- */
+.sl-label{display:flex;justify-content:space-between;align-items:baseline;margin:20px 4px 10px!important;line-height:1.3}
+.sl-box{display:flex;flex-direction:column;gap:9px}
+.sl-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:12px 14px;color:var(--ink)}
+.sl-ic{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:14px;background:var(--ramune-soft);color:var(--ramune)}
+.sl-row.read .sl-ic{background:var(--known);color:#fff}
+.sl-t{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.sl-t b{font-family:var(--jp);font-size:17px;font-weight:700}
+.sl-t span{font-size:13px;color:var(--muted);font-weight:600}
+.sl-row.read .sl-t b{color:var(--muted)}
+.sl-meta{flex:none;font-size:12px;font-weight:800;color:var(--sakura);background:var(--sakura-soft);border-radius:999px;padding:4px 9px}
+.story-text.long{font-size:22px;line-height:1.95;margin:0 0 12px}
+.story-text.long:last-of-type{margin-bottom:0}
+.seg.seg-sm{padding:3px;gap:2px;flex:none}
+.seg.seg-sm button{padding:6px 9px;font-size:12px;flex:none}
+#wtip .tr-only{font-family:inherit;font-size:16px;font-weight:700}
+#storyReadBtn[aria-pressed="true"]{color:var(--known)}
+.cpage{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.cpanel{border:3px solid #222;border-radius:16px;padding:10px 8px 8px;overflow:hidden}
+.bg-street{background:#d6eaf8}.bg-shop{background:#fdefd2}.bg-home{background:#fde2e6}.bg-park{background:#dcf2d8}.bg-school{background:#ebe4fb}.bg-cafe{background:#f2e2d0}.bg-night{background:#2d3658}
+.ccap{display:inline-block;background:#fff6b0;color:#222;border:2px solid #222;border-radius:6px;padding:4px 9px;font-size:17px;line-height:1.7;margin:0 0 10px}
+.crow{display:flex;justify-content:space-around;align-items:flex-end;gap:8px}
+.cchar{display:flex;flex-direction:column;align-items:center;flex:1 1 0;min-width:0}
+.cbub{position:relative;background:#fff;color:#222;border:2px solid #222;border-radius:16px;padding:6px 10px;font-size:19px;line-height:1.75;margin-bottom:11px;text-align:center}
+.cbub::after{content:"";position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);border:8px solid transparent;border-top-color:#222;border-bottom:0}
+.ctr{font-size:12.5px;line-height:1.4;color:#333;background:rgba(255,255,255,.82);border-radius:9px;padding:4px 8px;margin:-3px 0 9px;text-align:center}
+.ctr i{display:block;color:#777;font-style:normal;margin-top:2px}
+.cav{width:62px;height:62px;flex:none}
+.cname{font-size:12px;font-weight:800;color:#333;margin-top:1px}
+.bg-night .cname{color:#eee}
+.cpanel .tw.sel{background:#bfe3f7}
+.cbub .tw,.ccap .tw,.story-text .tw{display:inline-block}
+.story-top b .tw{font-size:inherit;color:inherit;font-weight:inherit}
 .deck:active,.row-btn:active,.group:active{transform:translateY(1px) scale(.995)}
 
 /* ---------- setup ---------- */
@@ -677,29 +710,34 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
     <p class="note">Le letture irregolari (4時 yoji, 9時 kuji; 300 さんびゃく, 600 ろっぴゃく, 1000 せん…) sono quelle che fanno inciampare: ripetile finché diventano automatiche.</p>
   </section>
 
-  <!-- STORIE -->
+  <!-- STORIE E FUMETTI: lista -->
   <section class="screen" id="stories" hidden>
     <div class="bar">
+      <button class="icon-btn" id="storiesBack" aria-label="Indietro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1>Storie e fumetti</h1>
+      <span class="hb-count" id="storiesCount"></span>
+    </div>
+    <p class="hello">Scegli cosa leggere: le storie finite restano segnate con la spunta.</p>
+    <div class="seg" id="storiesFilter"><button data-sf="all">Tutte</button><button data-sf="todo">Da leggere</button><button data-sf="read">Lette</button></div>
+    <div id="storiesList"></div>
+    <p class="note">Storie e fumetti usano le parole dei blocchi Parole e delle lezioni GENKI, con hiragana e katakana. Tocca una parola per vedere romaji o traduzione.</p>
+  </section>
+
+  <!-- STORIA / FUMETTO: lettore -->
+  <section class="screen" id="story" hidden>
+    <div class="bar">
       <button class="icon-btn" id="storyBack" aria-label="Indietro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <h1>Storie</h1>
+      <h1 id="storyKind">Storia</h1>
       <span class="hb-count" id="storyScore"></span>
     </div>
-    <p class="hello" id="storyHint">Leggi la storia ad alta voce, poi mostra la traduzione per controllare.</p>
-    <div class="tap-row"><span class="tap-note">Tocca una parola per il romaji</span><button class="wt-tgl" id="storyTransTgl" aria-pressed="false">+ traduzione</button></div>
-    <div class="story-box">
-      <div class="story-top"><b class="jp" id="storyTitle">—</b><span id="storyTitleIt"></span></div>
-      <p class="jp story-text" id="storyText">—</p>
-      <div class="story-reveal" id="storyReveal" hidden>
-        <p class="story-it" id="storyIt"></p>
-        <p class="story-ro" id="storyRo"></p>
-      </div>
-    </div>
+    <div class="tap-row"><span class="tap-note">Tocca una parola:</span><div class="seg seg-sm tapmode"><button data-tm="ro">Romaji</button><button data-tm="tr">Traduzione</button><button data-tm="both">Entrambi</button></div></div>
+    <div id="storyBody"></div>
     <div class="tools" style="margin-top:12px">
       <button class="tool" id="storyPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Indietro</button>
       <button class="tool" id="storyNext">Avanti<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <button class="tool" id="storyRevealBtn" style="grid-column:1/-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Mostra traduzione</button>
+      <button class="tool" id="storyRevealBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Mostra traduzione</button>
+      <button class="tool" id="storyReadBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Segna come letta</button>
     </div>
-    <p class="note">Le storie usano solo le parole dei blocchi Parole e delle lezioni GENKI che stai studiando. Prova a leggerle senza romaji!</p>
   </section>
 
   <!-- FRASI MISTE (HIRAGANA + KATAKANA) -->
@@ -710,7 +748,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
       <span class="hb-count" id="mixedScore"></span>
     </div>
     <p class="hello" id="mixedHint">Frasi con hiragana e katakana insieme: leggile ad alta voce.</p>
-    <div class="tap-row"><span class="tap-note">Tocca una parola per il romaji</span><button class="wt-tgl" id="mixedTransTgl" aria-pressed="false">+ traduzione</button></div>
+    <div class="tap-row"><span class="tap-note">Tocca una parola:</span><div class="seg seg-sm tapmode"><button data-tm="ro">Romaji</button><button data-tm="tr">Traduzione</button><button data-tm="both">Entrambi</button></div></div>
     <div class="story-box">
       <p class="jp story-text" id="mixedText" style="font-size:28px">—</p>
       <div class="story-reveal" id="mixedReveal" hidden>
@@ -1933,7 +1971,7 @@ Object.assign(TR, {
 "URL database Firebase":"Firebase database URL","Codice segreto (uguale sui due dispositivi)":"Secret code (same on both devices)","Sincronizza automaticamente":"Sync automatically","Carica dal cloud":"Load from cloud","Salva sul cloud":"Save to cloud",
 "Crea i tuoi gruppi e aggiungi le tue parole: entrano nello studio e nell'elenco insieme alle altre. Restano su questo dispositivo — usa":"Create your own groups and add your own words: they join the study and the list with the others. They stay on this device — use","nell'elenco per il backup.":"in the list for backup.","I miei gruppi":"My groups","+ Gruppo":"+ Group","+ Parola":"+ Word",
 "Le regole di grammatica delle lezioni, con esempi.":"The grammar rules from the lessons, with examples.","Leggi la regola, poi copri l'italiano e prova a tradurre gli esempi.":"Read the rule, then cover the translation and try to translate the examples.","Questo è il «bignami» grammaticale. Le parole e le frasi da esercitare sono nel mazzo GENKI (swipe).":"This is the grammar «cheat sheet». The words and sentences to practice are in the GENKI deck (swipe).",
-"Scrivi in hiragana":"Write in hiragana","Scrivi in katakana":"Write in katakana","Leggi il romaji e tocca i kana giusti, in ordine.":"Read the romaji and tap the right kana, in order.","Leggi la parola in kana e componi il romaji, in ordine.":"Read the word in kana and build the romaji, in order.","Solo parole coi simboli sbloccati. Tocca una casella piena per toglierla.":"Only words with unlocked symbols. Tap a filled slot to remove it.","Nessuna parola disponibile con i kana sbloccati finora.":"No words available with the kana unlocked so far.","Giusto!":"Correct!","pneumatico":"tyre","diamante":"diamond","yoga":"yoga","euro":"euro","barca a vela":"sailboat","maionese":"mayonnaise","Europa":"Europe","gomma da masticare":"chewing gum","gas":"gas","guida":"guide","golf":"golf","bicchiere (di vetro)":"(drinking) glass","pinguino":"penguin","hamburger":"hamburger","formaggio":"cheese","palestra":"gym","radio":"radio","arancia":"orange","dessert":"dessert","serie TV":"TV drama","panda":"panda","carta / tessera":"card","appuntamento (romantico)":"date","Germania":"Germany","palla":"ball","burro":"butter","bottone":"button","panchina":"bench","palazzo":"building","moto":"motorbike","spazzola":"brush","cassetta delle lettere":"postbox","rosa (colore)":"pink","piscina":"swimming pool","appartamento":"apartment","cucchiaio":"spoon","bicchiere":"cup","animale domestico":"pet","email":"email","gelato (in coppa)":"ice cream","ascensore":"elevator","fiammifero":"match","internet":"internet","tasca":"pocket","biscotto":"cookie","tazza":"cup (mug)","cravatta":"tie","bagno":"toilet","minimarket":"convenience store","verifica / test":"test","leone":"lion","koala":"koala","giraffa":"giraffe","Miscuglio":"Mix-up","Hiragana e katakana insieme: componi le parole":"Hiragana and katakana together: build the words","Leggi la parola (hiragana o katakana) e componi il romaji, in ordine.":"Read the word (hiragana or katakana) and build the romaji, in order.","Guarda l'etichetta: scrivi la parola in hiragana o in katakana. I simboli sotto sono mischiati.":"Check the label: write the word in hiragana or in katakana. The symbols below are mixed.","Non ancora — togli una tessera o premi Avanti":"Not yet — remove a tile or press Next","Pulisci":"Clear","Avanti":"Next",
+"Scrivi in hiragana":"Write in hiragana","Scrivi in katakana":"Write in katakana","Leggi il romaji e tocca i kana giusti, in ordine.":"Read the romaji and tap the right kana, in order.","Leggi la parola in kana e componi il romaji, in ordine.":"Read the word in kana and build the romaji, in order.","Solo parole coi simboli sbloccati. Tocca una casella piena per toglierla.":"Only words with unlocked symbols. Tap a filled slot to remove it.","Nessuna parola disponibile con i kana sbloccati finora.":"No words available with the kana unlocked so far.","Giusto!":"Correct!","Storie e fumetti":"Stories and comics","Scegli cosa leggere: le storie finite restano segnate con la spunta.":"Choose what to read: finished stories stay ticked.","Tutte":"All","Da leggere":"To read","Lette":"Read","Storie e fumetti usano le parole dei blocchi Parole e delle lezioni GENKI, con hiragana e katakana. Tocca una parola per vedere romaji o traduzione.":"Stories and comics use the words from the Words blocks and the GENKI lessons, with hiragana and katakana. Tap a word to see its romaji or translation.","Storia":"Story","Fumetto":"Comic","Tocca una parola:":"Tap a word:","Romaji":"Romaji","Traduzione":"Translation","Entrambi":"Both","Segna come letta":"Mark as read","Letta ✓":"Read ✓","Fumetti":"Comics","Storie lunghe · hiragana + katakana":"Long stories · hiragana + katakana","Storie brevi · solo hiragana":"Short stories · hiragana only","pagine":"pages","Pag.":"Page","Nessuna storia in questo elenco.":"No stories in this list.","Hiragana e katakana: storie lunghe, fumetti e lista delle letture":"Hiragana and katakana: long stories, comics and a reading list","pneumatico":"tyre","diamante":"diamond","yoga":"yoga","euro":"euro","barca a vela":"sailboat","maionese":"mayonnaise","Europa":"Europe","gomma da masticare":"chewing gum","gas":"gas","guida":"guide","golf":"golf","bicchiere (di vetro)":"(drinking) glass","pinguino":"penguin","hamburger":"hamburger","formaggio":"cheese","palestra":"gym","radio":"radio","arancia":"orange","dessert":"dessert","serie TV":"TV drama","panda":"panda","carta / tessera":"card","appuntamento (romantico)":"date","Germania":"Germany","palla":"ball","burro":"butter","bottone":"button","panchina":"bench","palazzo":"building","moto":"motorbike","spazzola":"brush","cassetta delle lettere":"postbox","rosa (colore)":"pink","piscina":"swimming pool","appartamento":"apartment","cucchiaio":"spoon","bicchiere":"cup","animale domestico":"pet","email":"email","gelato (in coppa)":"ice cream","ascensore":"elevator","fiammifero":"match","internet":"internet","tasca":"pocket","biscotto":"cookie","tazza":"cup (mug)","cravatta":"tie","bagno":"toilet","minimarket":"convenience store","verifica / test":"test","leone":"lion","koala":"koala","giraffa":"giraffe","Miscuglio":"Mix-up","Hiragana e katakana insieme: componi le parole":"Hiragana and katakana together: build the words","Leggi la parola (hiragana o katakana) e componi il romaji, in ordine.":"Read the word (hiragana or katakana) and build the romaji, in order.","Guarda l'etichetta: scrivi la parola in hiragana o in katakana. I simboli sotto sono mischiati.":"Check the label: write the word in hiragana or in katakana. The symbols below are mixed.","Non ancora — togli una tessera o premi Avanti":"Not yet — remove a tile or press Next","Pulisci":"Clear","Avanti":"Next",
 "Esercizio di lettura e scrittura: imparare a riconoscere il suono (romaji) e comporlo con i simboli giusti. Man mano che sblocchi nuovi gruppi di hiragana, compaiono più parole.":"Reading and writing exercise: learn to recognize the sound (romaji) and build it with the right symbols. As you unlock new kana groups, more words appear.",
 "Disegna gli hiragana":"Draw hiragana","Disegna i katakana":"Draw katakana","Guarda il romaji e disegna l'hiragana col dito.":"Look at the romaji and draw the kana with your finger.","Poi gira la carta (o \"Mostra soluzione\") per vedere il simbolo giusto.":"Then flip the card (or \"Show answer\") to see the correct symbol.","disegna questo":"draw this","Nessuno controlla il disegno: è un esercizio libero di memoria. Gira la carta per confrontare col simbolo corretto.":"Nothing checks your drawing: it's a free memory exercise. Flip the card to compare with the correct symbol.","Mostra soluzione":"Show answer","Nascondi":"Hide",
 "Leggere":"Reading","Orari":"Times","Prezzi":"Prices","Leggi ad alta voce, poi gira la carta per controllare.":"Read aloud, then flip the card to check.","Guarda l'orario e dillo in giapponese, poi gira la carta.":"Look at the time and say it in Japanese, then flip the card.","Leggi il prezzo ad alta voce, poi gira la carta.":"Read the price aloud, then flip the card.","dillo in giapponese":"say it in Japanese","leggi il prezzo":"read the price","leggi":"read","Le letture irregolari (4時 yoji, 9時 kuji; 300 さんびゃく, 600 ろっぴゃく, 1000 せん…) sono quelle che fanno inciampare: ripetile finché diventano automatiche.":"Irregular readings (4時 yoji, 9時 kuji; 300 さんびゃく, 600 ろっぴゃく, 1000 せん…) are the ones that trip you up: repeat them until they become automatic.",
@@ -2091,7 +2129,7 @@ $('langBtn').onclick=()=>{
 };
 
 /* ================= NAV ================= */
-const screens=['home','hub','setup','study','done','list','cards','ripasso','build','draw','reading','stories','mixed','yoon','dict'];
+const screens=['home','hub','setup','study','done','list','cards','ripasso','build','draw','reading','stories','story','mixed','yoon','dict'];
 let current='home', navDepth=0;
 function _show(name){ screens.forEach(s=>$(s).hidden = s!==name); current=name; window.scrollTo(0,0); hideWtip(); }
 function renderFor(name){
@@ -2106,7 +2144,8 @@ function renderFor(name){
   else if(name==='draw'){ if(draw) renderDraw(); }
   else if(name==='reading'){ if(reading) renderReading(); }
   else if(name==='dict') renderDict();
-  else if(name==='stories') renderStory();
+  else if(name==='stories') renderStoriesList();
+  else if(name==='story') renderStory();
   else if(name==='mixed') renderMixed();
 }
 // Tasto "Indietro" (Android/browser): naviga tra le schermate invece di uscire dall'app.
@@ -2153,7 +2192,7 @@ const HUB_IC = {
 const SECTIONS = {
   w:   { title:'Parole', tint:'t-parole', sub:'Vocabolario a blocchi: dallo studio al dizionario.', items:[
     {b:'Studia con le carte', s:'Swipe: la so / da ripassare', act:'study'},
-    {b:'Storie in hiragana', s:'28 storielle brevi da leggere', act:'stories'},
+    {b:'Storie e fumetti', s:'Hiragana e katakana: storie lunghe, fumetti e lista delle letture', act:'stories'},
     {b:'Frasi miste (hira + kata)', s:'Leggi frasi con entrambi gli alfabeti', act:'mixed'},
     {b:'Dizionario', s:'Cerca una parola (it, jp o romaji)', act:'dict'},
     {b:'Le mie parole', s:'Crea gruppi e aggiungi le tue parole', act:'cards'},
@@ -2184,7 +2223,7 @@ function hubAction(act){
   const deck = hubKey==='kana'?'kk':hubKey;
   switch(act){
     case 'study': prefs.deck=deck; savePrefs(); renderSetup(); show('setup'); break;
-    case 'stories': show('stories'); renderStory(); break;
+    case 'stories': show('stories'); renderStoriesList(); break;
     case 'mixed': show('mixed'); renderMixed(); break;
     case 'dict': show('dict'); buildDictKbd(); renderDict(); break;
     case 'cards': renderCards(); show('cards'); break;
@@ -3426,50 +3465,648 @@ const STORIES = [
    tr:`Voglio un libro nuovo. Ma è caro. Perciò oggi non lo compro. La settimana prossima lo compro.`,
    ro:`Atarashii hon ga hoshii desu. Demo takai desu. Dakara kyoo wa kaimasen. Raishuu kaimasu.`},
 ];
-let story={i:0, revealed:false};
-function renderStory(){
-  const s=STORIES[story.i]; if(!s) return;
+/* ================= STORIE LUNGHE (hiragana + katakana) ================= */
+/* Ogni storia: id stabile (per la lista "lette"), titolo jp/it/en, testo jp con le parole separate da spazi
+   (una riga = un paragrafo), traduzione it + en. Il romaji viene generato dalle parole (glossOf). */
+const LONG_STORIES = [
+  {id:'L1', t:`マリオさんの りょこう`, it:`Il viaggio di Mario`, ten:`Mario's trip`,
+   jp:`マリオさんは イタリアじんです。 だいがくの がくせいです。 まいにち にほんごを べんきょうします。
+なつに ひこうきで にほんへ いきました。 くうこうから タクシーで ホテルへ いきました。 ホテルは えきの となりでした。
+よる、 ちいさい レストランで ラーメンを たべました。 とても おいしかったです。
+あさ、 しんかんせんで きょうとへ いきました。 しんかんせんは とても べんりでした。
+きょうとで ふるい おてらと じんじゃを みました。 しゃしんを たくさん とりました。 ゆうめいな おてらは ひとが おおかったです。 でも とても きれいでした。
+みせで かぞくの おみやげを かいました。 おかあさんには きれいな はしを、 おとうさんには おさけを かいました。
+マリオさんは 「にほんは たのしいです。 らいねんも きたいです。」と いいました。`,
+   tr:`Mario è italiano. È uno studente universitario. Ogni giorno studia giapponese.
+In estate è andato in Giappone in aereo. Dall'aeroporto è andato all'hotel in taxi. L'hotel era accanto alla stazione.
+La sera ha mangiato il ramen in un piccolo ristorante. Era buonissimo.
+La mattina è andato a Kyoto con lo shinkansen. Lo shinkansen era molto comodo.
+A Kyoto ha visto vecchi templi e santuari. Ha scattato tantissime foto. Al tempio famoso c'era molta gente. Però era bellissimo.
+In un negozio ha comprato dei souvenir per la famiglia. Alla mamma ha comprato delle belle bacchette, al papà del sake.
+Mario ha detto: «Il Giappone è divertente. Voglio venire anche l'anno prossimo.»`,
+   en:`Mario is Italian. He is a university student. He studies Japanese every day.
+In summer he went to Japan by plane. From the airport he went to the hotel by taxi. The hotel was next to the station.
+In the evening he ate ramen in a small restaurant. It was really good.
+In the morning he went to Kyoto by shinkansen. The shinkansen was very convenient.
+In Kyoto he saw old temples and shrines. He took lots of photos. The famous temple was crowded. But it was very beautiful.
+In a shop he bought souvenirs for his family. He bought pretty chopsticks for his mother and sake for his father.
+Mario said: "Japan is fun. I want to come next year too."`},
+
+  {id:'L2', t:`ユイさんの いちにち`, it:`La giornata di Yui`, ten:`Yui's day`,
+   jp:`ユイさんは かいしゃいんです。 まいにち あさ しちじに おきます。
+あさごはんは パンと コーヒーです。 ときどき たまごも たべます。
+はちじに バスで かいしゃへ いきます。 かいしゃは すこし とおいです。
+かいしゃで パソコンを つかいます。 しごとは いそがしいです。 でも たのしいです。
+ひるごはんは ともだちと いっしょに たべます。 きょうは カフェで サラダと スープを たべました。
+ろくじに しごとが おわります。 そして スーパーで かいものを します。
+ばんごはんは カレーです。 ユイさんは りょうりが じょうずです。
+よる、 テレビで えいがを みます。 ねこの ミケも いっしょに みます。
+じゅうにじに ねます。 「あしたも がんばります。」`,
+   tr:`Yui è un'impiegata. Ogni giorno si sveglia alle sette di mattina.
+La colazione è pane e caffè. A volte mangia anche un uovo.
+Alle otto va in ufficio in autobus. L'ufficio è un po' lontano.
+In ufficio usa il computer. Il lavoro è impegnativo. Però è divertente.
+Pranza insieme a un'amica. Oggi ha mangiato insalata e zuppa in un bar.
+Alle sei finisce di lavorare. Poi fa la spesa al supermercato.
+La cena è curry. Yui è brava a cucinare.
+La sera guarda un film alla TV. Anche la gatta Mike lo guarda insieme a lei.
+Va a dormire a mezzanotte. «Domani mi impegnerò di nuovo.»`,
+   en:`Yui is an office worker. Every day she gets up at seven in the morning.
+Breakfast is bread and coffee. Sometimes she also eats an egg.
+At eight she goes to the office by bus. The office is a bit far.
+At the office she uses a computer. Work is busy. But it is fun.
+She has lunch together with a friend. Today she ate salad and soup at a café.
+Work ends at six. Then she does the shopping at the supermarket.
+Dinner is curry. Yui is good at cooking.
+In the evening she watches a film on TV. Mike the cat watches it with her too.
+She goes to bed at midnight. "I'll do my best tomorrow too."`},
+
+  {id:'L3', t:`ミケと ポチ`, it:`Mike e Pochi`, ten:`Mike and Pochi`,
+   jp:`ユイさんの うちに ねこが います。 なまえは ミケです。 ミケは しろと くろと ちゃいろの ねこです。
+となりの うちには いぬが います。 なまえは ポチです。 ポチは おおきいです。 でも とても やさしいです。
+ミケと ポチは ともだちです。 まいにち いっしょに あそびます。
+あさ、 ミケは まどから そとを みます。 ポチは ドアの まえで ミケを まちます。
+ひるは こうえんへ いきます。 ポチは はしります。 ミケは ベンチの うえで ねます。
+ある ひ、 あめが ふりました。 ミケと ポチは そとで あそびませんでした。 へやの なかで テレビを みました。
+ミケは 「あめは きらいです。」と いいました。 ポチは 「ぼくも。 はれが すきです。」と いいました。
+つぎの ひは はれでした。 ミケと ポチは また こうえんで あそびました。`,
+   tr:`A casa di Yui c'è una gatta. Si chiama Mike. Mike è una gatta bianca, nera e marrone.
+Nella casa accanto c'è un cane. Si chiama Pochi. Pochi è grande. Però è molto gentile.
+Mike e Pochi sono amici. Giocano insieme ogni giorno.
+La mattina Mike guarda fuori dalla finestra. Pochi aspetta Mike davanti alla porta.
+A mezzogiorno vanno al parco. Pochi corre. Mike dorme sopra la panchina.
+Un giorno è piovuto. Mike e Pochi non hanno giocato fuori. Hanno guardato la TV in casa.
+Mike ha detto: «Odio la pioggia.» Pochi ha detto: «Anch'io. Mi piace il sereno.»
+Il giorno dopo era sereno. Mike e Pochi hanno giocato di nuovo al parco.`,
+   en:`At Yui's house there is a cat. Her name is Mike. Mike is a white, black and brown cat.
+In the house next door there is a dog. His name is Pochi. Pochi is big. But he is very gentle.
+Mike and Pochi are friends. They play together every day.
+In the morning Mike looks outside from the window. Pochi waits for Mike in front of the door.
+At noon they go to the park. Pochi runs. Mike sleeps on the bench.
+One day it rained. Mike and Pochi didn't play outside. They watched TV in the room.
+Mike said: "I hate rain." Pochi said: "Me too. I like sunny weather."
+The next day it was sunny. Mike and Pochi played in the park again.`},
+
+  {id:'L4', t:`レストランで`, it:`Al ristorante`, ten:`At the restaurant`,
+   jp:`きんようびの よる、 ケンさんと ユイさんは イタリアの レストランへ いきました。
+てんいんは 「いらっしゃいませ。 ふたりですか。」と いいました。 ケンさんは 「はい、 ふたりです。」と いいました。
+メニューを みました。 ピザも パスタも ありました。
+ユイさんは 「わたしは トマトの パスタを たべたいです。」と いいました。 ケンさんは ピザと サラダを たのみました。
+のみものは ワインと みずです。
+ピザは おおきかったです。 パスタは すこし からかったです。 でも ふたりは ぜんぶ たべました。
+デザートは ケーキと アイスクリームでした。 とても あまかったです。
+「ごちそうさまでした。」 ケンさんが おかねを はらいました。 ぜんぶで よんせんえんでした。
+ユイさんは 「ありがとう。 こんどは わたしが はらいます。」と いいました。`,
+   tr:`Venerdì sera Ken e Yui sono andati in un ristorante italiano.
+Il cameriere ha detto: «Benvenuti. Siete in due?» Ken ha detto: «Sì, siamo in due.»
+Hanno guardato il menù. C'erano sia la pizza sia la pasta.
+Yui ha detto: «Io voglio mangiare la pasta al pomodoro.» Ken ha ordinato una pizza e un'insalata.
+Da bere, vino e acqua.
+La pizza era grande. La pasta era un po' piccante. Però hanno mangiato tutto.
+Il dolce era torta e gelato. Era molto dolce.
+«Grazie per il pasto.» Ha pagato Ken. In tutto erano quattromila yen.
+Yui ha detto: «Grazie. La prossima volta pago io.»`,
+   en:`On Friday evening Ken and Yui went to an Italian restaurant.
+The waiter said: "Welcome. Two people?" Ken said: "Yes, two."
+They looked at the menu. There was both pizza and pasta.
+Yui said: "I want to eat tomato pasta." Ken ordered a pizza and a salad.
+To drink, wine and water.
+The pizza was big. The pasta was a little spicy. But they ate everything.
+Dessert was cake and ice cream. It was very sweet.
+"Thank you for the meal." Ken paid. It was four thousand yen in total.
+Yui said: "Thank you. Next time I'll pay."`},
+
+  {id:'L5', t:`ふゆの やま`, it:`La montagna d'inverno`, ten:`The mountains in winter`,
+   jp:`ふゆの やすみに ケンさんは かぞくと やまへ いきました。 くるまで よじかん かかりました。
+やまは とても さむかったです。 ゆきが たくさん ありました。
+ケンさんの おとうとと いもうとは ゆきで あそびました。 ケンさんは スキーを しました。
+ひるごはんは ホテルの レストランで たべました。 あたたかい うどんと おにぎりでした。
+よる、 そとは とても しずかでした。 そらに ほしが たくさん ありました。
+ホテルの おふろは ひろかったです。 ちちは 「いい おふろですね。」と いいました。
+ケンさんは ねる まえに ともだちに メールを かきました。
+「やまは さむいです。 でも とても たのしいです。 また きたいです。」`,
+   tr:`Durante le vacanze invernali Ken è andato in montagna con la famiglia. In auto ci sono volute quattro ore.
+La montagna era freddissima. C'era tanta neve.
+Il fratellino e la sorellina di Ken hanno giocato con la neve. Ken ha sciato.
+Hanno pranzato nel ristorante dell'hotel. Erano udon caldi e onigiri.
+La sera fuori era tutto molto silenzioso. Nel cielo c'erano tantissime stelle.
+Il bagno dell'hotel era spazioso. Il papà ha detto: «Che bel bagno, eh.»
+Prima di dormire Ken ha scritto un'email a un amico.
+«La montagna è fredda. Però è molto divertente. Voglio tornarci.»`,
+   en:`During the winter holidays Ken went to the mountains with his family. It took four hours by car.
+The mountains were very cold. There was a lot of snow.
+Ken's little brother and little sister played in the snow. Ken went skiing.
+They had lunch at the hotel restaurant. It was hot udon and onigiri.
+In the evening it was very quiet outside. There were lots of stars in the sky.
+The hotel bath was spacious. Dad said: "What a nice bath."
+Before going to sleep Ken wrote an email to a friend.
+"The mountains are cold. But it's a lot of fun. I want to come again."`},
+
+  {id:'L6', t:`あたらしい へや`, it:`La stanza nuova`, ten:`The new room`,
+   jp:`ユイさんは あたらしい アパートに すみます。 へやは ちいさいです。 でも あかるいです。
+まどから こうえんが みえます。
+へやに ベッドと つくえと いすが あります。 テーブルは まだ ありません。 テレビも ありません。
+にちようびに ケンさんと デパートへ いきました。
+しろい テーブルと きいろい ランプを かいました。
+テーブルは おもかったです。 ケンさんが もちました。
+よる、 あたらしい テーブルで いっしょに ばんごはんを たべました。
+ユイさんは 「この へやが だいすきです。」と いいました。 ミケも うれしかったです。`,
+   tr:`Yui va ad abitare in un appartamento nuovo. La stanza è piccola. Però è luminosa.
+Dalla finestra si vede il parco.
+Nella stanza ci sono un letto, una scrivania e una sedia. Il tavolo non c'è ancora. Non c'è neanche la TV.
+Domenica è andata in un grande magazzino con Ken.
+Hanno comprato un tavolo bianco e una lampada gialla.
+Il tavolo era pesante. L'ha portato Ken.
+La sera hanno cenato insieme sul tavolo nuovo.
+Yui ha detto: «Adoro questa stanza.» Anche Mike era contenta.`,
+   en:`Yui is going to live in a new apartment. The room is small. But it is bright.
+From the window you can see the park.
+In the room there is a bed, a desk and a chair. There is no table yet. There is no TV either.
+On Sunday she went to a department store with Ken.
+They bought a white table and a yellow lamp.
+The table was heavy. Ken carried it.
+In the evening they had dinner together at the new table.
+Yui said: "I love this room." Mike was happy too.`},
+
+  {id:'L7', t:`ケンさんの しゅみ`, it:`Gli hobby di Ken`, ten:`Ken's hobbies`,
+   jp:`ケンさんの しゅみは おんがくと スポーツです。
+まいにち よる、 へやで ギターを ひきます。 ケンさんは うたも すきです。 でも うたは あまり じょうずじゃないです。
+どようびは ともだちと サッカーを します。 こうえんは ひろいです。
+サッカーの あとで、 みんなで ジュースを のみます。
+にちようびは うちで まんがを よみます。 ケンさんの へやには まんがが ひゃくさつ あります。
+ときどき えいがかんで アニメの えいがを みます。
+ケンさんの ゆめは ギターの せんせいです。
+「れんしゅうは たいへんです。 でも たのしいです。」`,
+   tr:`Gli hobby di Ken sono la musica e lo sport.
+Ogni sera suona la chitarra in camera. A Ken piace anche cantare. Però nel canto non è molto bravo.
+Il sabato gioca a calcio con gli amici. Il parco è spazioso.
+Dopo il calcio bevono tutti insieme un succo.
+La domenica legge manga a casa. Nella stanza di Ken ci sono cento manga.
+A volte guarda film d'animazione al cinema.
+Il sogno di Ken è diventare insegnante di chitarra.
+«Esercitarsi è faticoso. Però è divertente.»`,
+   en:`Ken's hobbies are music and sport.
+Every evening he plays the guitar in his room. Ken also likes singing. But he is not very good at singing.
+On Saturdays he plays football with friends. The park is spacious.
+After football everyone drinks juice together.
+On Sundays he reads manga at home. There are a hundred manga in Ken's room.
+Sometimes he watches anime films at the cinema.
+Ken's dream is to be a guitar teacher.
+"Practising is hard. But it's fun."`},
+
+  {id:'L8', t:`びょういんで`, it:`All'ospedale`, ten:`At the hospital`,
+   jp:`きのう、 マリオさんは あたまが いたかったです。 ねつも ありました。
+けさ、 ひとりで びょういんへ いきました。
+いしゃは 「どうしましたか。」と ききました。 マリオさんは 「あたまと のどが いたいです。」と いいました。
+いしゃは 「かぜですね。 くすりを のんで、 よく ねて ください。」と いいました。
+マリオさんは くすりを かいました。 そして うちへ かえりました。
+へやで みずを たくさん のみました。 そして ずっと ねました。
+ゆうがた、 ユイさんが きました。 りんごと バナナと スープを もってきました。
+「だいじょうぶですか。」 「はい、 すこし げんきです。 ありがとう。」
+つぎの ひ、 ねつは ありませんでした。`,
+   tr:`Ieri Mario aveva mal di testa. Aveva anche la febbre.
+Stamattina è andato all'ospedale da solo.
+Il medico ha chiesto: «Cosa le succede?» Mario ha detto: «Mi fanno male la testa e la gola.»
+Il medico ha detto: «È un raffreddore. Prenda la medicina e dorma bene.»
+Mario ha comprato la medicina. Poi è tornato a casa.
+In camera ha bevuto tanta acqua. E ha dormito per tutto il tempo.
+Nel tardo pomeriggio è venuta Yui. Ha portato mele, banane e zuppa.
+«Tutto bene?» «Sì, sto un po' meglio. Grazie.»
+Il giorno dopo la febbre non c'era più.`,
+   en:`Yesterday Mario had a headache. He also had a fever.
+This morning he went to the hospital alone.
+The doctor asked: "What's the matter?" Mario said: "My head and throat hurt."
+The doctor said: "It's a cold. Take the medicine and sleep well."
+Mario bought the medicine. Then he went back home.
+In his room he drank lots of water. And he slept the whole time.
+In the late afternoon Yui came. She brought apples, bananas and soup.
+"Are you all right?" "Yes, I feel a bit better. Thanks."
+The next day the fever was gone.`},
+
+  {id:'L9', t:`とうきょうで かいもの`, it:`Shopping a Tokyo`, ten:`Shopping in Tokyo`,
+   jp:`どようびの あさ、 ユイさんと マリオさんは でんしゃで とうきょうへ いきました。
+えきで きっぷを かいました。 でんしゃには ひとが おおかったです。
+とうきょうの えきで おりました。 マリオさんは ちずを みました。 「デパートは どこですか。」
+ユイさんは 「まっすぐ いって、 みぎです。」と いいました。
+デパートで マリオさんは あたらしい くつと ぼうしを かいました。 ユイさんは あかい スカートを かいました。
+ひるは デパートの なかの きっさてんで コーヒーを のみました。 ケーキも たべました。
+ごご、 こうえんを さんぽしました。 こうえんは しずかで、 きれいでした。
+かえりの でんしゃで ふたりは ねました。
+「つかれましたね。」 「でも、 たのしかったです。」`,
+   tr:`Sabato mattina Yui e Mario sono andati a Tokyo in treno.
+In stazione hanno comprato i biglietti. Sul treno c'era molta gente.
+Sono scesi alla stazione di Tokyo. Mario ha guardato la mappa. «Dov'è il grande magazzino?»
+Yui ha detto: «Vai dritto, ed è a destra.»
+Al grande magazzino Mario ha comprato scarpe nuove e un cappello. Yui ha comprato una gonna rossa.
+A pranzo hanno bevuto un caffè nella caffetteria dentro il grande magazzino. Hanno mangiato anche una torta.
+Nel pomeriggio hanno passeggiato nel parco. Il parco era tranquillo e bello.
+Sul treno del ritorno hanno dormito tutti e due.
+«Che stanchezza, eh.» «Però è stato divertente.»`,
+   en:`On Saturday morning Yui and Mario went to Tokyo by train.
+At the station they bought tickets. There were a lot of people on the train.
+They got off at Tokyo station. Mario looked at the map. "Where is the department store?"
+Yui said: "Go straight, and it's on the right."
+At the department store Mario bought new shoes and a hat. Yui bought a red skirt.
+At lunchtime they had coffee in the café inside the department store. They also ate cake.
+In the afternoon they took a walk in the park. The park was quiet and beautiful.
+On the train home they both slept.
+"We're tired, huh." "But it was fun."`},
+
+  {id:'L10', t:`ミケの たんじょうび`, it:`Il compleanno di Mike`, ten:`Mike's birthday`,
+   jp:`きょうは ミケの たんじょうびです。 ミケは ごさいです。
+ユイさんは ミケの パーティーを します。 ケンさんと マリオさんと ポチも きます。
+ユイさんは あさから ケーキを つくりました。
+ケンさんは ミケに あたらしい ボールを かいました。
+マリオさんは イタリアの チーズを もってきました。 ねこは チーズが すきです。
+ポチは おおきい こえで 「わん！」と いいました。
+みんなで うたを うたいました。 ミケは ボールで あそびました。 そして チーズを すこし たべました。
+ケーキは ひとが たべました。 ねこは ケーキを たべません。
+よる、 ミケは ユイさんの ベッドの うえで ねました。 とても うれしかったです。`,
+   tr:`Oggi è il compleanno di Mike. Mike ha cinque anni.
+Yui fa una festa per Mike. Vengono anche Ken, Mario e Pochi.
+Yui ha preparato una torta fin dalla mattina.
+Ken ha comprato una palla nuova per Mike.
+Mario ha portato del formaggio italiano. Ai gatti piace il formaggio.
+Pochi ha detto a gran voce: «Bau!»
+Hanno cantato tutti insieme una canzone. Mike ha giocato con la palla. E ha mangiato un po' di formaggio.
+La torta l'hanno mangiata le persone. I gatti non mangiano la torta.
+La sera Mike ha dormito sul letto di Yui. Era felicissima.`,
+   en:`Today is Mike's birthday. Mike is five years old.
+Yui is throwing a party for Mike. Ken, Mario and Pochi are coming too.
+Yui made a cake starting in the morning.
+Ken bought Mike a new ball.
+Mario brought Italian cheese. Cats like cheese.
+Pochi said in a loud voice: "Woof!"
+Everyone sang a song together. Mike played with the ball. And she ate a little cheese.
+The people ate the cake. Cats don't eat cake.
+In the evening Mike slept on Yui's bed. She was very happy.`},
+];
+
+/* ================= FUMETTI A PIÙ PAGINE ================= */
+/* pagine → vignette {bg, cap:[jp,it,en]?, l:[[chi, jp, it, en], …]} */
+const COMICS = [
+  {id:'C1', t:`コンビニで`, it:`Al konbini`, ten:`At the konbini`, pages:[
+    [
+      {bg:'night', cap:[`よる、 ケンさんは おなかが すきました。`,`Di sera, a Ken è venuta fame.`,`In the evening, Ken got hungry.`],
+       l:[['ken',`コンビニへ いきましょう。`,`Andiamo al konbini.`,`Let's go to the konbini.`]]},
+      {bg:'shop', l:[['ten',`いらっしゃいませ。`,`Benvenuto.`,`Welcome.`],['ken',`おにぎりは どこですか。`,`Dove sono gli onigiri?`,`Where are the onigiri?`]]},
+      {bg:'shop', l:[['ten',`あそこです。 パンの となりです。`,`Laggiù. Accanto al pane.`,`Over there. Next to the bread.`],['ken',`ありがとうございます。`,`Grazie mille.`,`Thank you very much.`]]},
+    ],
+    [
+      {bg:'shop', l:[['ken',`この おにぎりと おちゃを ください。`,`Mi dia questo onigiri e un tè, per favore.`,`This onigiri and a tea, please.`],['ten',`はい。 ぜんぶで さんびゃくえんです。`,`Sì. In tutto sono trecento yen.`,`Sure. That's three hundred yen in total.`]]},
+      {bg:'shop', l:[['ken',`あっ！ さいふが ありません！`,`Ah! Non ho il portafoglio!`,`Oh! I don't have my wallet!`]]},
+      {bg:'shop', l:[['yui',`ケンさん、 だいじょうぶ？ わたしが はらいます。`,`Ken, tutto bene? Pago io.`,`Ken, are you OK? I'll pay.`],['ken',`ユイさん！ ありがとう！`,`Yui! Grazie!`,`Yui! Thanks!`]]},
+    ],
+    [
+      {bg:'street', l:[['ken',`あした おかねを かえします。`,`Domani ti restituisco i soldi.`,`I'll give you the money back tomorrow.`],['yui',`いいですよ。`,`Va bene, non c'è problema.`,`It's fine.`]]},
+      {bg:'street', l:[['yui',`でも、 こんどは ケンさんが ケーキを かいます。`,`Però la prossima volta la torta la compri tu, Ken.`,`But next time, you buy the cake, Ken.`],['ken',`はい…`,`Sì…`,`Yes…`]]},
+      {bg:'home', cap:[`うちで… ベッドの したに さいふが ありました。`,`A casa… il portafoglio era sotto il letto.`,`At home… the wallet was under the bed.`],
+       l:[['ken',`あった！`,`Eccolo!`,`Found it!`]]},
+    ],
+  ]},
+  {id:'C2', t:`ねこの ミケ`, it:`Mike la gatta`, ten:`Mike the cat`, pages:[
+    [
+      {bg:'home', cap:[`あさ ろくじです。`,`Sono le sei di mattina.`,`It's six in the morning.`],
+       l:[['mike',`ニャー！ ニャー！`,`Miao! Miao!`,`Meow! Meow!`],['yui',`ミケ… まだ ろくじですよ…`,`Mike… sono ancora le sei…`,`Mike… it's still only six…`]]},
+      {bg:'home', l:[['mike',`ごはん！ ごはん！`,`Pappa! Pappa!`,`Food! Food!`],['yui',`はいはい。`,`Sì, sì.`,`Yes, yes.`]]},
+      {bg:'home', l:[['yui',`あっ、 ミルクが ありません。`,`Ah, il latte è finito.`,`Oh, there's no milk.`]]},
+    ],
+    [
+      {bg:'street', cap:[`ユイさんは コンビニへ いきました。`,`Yui è andata al konbini.`,`Yui went to the konbini.`],
+       l:[['yui',`ミルクと ねこの ごはんを ください。`,`Latte e cibo per gatti, per favore.`,`Milk and cat food, please.`]]},
+      {bg:'home', l:[['yui',`ミケ、 ただいま！`,`Mike, sono tornata!`,`Mike, I'm home!`]]},
+      {bg:'home', cap:[`でも ミケは ベッドで ねて いました。`,`Ma Mike stava dormendo sul letto.`,`But Mike was sleeping on the bed.`],
+       l:[['yui',`ええ〜！`,`Eeeh?!`,`Whaaat?!`]]},
+    ],
+    [
+      {bg:'home', cap:[`じゅうじに ミケは おきました。`,`Alle dieci Mike si è svegliata.`,`At ten Mike woke up.`],
+       l:[['mike',`ニャー！ ごはん！`,`Miao! Pappa!`,`Meow! Food!`]]},
+      {bg:'home', l:[['yui',`はい、 どうぞ。`,`Ecco, tieni.`,`Here you go.`],['mike',`おいしい！`,`Buono!`,`Yummy!`]]},
+      {bg:'home', cap:[`ミケは また ねました。`,`Mike si è riaddormentata.`,`Mike went back to sleep.`],
+       l:[['yui',`いい せいかつですね…`,`Che bella vita, eh…`,`What a nice life…`]]},
+    ],
+  ]},
+  {id:'C3', t:`マリオの テスト`, it:`L'esame di Mario`, ten:`Mario's test`, pages:[
+    [
+      {bg:'school', cap:[`げつようびに にほんごの テストが あります。`,`Lunedì c'è l'esame di giapponese.`,`On Monday there is a Japanese test.`],
+       l:[['mario',`むずかしいです…`,`È difficile…`,`It's difficult…`]]},
+      {bg:'school', l:[['ken',`いっしょに べんきょうしましょう。`,`Studiamo insieme.`,`Let's study together.`],['mario',`ありがとう、 ケンさん！`,`Grazie, Ken!`,`Thanks, Ken!`]]},
+      {bg:'cafe', cap:[`きっさてんで`,`In caffetteria`,`At the café`],
+       l:[['ken',`これは なんですか。`,`Cos'è questo?`,`What is this?`],['mario',`それは… とけいです！`,`Quello è… un orologio!`,`That's… a clock!`]]},
+    ],
+    [
+      {bg:'cafe', l:[['ken',`すごい！ じゃあ、 これは？`,`Grande! Allora, questo?`,`Great! Then, what about this?`],['mario',`えんぴつです。`,`È una matita.`,`It's a pencil.`]]},
+      {bg:'cafe', l:[['ken',`みずは イタリアごで なんですか。`,`Come si dice «mizu» in italiano?`,`How do you say "mizu" in Italian?`],['mario',`アックアです。`,`Si dice «acqua».`,`It's "acqua".`]]},
+      {bg:'night', cap:[`よる おそくまで べんきょうしました。`,`Hanno studiato fino a tarda notte.`,`They studied until late at night.`],
+       l:[['mario',`ねむいです…`,`Ho sonno…`,`I'm sleepy…`],['ken',`がんばりましょう！`,`Forza, impegniamoci!`,`Let's do our best!`]]},
+    ],
+    [
+      {bg:'school', cap:[`げつようび`,`Lunedì`,`Monday`],
+       l:[['sensei',`はじめて ください。`,`Cominciate, prego.`,`Please begin.`],['mario',`はい！`,`Sì!`,`Yes!`]]},
+      {bg:'school', cap:[`テストの あとで`,`Dopo l'esame`,`After the test`],
+       l:[['ken',`どうでしたか。`,`Com'è andata?`,`How was it?`],['mario',`かんたんでした！`,`Era facile!`,`It was easy!`]]},
+      {bg:'school', l:[['sensei',`マリオさん、 ひゃくてんです！`,`Mario, hai preso cento punti!`,`Mario, you got a hundred points!`],['mario',`やった！`,`Evviva!`,`Yes, I did it!`]]},
+    ],
+  ]},
+  {id:'C4', t:`はるの こうえん`, it:`Il parco in primavera`, ten:`The park in spring`, pages:[
+    [
+      {bg:'park', cap:[`はるです。 こうえんの さくらが きれいです。`,`È primavera. I ciliegi del parco sono bellissimi.`,`It's spring. The cherry blossoms in the park are beautiful.`],
+       l:[['yui',`わあ、 きれい！`,`Wow, che bello!`,`Wow, how pretty!`]]},
+      {bg:'park', l:[['ken',`ここで おべんとうを たべましょう。`,`Mangiamo il bentō qui.`,`Let's eat our bentō here.`],['mario',`いいですね！`,`Bella idea!`,`Sounds good!`]]},
+      {bg:'park', l:[['yui',`おにぎりと サンドイッチが あります。`,`Ci sono onigiri e tramezzini.`,`There are onigiri and sandwiches.`],['mario',`わたしは パスタを つくりました。`,`Io ho preparato la pasta.`,`I made pasta.`]]},
+    ],
+    [
+      {bg:'park', l:[['pochi',`わん！ わん！`,`Bau! Bau!`,`Woof! Woof!`],['ken',`ポチ！ それは わたしの おにぎりです！`,`Pochi! Quello è il mio onigiri!`,`Pochi! That's my onigiri!`]]},
+      {bg:'park', cap:[`ポチは おにぎりを もって はしりました。`,`Pochi è scappato via con l'onigiri.`,`Pochi ran off with the onigiri.`],
+       l:[['ken',`まって！`,`Aspetta!`,`Wait!`]]},
+      {bg:'park', l:[['yui',`ははは！`,`Ahahah!`,`Hahaha!`],['mario',`ケンさん、 パスタを どうぞ。`,`Ken, prendi un po' di pasta.`,`Ken, have some pasta.`]]},
+    ],
+  ]},
+];
+
+/* parole che non sono nel vocabolario (o forme coniugate): [romaji, italiano, inglese] */
+const STORY_GLOSS = {
+  'マリオ':['Mario','Mario (nome)','Mario (name)'], 'ユイ':['Yui','Yui (nome)','Yui (name)'], 'ケン':['Ken','Ken (nome)','Ken (name)'],
+  'ミケ':['Mike','Mike (nome della gatta)','Mike (the cat\'s name)'], 'ポチ':['Pochi','Pochi (nome del cane)','Pochi (the dog\'s name)'],
+  'たくさん':['takusan','tanto, molti','a lot, many'], 'いいました':['iimashita','ha detto (いう = dire)','said (いう = to say)'],
+  'がんばります':['ganbarimasu','mi impegnerò (がんばる)','I\'ll do my best (がんばる)'], 'がんばりましょう':['ganbarimashou','impegniamoci! (がんばる)','let\'s do our best! (がんばる)'],
+  'ある':['aru','un certo… (ある ひ = un giorno)','a certain… (ある ひ = one day)'], 'ひ':['hi','giorno','day'],
+  'ふりました':['furimashita','è caduta (pioggia/neve)','fell (rain/snow)'], 'ぼく':['boku','io (maschile)','I (male)'],
+  'つぎ':['tsugi','il prossimo, il seguente','next'], 'また':['mata','di nuovo','again'],
+  'ふたり':['futari','in due, due persone','two people'], 'たのみました':['tanomimashita','ha ordinato (たのむ)','ordered (たのむ)'],
+  'のみもの':['nomimono','bevanda','drink'], 'はらいました':['haraimashita','ha pagato (はらう)','paid (はらう)'], 'はらいます':['haraimasu','pagare (はらう)','to pay (はらう)'],
+  'よんせんえん':['yonsen en','quattromila yen','four thousand yen'], 'こんど':['kondo','la prossima volta','next time'],
+  'よじかん':['yojikan','quattro ore','four hours'], 'かかりました':['kakarimashita','ci è voluto (tempo)','it took (time)'],
+  'スキー':['sukii','sci','skiing'], 'そら':['sora','cielo','sky'], 'ほし':['hoshi','stella','star'],
+  'メール':['meeru','email','email'], 'アパート':['apaato','appartamento','apartment'], 'あかるい':['akarui','luminoso','bright'],
+  'みえます':['miemasu','si vede (みえる)','can be seen (みえる)'], 'しろい':['shiroi','bianco (agg.)','white (adj.)'], 'きいろい':['kiiroi','giallo (agg.)','yellow (adj.)'],
+  'あかい':['akai','rosso (agg.)','red (adj.)'], 'ランプ':['ranpu','lampada','lamp'], 'だいすき':['daisuki','che piace tantissimo','really like, love'],
+  'ひきます':['hikimasu','suonare (uno strumento)','to play (an instrument)'], 'あまり':['amari','(non) molto','(not) very'],
+  'あと':['ato','dopo','after'], 'みんな':['minna','tutti','everyone'], 'ひゃくさつ':['hyakusatsu','cento (libri)','a hundred (books)'],
+  'ゆめ':['yume','sogno','dream'], 'れんしゅう':['renshuu','esercizio, allenamento','practice'], 'たいへん':['taihen','faticoso, difficile','hard, tough'],
+  'けさ':['kesa','stamattina','this morning'], 'どうしましたか':['dou shimashita ka','cosa le succede?','what\'s the matter?'],
+  'のど':['nodo','gola','throat'], 'のんで':['nonde','prenda / bevi e… (forma て di のむ)','take / drink and… (て-form of のむ)'],
+  'ねて':['nete','dorma (forma て di ねる)','sleep (て-form of ねる)'], 'ずっと':['zutto','per tutto il tempo','the whole time'],
+  'ゆうがた':['yuugata','tardo pomeriggio','late afternoon'], 'もってきました':['motte kimashita','ha portato','brought'],
+  'いって':['itte','vai e… (forma て di いく)','go and… (て-form of いく)'], 'しずかで':['shizuka de','tranquillo e…','quiet and…'],
+  'さんぽしました':['sanpo shimashita','ha passeggiato','took a walk'], 'かえり':['kaeri','ritorno','the way home'],
+  'つかれました':['tsukaremashita','sono stanco (つかれる)','I\'m tired (つかれる)'], 'ごさい':['go sai','cinque anni (età)','five years old'],
+  'パーティー':['paatii','festa','party'], 'ボール':['booru','palla','ball'], 'チーズ':['chiizu','formaggio','cheese'],
+  'こえ':['koe','voce','voice'], 'わん':['wan','bau (verso del cane)','woof'],
+  'すきました':['sukimashita','(おなかが すく) avere fame · passato','(おなかが すく) to get hungry · past'],
+  'あっ':['a!','ah! / oh!','oh!'], 'かえします':['kaeshimasu','restituire (かえす)','to give back (かえす)'],
+  'あった':['atta!','eccolo! / trovato!','found it!'], 'ニャー':['nyaa','miao','meow'], 'はいはい':['hai hai','sì, sì','yes, yes'],
+  'ミルク':['miruku','latte','milk'], 'ねて いました':['nete imashita','stava dormendo','was sleeping'], 'いました':['imashita','c\'era / stava (いる · passato)','was (いる · past)'],
+  'ええ':['ee!','eeeh?!','whaaat?!'], 'せいかつ':['seikatsu','vita, stile di vita','life, lifestyle'],
+  'アックア':['akkua','«acqua» (in italiano)','"acqua" (Italian)'], 'おそくまで':['osoku made','fino a tardi','until late'],
+  'はじめて':['hajimete','cominciate (forma て di はじめる)','begin (て-form of はじめる)'], 'どうでしたか':['dou deshita ka','com\'è andata?','how was it?'],
+  'ひゃくてん':['hyakuten','cento punti','a hundred points'], 'やった':['yatta!','evviva! / ce l\'ho fatta!','yay! / I did it!'],
+  'さくら':['sakura','ciliegio (in fiore)','cherry blossom'], 'わあ':['waa','wow!','wow!'], 'おべんとう':['obentou','bentō (pranzo al sacco)','bentō (packed lunch)'],
+  'サンドイッチ':['sandoicchi','tramezzino, panino','sandwich'], 'もって':['motte','tenendo, con (forma て di もつ)','holding, with (て-form of もつ)'],
+  'まって':['matte','aspetta! (まつ)','wait! (まつ)'], 'ははは':['hahaha','ahahah','hahaha'],
+  'ワイン':['wain','vino','wine'], 'トマト':['tomato','pomodoro','tomato'], 'デザート':['dezaato','dolce, dessert','dessert'],
+  'ベンチ':['benchi','panchina','bench'], 'ねる':['neru','dormire','to sleep'],
+  'いちにち':['ichinichi','giornata','day'], 'ろくじ':['roku-ji','le sei','six o\'clock'], 'しちじ':['shichi-ji','le sette','seven o\'clock'],
+  'はちじ':['hachi-ji','le otto','eight o\'clock'], 'じゅうじ':['juu-ji','le dieci','ten o\'clock'], 'じゅうじはん':['juu-ji han','le dieci e mezza','half past ten'],
+  'じゅうにじ':['juuni-ji','mezzanotte / mezzogiorno (le 12)','twelve o\'clock'], 'ありがとう':['arigatou','grazie','thanks'],
+  'この':['kono','questo… (+ nome)','this… (+ noun)'], 'なん':['nan','che cosa?','what?'], 'さんびゃくえん':['sanbyaku en','trecento yen','three hundred yen'],
+  'せんえん':['sen en','mille yen','one thousand yen'], 'よにん':['yonin','quattro persone','four people'], 'さんぽします':['sanpo shimasu','fare una passeggiata','to take a walk'],
+  'おひる':['ohiru','mezzogiorno, pranzo','noon, lunch'], 'おひるごはん':['ohirugohan','pranzo','lunch'], 'かんじ':['kanji','kanji (ideogrammi)','kanji'],
+  'ひらがな':['hiragana','hiragana','hiragana'], 'たま':['Tama','Tama (nome del gatto)','Tama (the cat\'s name)'], 'けん':['Ken','Ken (nome)','Ken (name)'],
+  'なつやすみ':['natsuyasumi','vacanze estive','summer holidays'], 'くろい':['kuroi','nero (agg.)','black (adj.)'], 'はやく':['hayaku','presto (avv.)','early'],
+  'メロン':['meron','melone','melon'],
+};
+
+/* ================= STORIE E FUMETTI: lista, lettore, glossario ================= */
+if(!prefs.storyRead || typeof prefs.storyRead!=='object') prefs.storyRead={};
+if(!['all','todo','read'].includes(prefs.storyFilter)) prefs.storyFilter='all';
+if(!['ro','tr','both'].includes(prefs.tapMode)) prefs.tapMode = prefs.tapTrans ? 'both' : 'ro';
+
+const STORY_GROUPS=[
+  {g:'c', n:'Fumetti'},
+  {g:'l', n:'Storie lunghe · hiragana + katakana'},
+  {g:'h', n:'Storie brevi · solo hiragana'},
+];
+let _storyCat=null;
+function storyCatalog(){
+  if(!_storyCat) _storyCat=[
+    ...COMICS.map(c=>Object.assign({kind:'comic', grp:'c'}, c)),
+    ...LONG_STORIES.map(s=>Object.assign({kind:'story', grp:'l'}, s)),
+    ...STORIES.map((s,i)=>Object.assign({kind:'story', grp:'h', id:'h'+(i+1)}, s)),
+  ];
+  return _storyCat;
+}
+const stTitle = s => prefs.lang==='en' ? (s.ten || L(s.it)) : s.it;
+const stTr = s => prefs.lang==='en' ? (s.en || L(s.tr)) : s.tr;
+
+/* ---------- glossario: romaji + significato di ogni parola toccata ---------- */
+const P_RO={'は':'wa','へ':'e','を':'o','には':'ni wa','では':'de wa','とは':'to wa','にも':'ni mo','からも':'kara mo'};
+const verbRo = w => romaji(w).replace(/masendeshita$/,'masen deshita').replace(/(tai|takatta)desu$/,'$1 desu').replace(/mashouka$/,'mashou ka').replace(/masenka$/,'masen ka');
+const PARTS=['からも','には','では','にも','とは','から','まで','より','は','が','を','に','へ','と','も','の','で','や','ね','よ','か'];
+const P_IT={'は':'tema','が':'soggetto','を':'oggetto','に':'a / in','へ':'verso','で':'in / con','と':'e / con','も':'anche','の':'di','や':'e','ね':'…vero?','よ':'sai!','か':'domanda','から':'da / perché','まで':'fino a','より':'più di','には':'a / in (tema)','では':'in (tema)','にも':'anche a','とは':'con (tema)','からも':'anche da'};
+const P_EN={'は':'topic','が':'subject','を':'object','に':'to / in','へ':'towards','で':'at / by','と':'and / with','も':'also','の':'of','や':'and','ね':'…right?','よ':'you know!','か':'question','から':'from / because','まで':'until','より':'than','には':'to / in (topic)','では':'in (topic)','にも':'also to','とは':'with (topic)','からも':'also from'};
+const TAG_IT={p:'passato',n:'negativo',pn:'passato negativo',sh:'proposta: …iamo!',shq:'proposta: …iamo?',inv:'invito: perché non…?',tai:'voglio…',taip:'volevo…',c:'è / sono',q:'domanda',cp:'era',cpq:'era…?',cn:'non è',cnp:'non era',san:'sig. / sig.ra'};
+const TAG_EN={p:'past',n:'negative',pn:'past negative',sh:'let\'s…!',shq:'shall we…?',inv:'won\'t you…?',tai:'I want to…',taip:'I wanted to…',c:'is / am',q:'question',cp:'was',cpq:'was…?',cn:'is not',cnp:'was not',san:'Mr / Ms'};
+const ICHIDAN=new Set(['たべる','みる','ねる','おきる','おりる','でる','あける','しめる','おしえる','きる','いる','みせる','はじめる','つかれる','みえる']);
+const GODAN_I={'う':'い','く':'き','ぐ':'ぎ','す':'し','つ':'ち','ぬ':'に','ぶ':'び','む':'み','る':'り'};
+function masuStem(v){
+  if(v==='する') return 'し'; if(v==='くる') return 'き';
+  if(v.length>2 && v.endsWith('する')) return v.slice(0,-2)+'し';
+  if(ICHIDAN.has(v)) return v.slice(0,-1);
+  const l=v.slice(-1); return GODAN_I[l] ? v.slice(0,-1)+GODAN_I[l] : null;
+}
+let _wordInfo=null, _verbStems=null;
+function wordInfoMap(){
+  if(!_wordInfo){ _wordInfo={}; ITEMS.forEach(x=>{ if(x.d!=='w' && x.d!=='g') return; [x.kana,x.jp].forEach(k=>{ if(k && !(k in _wordInfo)) _wordInfo[k]={ro:x.ro||romaji(k), it:x.it}; }); }); }
+  return _wordInfo;
+}
+function verbStems(){
+  if(!_verbStems){ _verbStems={};
+    ITEMS.forEach(x=>{ if(x.d!=='w' && x.d!=='g') return; const k=x.kana;
+      if(!k || !/[うくぐすつぬぶむる]$/.test(k) || !/^\S*(are|ere|ire|rre|rsi|rci)\b/.test(x.it||'')) return;
+      const st=masuStem(k); if(st && !(st in _verbStems)) _verbStems[st]={it:x.it}; });
+  }
+  return _verbStems;
+}
+const VERB_END=[['ませんでした','pn'],['ましょうか','shq'],['ましょう','sh'],['ませんか','inv'],['ました','p'],['ません','n'],['ます',''],['たかったです','taip'],['たいです','tai'],['たい','tai']];
+const ADJ_END=[['くなかったです','pn'],['かったです','p'],['くないです','n'],['かった','p'],['くない','n']];
+const COP_END=[['じゃありませんでした','cnp','ja arimasen deshita'],['じゃなかったです','cnp','ja nakatta desu'],['じゃありません','cn','ja arimasen'],['じゃないです','cn','ja nai desu'],['でしたか','cpq','deshita ka'],['ですか','q','desu ka'],['でした','cp','deshita'],['です','c','desu']];
+const _glossCache={};
+function glossOf(w){
+  if(!w) return null;
+  if(w in _glossCache) return _glossCache[w];
+  return (_glossCache[w]=glossCompute(w));
+}
+function glossCompute(w){
+  const G=STORY_GLOSS[w]; if(G) return {ro:G[0]||romaji(w), it:G[1], en:G[2]};
+  const I=wordInfoMap()[w]; if(I) return {ro:I.ro, it:I.it};
+  const VS=verbStems();
+  for(const [e,tag] of VERB_END){ if(w.length>e.length && w.endsWith(e)){ const v=VS[w.slice(0,-e.length)]; if(v) return {ro:verbRo(w), it:v.it, tag}; } }
+  for(const [e,tag] of ADJ_END){ if(w.length>e.length && w.endsWith(e)){ const st=w.slice(0,-e.length);
+      const base = st==='よ' ? wordInfoMap()['いい'] : wordInfoMap()[st+'い'];
+      if(base){ const ro = e.endsWith('です') ? romaji(w.slice(0,-2))+' desu' : romaji(w); return {ro, it:base.it, tag}; } } }
+  for(const [e,tag,er] of COP_END){ if(w.length>e.length && w.endsWith(e)){ const g=glossOf(w.slice(0,-e.length)); if(g) return Object.assign({}, g, {ro:g.ro+' '+er, tag: g.tag||tag}); } }
+  if(w.length>2 && w.endsWith('さん')){ const g=glossOf(w.slice(0,-2)); if(g) return Object.assign({}, g, {ro:g.ro+'-san', tag:'san'}); }
+  if(w.length>1 && w.endsWith('な')){ const g=glossOf(w.slice(0,-1)); if(g && !g.parts) return Object.assign({}, g, {ro:g.ro+' na'}); }
+  if(w.length>3 && w.endsWith('ですが')){ const g=glossOf(w.slice(0,-1)); if(g) return Object.assign({}, g, {ro:g.ro+' ga', parts:[...(g.parts||[]), ['が','ma… (congiunzione)','but…']]}); }
+  for(const p of PARTS){ if(w.length>p.length && w.endsWith(p)){ const g=glossOf(w.slice(0,-p.length)); if(g) return Object.assign({}, g, {ro:g.ro+' '+(P_RO[p]||romaji(p)), parts:[...(g.parts||[]), p]}); } }
+  return null;
+}
+function meanText(g){
+  if(!g || !g.it) return '';
+  const en=prefs.lang==='en';
+  let m = en ? (g.en || L(g.it)) : g.it;
+  if(g.tag && TAG_IT[g.tag]) m += ` (${en?TAG_EN[g.tag]:TAG_IT[g.tag]})`;
+  (g.parts||[]).forEach(p=>{ const [lab,pi,pe]=Array.isArray(p)?p:[p,P_IT[p],P_EN[p]]; m += ` · ${lab} = ${en?pe:pi}`; });
+  return m;
+}
+/* romaji di ripiego per le parole senza glossario (gestisce le particelle を/は/へ) */
+function romajiTok(clean){
+  const last=clean.slice(-1), stem=clean.slice(0,-1);
+  if(clean==='は') return 'wa'; if(clean==='へ') return 'e'; if(clean==='を') return 'o';
+  if(clean.length>1 && last==='を') return romaji(stem)+' o';
+  if(clean.length>1 && last==='へ') return romaji(stem)+' e';
+  if(clean.length>1 && last==='は' && clean!=='はは') return romaji(stem)+' wa';
+  return romaji(clean);
+}
+const PUNCT_RO={'。':'.','、':',','「':'"','」':'"','『':'"','』':'"','！':'!','？':'?','…':'...','〜':'~','・':' '};
+/* romaji automatico di un testo (per le storie nuove e i fumetti) */
+function autoRomaji(text){
+  return String(text).split('\n').map(line=>{
+    const out=splitSent(line).split(/[ 　]+/).filter(Boolean).map(tok=>
+      tok.split(/([、。「」『』！？…〜・]+)/).filter(Boolean).map(piece=>{
+        if(/^[、。「」『』！？…〜・]+$/.test(piece)) return [...piece].map(c=>PUNCT_RO[c]||c).join('');
+        const g=glossOf(piece); return g ? g.ro : romajiTok(piece);
+      }).join('').replace(/([.,!?]")(?=[a-z])/g,'$1 ')
+    ).join(' ');
+    return out.replace(/(^|[.!?] +"?|")([a-z])/g, (a,b,c)=>b+c.toUpperCase());
+  }).join('\n');
+}
+
+/* ---------- lista ---------- */
+function renderStoriesList(){
   hideWtip();
-  $('storyTitle').textContent=s.t;
-  $('storyTitleIt').textContent=L(s.it);
-  $('storyText').innerHTML=tappableJP(s.jp);
-  $('storyIt').textContent=L(s.tr);
-  $('storyRo').textContent=s.ro;
-  $('storyReveal').hidden=!story.revealed;
+  const cat=storyCatalog(), R=prefs.storyRead, f=prefs.storyFilter;
+  $('storiesCount').textContent=`${cat.filter(s=>R[s.id]).length} / ${cat.length}`;
+  $('storiesFilter').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.sf===f));
+  let html='';
+  STORY_GROUPS.forEach(G=>{
+    const all=cat.filter(s=>s.grp===G.g);
+    const items=all.filter(s=> f==='all' || (f==='read') === !!R[s.id]);
+    if(!items.length) return;
+    html+=`<p class="label sl-label"><span>${esc(L(G.n))}</span><span>${all.filter(s=>R[s.id]).length} / ${all.length}</span></p><div class="sl-box">`;
+    html+=items.map(s=>{
+      const i=cat.indexOf(s), read=!!R[s.id], n=all.indexOf(s)+1;
+      const meta = s.kind==='comic' ? `${s.pages.length} ${L('pagine')}` : '';
+      return `<button class="sl-row${read?' read':''}" data-si="${i}"><span class="sl-ic">${read?'✓':n}</span><span class="sl-t"><b>${esc(s.t)}</b><span>${esc(stTitle(s))}</span></span>${meta?`<span class="sl-meta">${esc(meta)}</span>`:''}</button>`;
+    }).join('')+'</div>';
+  });
+  $('storiesList').innerHTML = html || `<p class="note">${L('Nessuna storia in questo elenco.')}</p>`;
+}
+$('storiesList').addEventListener('click',e=>{ const b=e.target.closest('[data-si]'); if(!b) return; openStory(+b.dataset.si); });
+$('storiesFilter').addEventListener('click',e=>{ const b=e.target.closest('[data-sf]'); if(!b) return; prefs.storyFilter=b.dataset.sf; savePrefs(); renderStoriesList(); });
+$('storiesBack').onclick=()=>{ window.history.back(); };
+
+/* ---------- lettore ---------- */
+let story={i:0, page:0, revealed:false};
+function openStory(i){ story={i, page:0, revealed:false}; show('story'); renderStory(); }
+const BG_OK=new Set(['street','shop','home','park','school','cafe','night']);
+function bubbleTr(jp, it, en){
+  const t = prefs.lang==='en' ? (en||L(it)) : it;
+  return story.revealed ? `<div class="ctr">${esc(t)}<i>${esc(autoRomaji(jp))}</i></div>` : '';
+}
+function panelHTML(p){
+  const cap = p.cap ? `<div class="ccap jp">${tappableJP(p.cap[0])}</div>${bubbleTr(p.cap[0],p.cap[1],p.cap[2])}` : '';
+  const row = (p.l||[]).map(([w,jp,it,en])=>{
+    const c=CAST[w]||CAST.ken;
+    return `<div class="cchar"><div class="cbub jp">${tappableJP(jp)}</div>${bubbleTr(jp,it,en)}${avatarSVG(w)}<div class="cname jp">${esc(c.n)}</div></div>`;
+  }).join('');
+  return `<div class="cpanel bg-${BG_OK.has(p.bg)?p.bg:'street'}">${cap}<div class="crow">${row}</div></div>`;
+}
+function renderStory(){
+  const cat=storyCatalog(), s=cat[story.i]; if(!s) return;
+  hideWtip();
+  const comic = s.kind==='comic', read=!!prefs.storyRead[s.id];
+  if(comic) story.page=Math.max(0, Math.min(story.page, s.pages.length-1));
+  $('storyKind').textContent = comic ? L('Fumetto') : L('Storia');
+  $('storyScore').textContent = comic ? `${L('Pag.')} ${story.page+1} / ${s.pages.length}` : `${story.i+1} / ${cat.length}`;
+  let h=`<div class="story-box"><div class="story-top"><b class="jp">${tappableJP(s.t)}</b><span>${esc(stTitle(s))}</span></div>`;
+  if(comic){
+    h+=`<div class="cpage">${s.pages[story.page].map(panelHTML).join('')}</div>`;
+  } else {
+    const long = s.grp!=='h';
+    h+=s.jp.split('\n').map(p=>`<p class="jp story-text${long?' long':''}">${tappableJP(p)}</p>`).join('');
+    if(story.revealed){
+      const tr=stTr(s).split('\n'), ro=(s.ro || autoRomaji(s.jp)).split('\n');
+      h+=`<div class="story-reveal">${tr.map(t=>`<p class="story-it">${esc(t)}</p>`).join('')}${ro.map(t=>`<p class="story-ro">${esc(t)}</p>`).join('')}</div>`;
+    }
+  }
+  h+='</div>';
+  $('storyBody').innerHTML=h;
   $('storyRevealBtn').lastChild.textContent = story.revealed?L('Nascondi traduzione'):L('Mostra traduzione');
-  $('storyScore').textContent=`${story.i+1} / ${STORIES.length}`;
+  $('storyReadBtn').lastChild.textContent = read ? L('Letta ✓') : L('Segna come letta');
+  $('storyReadBtn').setAttribute('aria-pressed', read?'true':'false');
   applyTapTrans();
 }
-function goStory(i){ story.i=(i+STORIES.length)%STORIES.length; story.revealed=false; renderStory(); }
+function stepStory(d){
+  const cat=storyCatalog(), s=cat[story.i];
+  if(s.kind==='comic'){
+    const np=story.page+d;
+    if(np>=0 && np<s.pages.length){ story.page=np; story.revealed=false; renderStory(); window.scrollTo(0,0); return; }
+  }
+  const ni=(story.i+d+cat.length)%cat.length, ns=cat[ni];
+  story={i:ni, page: (d<0 && ns.kind==='comic') ? ns.pages.length-1 : 0, revealed:false};
+  renderStory(); window.scrollTo(0,0);
+}
 $('storyBack').onclick=()=>{ window.history.back(); };
-$('storyPrev').onclick=()=>goStory(story.i-1);
-$('storyNext').onclick=()=>goStory(story.i+1);
+$('storyPrev').onclick=()=>stepStory(-1);
+$('storyNext').onclick=()=>stepStory(1);
 $('storyRevealBtn').onclick=()=>{ story.revealed=!story.revealed; renderStory(); };
-$('storyTransTgl').onclick=()=>{ prefs.tapTrans=!prefs.tapTrans; savePrefs(); applyTapTrans(); hideWtip(); };
+$('storyReadBtn').onclick=()=>{ const s=storyCatalog()[story.i]; if(prefs.storyRead[s.id]) delete prefs.storyRead[s.id]; else prefs.storyRead[s.id]=1; savePrefs(); renderStory(); };
+
+/* ---------- personaggi dei fumetti (SVG semplici) ---------- */
+const FACE='<circle cx="25" cy="38" r="2.5" fill="#222"/><circle cx="39" cy="38" r="2.5" fill="#222"/><path d="M26 46q6 5 12 0" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round"/>';
+const CAST={
+  ken:{n:'ケン', back:'', front:'<path d="M12 34C12 18 21 12 32 12S52 18 52 34C48 27 41 25 32 25S16 27 12 34Z" fill="#2b2b2b"/><path d="M20 15l4 7 4-8 4 8 4-8 4 8 4-6" fill="#2b2b2b"/>', skin:'#f6d5b8'},
+  yui:{n:'ユイ', back:'<path d="M9 38C9 17 21 11 32 11S55 17 55 38V58H44V38H20V58H9Z" fill="#7a4524"/>', front:'<path d="M13 33C14 19 23 14 32 14S50 19 51 33C45 27 39 25 32 25S19 27 13 33Z" fill="#7a4524"/><circle cx="47" cy="22" r="4" fill="#ff6f9f"/>', skin:'#f9dcc4'},
+  mario:{n:'マリオ', back:'', front:'<circle cx="17" cy="24" r="7" fill="#5a3a1e"/><circle cx="26" cy="17" r="8" fill="#5a3a1e"/><circle cx="37" cy="16" r="8" fill="#5a3a1e"/><circle cx="47" cy="23" r="7" fill="#5a3a1e"/>', extra:'<path d="M24 44q4-3 8 0q4-3 8 0" fill="none" stroke="#5a3a1e" stroke-width="3" stroke-linecap="round"/>', skin:'#f1c9a5'},
+  ten:{n:'てんいん', back:'', front:'<path d="M12 30C12 17 21 12 32 12S52 17 52 30Z" fill="#2e9e5b"/><rect x="8" y="27" width="48" height="5" rx="2.5" fill="#24804a"/>', skin:'#f6d5b8'},
+  sensei:{n:'せんせい', back:'', front:'<path d="M12 33C12 18 21 13 32 13S52 18 52 33C48 26 41 24 32 24S16 26 12 33Z" fill="#9a9a9a"/>', extra:'<circle cx="25" cy="38" r="6" fill="none" stroke="#222" stroke-width="2"/><circle cx="39" cy="38" r="6" fill="none" stroke="#222" stroke-width="2"/><path d="M31 38h2" stroke="#222" stroke-width="2"/>', skin:'#f3d0b0'},
+  mike:{n:'ミケ', cat:1}, pochi:{n:'ポチ', dog:1},
+};
+function avatarSVG(w){
+  const c=CAST[w]||CAST.ken;
+  if(c.cat) return '<svg class="cav" viewBox="0 0 64 64"><path d="M12 30L14 8L28 20Z" fill="#fff" stroke="#222" stroke-width="2" stroke-linejoin="round"/><path d="M52 30L50 8L36 20Z" fill="#f29a38" stroke="#222" stroke-width="2" stroke-linejoin="round"/><ellipse cx="32" cy="38" rx="22" ry="19" fill="#fff" stroke="#222" stroke-width="2"/><path d="M36 20a22 19 0 0 1 18 18c-7 0-14-6-18-18z" fill="#f29a38"/><path d="M12 36c4-8 10-12 14-14c-1 8-6 13-14 14z" fill="#333"/><circle cx="24" cy="38" r="2.6" fill="#222"/><circle cx="40" cy="38" r="2.6" fill="#222"/><path d="M30 44l2 2 2-2M32 46q-3 4-6 2M32 46q3 4 6 2" fill="none" stroke="#222" stroke-width="1.6" stroke-linecap="round"/><path d="M6 40h10M6 45h10M48 40h10M48 45h10" stroke="#222" stroke-width="1.2"/></svg>';
+  if(c.dog) return '<svg class="cav" viewBox="0 0 64 64"><ellipse cx="32" cy="36" rx="20" ry="19" fill="#d9a066" stroke="#222" stroke-width="2"/><path d="M13 22c-6 4-6 18 1 22c3-6 3-14-1-22zM51 22c6 4 6 18-1 22c-3-6-3-14 1-22z" fill="#8a5a2b" stroke="#222" stroke-width="2"/><ellipse cx="32" cy="44" rx="10" ry="8" fill="#f3dcc0"/><circle cx="25" cy="34" r="2.6" fill="#222"/><circle cx="39" cy="34" r="2.6" fill="#222"/><ellipse cx="32" cy="41" rx="3.5" ry="2.6" fill="#222"/><path d="M32 44v3M28 48q4 3 8 0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  return `<svg class="cav" viewBox="0 0 64 64">${c.back||''}<circle cx="32" cy="37" r="20" fill="${c.skin}" stroke="#222" stroke-width="2"/>${c.front||''}${FACE}${c.extra||''}</svg>`;
+}
+
+/* ---------- modalità del tap: romaji / traduzione / entrambi ---------- */
+document.addEventListener('click',e=>{ const b=e.target.closest('.tapmode [data-tm]'); if(!b) return; prefs.tapMode=b.dataset.tm; savePrefs(); applyTapTrans(); hideWtip(); });
 
 /* ---------- tap sulle parole: romaji + traduzione opzionale (storie + miste) ---------- */
-const TAP_PUNCT = /[、。「」『』！？…・～\s　]/g;
+const TAP_PUNCT = /[、。「」『』！？…・～〜\s　]/g;
 const TAP_PART = new Set(['は','が','を','に','へ','と','も','の','で','や','ね','よ','か']);
 function wordMeanMap(){ if(!WORD_MEAN){ WORD_MEAN={}; ITEMS.forEach(x=>{ if(x.d==='w'||x.d==='g'){ if(x.kana && !(x.kana in WORD_MEAN)) WORD_MEAN[x.kana]=x.it; if(x.jp && !(x.jp in WORD_MEAN)) WORD_MEAN[x.jp]=x.it; } }); } return WORD_MEAN; }
-function tappableJP(text){ return String(text).split(' ').map(tok=> tok ? `<span class="tw">${esc(tok)}</span>` : '').join(' '); }
+/* separa le frasi attaccate (「…。…」) così ogni parola è toccabile da sola */
+const splitSent = t => String(t).replace(/([。！？、])(?=[^\s」』。！？、])/g, '$1 ').replace(/([」』])(?=[「『])/g, '$1 ');
+function tappableJP(text){ return splitSent(text).split(' ').map(tok=> tok ? `<span class="tw">${esc(tok)}</span>` : '').join(' '); }
 let wtip=null;
 function ensureWtip(){ if(!wtip){ wtip=document.createElement('div'); wtip.id='wtip'; wtip.hidden=true; document.body.appendChild(wtip); } return wtip; }
 function hideWtip(){ if(wtip) wtip.hidden=true; document.querySelectorAll('.tw.sel').forEach(e=>e.classList.remove('sel')); }
 function showWordTip(span){
   const clean=(span.textContent||'').replace(TAP_PUNCT,''); if(!clean) return;
-  const map=wordMeanMap();
-  const last=clean.slice(-1), stem=clean.slice(0,-1);
-  let mean=map[clean];
-  if(!mean && clean.length>1 && TAP_PART.has(last)) mean=map[stem];
-  let ro;
-  if(clean==='は') ro='wa'; else if(clean==='へ') ro='e'; else if(clean==='を') ro='o';
-  else if(clean.length>1 && last==='を') ro=romaji(stem)+' o';
-  else if(clean.length>1 && last==='へ') ro=romaji(stem)+' e';
-  else if(clean.length>1 && last==='は' && clean!=='はは') ro=romaji(stem)+' wa';
-  else ro=romaji(clean);
+  const g=glossOf(clean);
+  const ro = g ? g.ro : romajiTok(clean);
+  const wm = wordMeanMap()[clean];
+  const mean = meanText(g) || (wm ? L(wm) : '');
+  const mode = prefs.tapMode;
+  let html='';
+  if(mode!=='tr') html+=`<div class="tr-ro">${esc(ro)}</div>`;
+  if(mode!=='ro') html+= mean ? `<div class="${mode==='tr'?'tr-ro tr-only':'tr-mean'}">${esc(mean)}</div>` : (mode==='tr' ? `<div class="tr-ro">${esc(ro)}</div>` : '');
   const t=ensureWtip();
   document.querySelectorAll('.tw.sel').forEach(e=>e.classList.remove('sel')); span.classList.add('sel');
-  t.innerHTML=`<div class="tr-ro">${esc(ro)}</div>${(prefs.tapTrans && mean)?`<div class="tr-mean">${esc(L(mean))}</div>`:''}`;
+  t.innerHTML=html;
   t.hidden=false;
   const r=span.getBoundingClientRect(), tw=t.offsetWidth;
   let left=Math.max(tw/2+8, Math.min(r.left+r.width/2, window.innerWidth-tw/2-8));
@@ -3477,7 +4114,7 @@ function showWordTip(span){
 }
 document.addEventListener('click', e=>{ const w=e.target.closest('.tw'); if(w){ e.stopPropagation(); showWordTip(w); } else { hideWtip(); } });
 window.addEventListener('scroll', hideWtip, true);
-function applyTapTrans(){ document.querySelectorAll('.wt-tgl').forEach(b=>b.setAttribute('aria-pressed', prefs.tapTrans?'true':'false')); }
+function applyTapTrans(){ document.querySelectorAll('.tapmode [data-tm]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.tm===prefs.tapMode?'true':'false')); }
 
 /* ---------- frasi miste (hiragana + katakana) ---------- */
 const MIXED = [
@@ -3514,7 +4151,6 @@ $('mixedBack').onclick=()=>{ window.history.back(); };
 $('mixedPrev').onclick=()=>goMixed(mixI.i-1);
 $('mixedNext').onclick=()=>goMixed(mixI.i+1);
 $('mixedRevealBtn').onclick=()=>{ mixI.revealed=!mixI.revealed; renderMixed(); };
-$('mixedTransTgl').onclick=()=>{ prefs.tapTrans=!prefs.tapTrans; savePrefs(); applyTapTrans(); hideWtip(); };
 
 /* ---------- pronunce (yōon): parole a swipe + ripasso ---------- */
 function yoonPool(){ return ITEMS.filter(x=>(x.d==='w'||x.d==='g') && x.kana && (x.kana.includes('っ') || [...YOON_SET].some(c=>x.kana.includes(c)))); }
