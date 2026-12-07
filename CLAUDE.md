@@ -142,11 +142,14 @@ Content is authored as **raw template strings** parsed by `buildItems()`:
     enabled kana group.
   - Both have a **Hiragana/Katakana toggle** (`buildScriptSeg`/`drawScriptSeg` → shared pref
     `prefs.writeScript`) to do the exact same exercise with katakana. Build uses `BUILD_ITEMS` for
-    hiragana and a dedicated **`BUILD_ITEMS_K`** (katakana loanwords using only a/ka/sa/ta rows) for
+    hiragana and a dedicated **`BUILD_ITEMS_K`** (115 katakana loanwords covering every gojūon + dakuten row) for
     katakana; `writeSet()`/`drawPool()` filter by the active script's `kgroups[script]`. `KANA_RO`
     maps both scripts' chars → romaji (so h2r works for katakana too). Default enabled katakana
     groups (migrations `kkStartV1`+`kkExtV1`): **a/ka/sa/ta/na/ha/ma/ra/wa** (+wa row = wa/wo/n);
-    `BUILD_ITEMS_K` has no-ー loanwords playable with those rows.
+    Words appear only if all their chars are in the groups enabled in "Studia i simboli"
+    (`prefs.kgroups`), **except `WRITE_EXTRA` = ー / ッ / っ, which are always allowed** in
+    romaji→kana (not a selectable group). In kana→romaji, words with those chars are skipped (no
+    syllable of their own). A small ッ/っ in the answer adds ツ/つ as a trap tile (`SMALL_TRAP`).
 - **"Miscuglio"** (Kana hub, act `mix` → `startBuild(true)`): the same `#build` screen in a mixed
   mode (`build.mix`). Words come from **both** `BUILD_ITEMS` (hiragana) and `BUILD_ITEMS_K`
   (katakana), filtered by each script's enabled groups (`buildPoolFor(s)`, items tagged `sc`), and

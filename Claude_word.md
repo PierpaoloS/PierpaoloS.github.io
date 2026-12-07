@@ -213,6 +213,12 @@ Il repo ha cambiato natura più volte. In ordine:
   un'etichetta colorata che dice quale alfabeto usare; le tessere sotto sono sempre mischiate tra
   i due alfabeti (con i "gemelli" か↔カ come trappola). Funziona in entrambe le direzioni
   (romaji→kana e kana→romaji). Riusa lo schermo `#build` (`build.mix`); i18n IT/EN aggiunto.
+- *(da pushare)* (2026-12-07) — **Parole katakana da 28 a 115** per "Scrivi" e "Miscuglio": ora
+  coprono anche le righe Y e quelle con i puntini (G/Z/D/B/P), e includono parole con la lineetta
+  **ー** e la piccola **ッ** (コーヒー, チケット, ベッド…). ー e ッ/っ sono sempre ammesse (non sono un
+  gruppo); le parole restano filtrate dai gruppi scelti in "Studia i simboli". Se c'è ッ, tra le
+  tessere compare apposta anche la ツ grande come trappola. In kana→romaji le parole con ー/ッ
+  sono saltate. Traduzioni EN aggiunte.
 
 ---
 
