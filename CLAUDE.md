@@ -157,6 +157,11 @@ Content is authored as **raw template strings** parsed by `buildItems()`:
   shows a coloured **hiragana/katakana badge** (`.hb-script`); the Hiragana/Katakana toggle is
   hidden. In r2h the tile bank always mixes both scripts: the **twins** of the answer chars from
   the other script (`KANA_TWIN`, か↔カ) + random symbols of both. h2r works too (romaji tiles).
+- **Record (Scrivi / Miscuglio)**: `#buildRec` under the toggles shows **Serie** (words right in a
+  row, `build.streak`) and **🏆 Record** = best streak ever, saved in `prefs.buildRec`
+  `{h, k, mix}` — separate for Scrivi-hiragana, Scrivi-katakana and Miscuglio (both directions
+  share it). A wrong full answer or skipping with Avanti resets the streak; beating the record
+  shows a "Nuovo record!" toast once per session (`buildStreakHit()`, `renderBuildRec()`).
 - **"Leggere"** (`#reading`, home `openReading`): flip-card reading drill with an **Orari / Prezzi**
   segment and a format toggle (`readFmt`: Rōmaji / かな / 漢字 / Tutti). Emphasizes irregular
   readings (よじ/しちじ/くじ, さんびゃく/ろっぴゃく/はっぴゃく, せん/さんぜん/はっせん).

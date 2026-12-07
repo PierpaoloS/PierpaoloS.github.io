@@ -408,6 +408,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
 
 /* ---------- scrivi in hiragana ---------- */
 .hb-count{margin-left:auto;font-family:var(--display);font-weight:700;font-size:15px;color:var(--muted)}
+.hb-rec{display:flex;justify-content:center;gap:10px;margin:10px 0 0}
+.hb-rec span{background:var(--surface);box-shadow:var(--shadow);border-radius:999px;padding:6px 14px;font-family:var(--display);font-weight:700;font-size:14px;color:var(--muted)}
+.hb-rec b{color:var(--ink);font-size:16px;margin-left:4px}
+.hb-rec .rec b{color:#E0A100}
+.hb-rec.new .rec{background:#FFF3C4;color:#8a6500;animation:recpop .5s}
+@keyframes recpop{0%{transform:scale(1)}40%{transform:scale(1.15)}100%{transform:scale(1)}}
 .hb-prompt{display:flex;flex-direction:column;gap:3px;align-items:center;text-align:center;margin:8px 0 18px}
 .hb-ro{font-family:var(--display);font-size:30px;font-weight:600;color:var(--ink);letter-spacing:.5px}
 .hb-it{font-size:15px;font-weight:600;color:var(--muted)}
@@ -652,6 +658,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
     </div>
     <div class="seg" id="buildScriptSeg"><button data-ws="h">Hiragana</button><button data-ws="k">Katakana</button></div>
     <div class="seg" id="buildDirSeg"><button data-bd="r2h">Romaji → か</button><button data-bd="h2r">か → Romaji</button></div>
+    <div class="hb-rec" id="buildRec"></div>
     <p class="hello" id="buildHint">Leggi il romaji e tocca gli hiragana giusti, in ordine.
       <small>Solo parole con i simboli che hai già sbloccato. Tocca una casella piena per toglierla.</small></p>
     <div id="buildBox"></div>
@@ -1971,7 +1978,7 @@ Object.assign(TR, {
 "URL database Firebase":"Firebase database URL","Codice segreto (uguale sui due dispositivi)":"Secret code (same on both devices)","Sincronizza automaticamente":"Sync automatically","Carica dal cloud":"Load from cloud","Salva sul cloud":"Save to cloud",
 "Crea i tuoi gruppi e aggiungi le tue parole: entrano nello studio e nell'elenco insieme alle altre. Restano su questo dispositivo — usa":"Create your own groups and add your own words: they join the study and the list with the others. They stay on this device — use","nell'elenco per il backup.":"in the list for backup.","I miei gruppi":"My groups","+ Gruppo":"+ Group","+ Parola":"+ Word",
 "Le regole di grammatica delle lezioni, con esempi.":"The grammar rules from the lessons, with examples.","Leggi la regola, poi copri l'italiano e prova a tradurre gli esempi.":"Read the rule, then cover the translation and try to translate the examples.","Questo è il «bignami» grammaticale. Le parole e le frasi da esercitare sono nel mazzo GENKI (swipe).":"This is the grammar «cheat sheet». The words and sentences to practice are in the GENKI deck (swipe).",
-"Scrivi in hiragana":"Write in hiragana","Scrivi in katakana":"Write in katakana","Leggi il romaji e tocca i kana giusti, in ordine.":"Read the romaji and tap the right kana, in order.","Leggi la parola in kana e componi il romaji, in ordine.":"Read the word in kana and build the romaji, in order.","Solo parole coi simboli sbloccati. Tocca una casella piena per toglierla.":"Only words with unlocked symbols. Tap a filled slot to remove it.","Nessuna parola disponibile con i kana sbloccati finora.":"No words available with the kana unlocked so far.","Giusto!":"Correct!","Storie e fumetti":"Stories and comics","Scegli cosa leggere: le storie finite restano segnate con la spunta.":"Choose what to read: finished stories stay ticked.","Tutte":"All","Da leggere":"To read","Lette":"Read","Storie e fumetti usano le parole dei blocchi Parole e delle lezioni GENKI, con hiragana e katakana. Tocca una parola per vedere romaji o traduzione.":"Stories and comics use the words from the Words blocks and the GENKI lessons, with hiragana and katakana. Tap a word to see its romaji or translation.","Storia":"Story","Fumetto":"Comic","Tocca una parola:":"Tap a word:","Romaji":"Romaji","Traduzione":"Translation","Entrambi":"Both","Segna come letta":"Mark as read","Letta ✓":"Read ✓","Fumetti":"Comics","Storie lunghe · hiragana + katakana":"Long stories · hiragana + katakana","Storie brevi · solo hiragana":"Short stories · hiragana only","pagine":"pages","Pag.":"Page","Nessuna storia in questo elenco.":"No stories in this list.","Hiragana e katakana: storie lunghe, fumetti e lista delle letture":"Hiragana and katakana: long stories, comics and a reading list","pneumatico":"tyre","diamante":"diamond","yoga":"yoga","euro":"euro","barca a vela":"sailboat","maionese":"mayonnaise","Europa":"Europe","gomma da masticare":"chewing gum","gas":"gas","guida":"guide","golf":"golf","bicchiere (di vetro)":"(drinking) glass","pinguino":"penguin","hamburger":"hamburger","formaggio":"cheese","palestra":"gym","radio":"radio","arancia":"orange","dessert":"dessert","serie TV":"TV drama","panda":"panda","carta / tessera":"card","appuntamento (romantico)":"date","Germania":"Germany","palla":"ball","burro":"butter","bottone":"button","panchina":"bench","palazzo":"building","moto":"motorbike","spazzola":"brush","cassetta delle lettere":"postbox","rosa (colore)":"pink","piscina":"swimming pool","appartamento":"apartment","cucchiaio":"spoon","bicchiere":"cup","animale domestico":"pet","email":"email","gelato (in coppa)":"ice cream","ascensore":"elevator","fiammifero":"match","internet":"internet","tasca":"pocket","biscotto":"cookie","tazza":"cup (mug)","cravatta":"tie","bagno":"toilet","minimarket":"convenience store","verifica / test":"test","leone":"lion","koala":"koala","giraffa":"giraffe","Miscuglio":"Mix-up","Hiragana e katakana insieme: componi le parole":"Hiragana and katakana together: build the words","Leggi la parola (hiragana o katakana) e componi il romaji, in ordine.":"Read the word (hiragana or katakana) and build the romaji, in order.","Guarda l'etichetta: scrivi la parola in hiragana o in katakana. I simboli sotto sono mischiati.":"Check the label: write the word in hiragana or in katakana. The symbols below are mixed.","Non ancora — togli una tessera o premi Avanti":"Not yet — remove a tile or press Next","Pulisci":"Clear","Avanti":"Next",
+"Scrivi in hiragana":"Write in hiragana","Scrivi in katakana":"Write in katakana","Leggi il romaji e tocca i kana giusti, in ordine.":"Read the romaji and tap the right kana, in order.","Leggi la parola in kana e componi il romaji, in ordine.":"Read the word in kana and build the romaji, in order.","Solo parole coi simboli sbloccati. Tocca una casella piena per toglierla.":"Only words with unlocked symbols. Tap a filled slot to remove it.","Nessuna parola disponibile con i kana sbloccati finora.":"No words available with the kana unlocked so far.","Giusto!":"Correct!","Serie":"Streak","Record":"Record","Nuovo record!":"New record!","Storie e fumetti":"Stories and comics","Scegli cosa leggere: le storie finite restano segnate con la spunta.":"Choose what to read: finished stories stay ticked.","Tutte":"All","Da leggere":"To read","Lette":"Read","Storie e fumetti usano le parole dei blocchi Parole e delle lezioni GENKI, con hiragana e katakana. Tocca una parola per vedere romaji o traduzione.":"Stories and comics use the words from the Words blocks and the GENKI lessons, with hiragana and katakana. Tap a word to see its romaji or translation.","Storia":"Story","Fumetto":"Comic","Tocca una parola:":"Tap a word:","Romaji":"Romaji","Traduzione":"Translation","Entrambi":"Both","Segna come letta":"Mark as read","Letta ✓":"Read ✓","Fumetti":"Comics","Storie lunghe · hiragana + katakana":"Long stories · hiragana + katakana","Storie brevi · solo hiragana":"Short stories · hiragana only","pagine":"pages","Pag.":"Page","Nessuna storia in questo elenco.":"No stories in this list.","Hiragana e katakana: storie lunghe, fumetti e lista delle letture":"Hiragana and katakana: long stories, comics and a reading list","pneumatico":"tyre","diamante":"diamond","yoga":"yoga","euro":"euro","barca a vela":"sailboat","maionese":"mayonnaise","Europa":"Europe","gomma da masticare":"chewing gum","gas":"gas","guida":"guide","golf":"golf","bicchiere (di vetro)":"(drinking) glass","pinguino":"penguin","hamburger":"hamburger","formaggio":"cheese","palestra":"gym","radio":"radio","arancia":"orange","dessert":"dessert","serie TV":"TV drama","panda":"panda","carta / tessera":"card","appuntamento (romantico)":"date","Germania":"Germany","palla":"ball","burro":"butter","bottone":"button","panchina":"bench","palazzo":"building","moto":"motorbike","spazzola":"brush","cassetta delle lettere":"postbox","rosa (colore)":"pink","piscina":"swimming pool","appartamento":"apartment","cucchiaio":"spoon","bicchiere":"cup","animale domestico":"pet","email":"email","gelato (in coppa)":"ice cream","ascensore":"elevator","fiammifero":"match","internet":"internet","tasca":"pocket","biscotto":"cookie","tazza":"cup (mug)","cravatta":"tie","bagno":"toilet","minimarket":"convenience store","verifica / test":"test","leone":"lion","koala":"koala","giraffa":"giraffe","Miscuglio":"Mix-up","Hiragana e katakana insieme: componi le parole":"Hiragana and katakana together: build the words","Leggi la parola (hiragana o katakana) e componi il romaji, in ordine.":"Read the word (hiragana or katakana) and build the romaji, in order.","Guarda l'etichetta: scrivi la parola in hiragana o in katakana. I simboli sotto sono mischiati.":"Check the label: write the word in hiragana or in katakana. The symbols below are mixed.","Non ancora — togli una tessera o premi Avanti":"Not yet — remove a tile or press Next","Pulisci":"Clear","Avanti":"Next",
 "Esercizio di lettura e scrittura: imparare a riconoscere il suono (romaji) e comporlo con i simboli giusti. Man mano che sblocchi nuovi gruppi di hiragana, compaiono più parole.":"Reading and writing exercise: learn to recognize the sound (romaji) and build it with the right symbols. As you unlock new kana groups, more words appear.",
 "Disegna gli hiragana":"Draw hiragana","Disegna i katakana":"Draw katakana","Guarda il romaji e disegna l'hiragana col dito.":"Look at the romaji and draw the kana with your finger.","Poi gira la carta (o \"Mostra soluzione\") per vedere il simbolo giusto.":"Then flip the card (or \"Show answer\") to see the correct symbol.","disegna questo":"draw this","Nessuno controlla il disegno: è un esercizio libero di memoria. Gira la carta per confrontare col simbolo corretto.":"Nothing checks your drawing: it's a free memory exercise. Flip the card to compare with the correct symbol.","Mostra soluzione":"Show answer","Nascondi":"Hide",
 "Leggere":"Reading","Orari":"Times","Prezzi":"Prices","Leggi ad alta voce, poi gira la carta per controllare.":"Read aloud, then flip the card to check.","Guarda l'orario e dillo in giapponese, poi gira la carta.":"Look at the time and say it in Japanese, then flip the card.","Leggi il prezzo ad alta voce, poi gira la carta.":"Read the price aloud, then flip the card.","dillo in giapponese":"say it in Japanese","leggi il prezzo":"read the price","leggi":"read","Le letture irregolari (4時 yoji, 9時 kuji; 300 さんびゃく, 600 ろっぴゃく, 1000 せん…) sono quelle che fanno inciampare: ripetile finché diventano automatiche.":"Irregular readings (4時 yoji, 9時 kuji; 300 さんびゃく, 600 ろっぴゃく, 1000 せん…) are the ones that trip you up: repeat them until they become automatic.",
@@ -3115,7 +3122,23 @@ const KANA_RO = {}, KANA_TWIN = {};
 KANA_ROWS.forEach(r=>{ r.h.forEach((c,i)=>{ KANA_RO[c]=r.r[i]; }); r.k.forEach((c,i)=>{ KANA_RO[c]=r.r[i]; }); });
 KANA_ROWS.forEach(r=>{ if(r.yoon) return; r.h.forEach((c,i)=>{ const t=r.k[i]; if(c&&t){ KANA_TWIN[c]=t; KANA_TWIN[t]=c; } }); });
 KANA_TWIN['っ']='ッ'; KANA_TWIN['ッ']='っ';
-function startBuild(mix){ build={mix:!!mix,dir:(prefs.buildDir==='h2r'?'h2r':'r2h'),queue:mix?mixPool():shuffle(buildPool()),i:0,ok:0,done:0,item:null,picked:[],bank:[],units:[],checked:false,correct:false}; showBuild(); }
+function startBuild(mix){ build={mix:!!mix,dir:(prefs.buildDir==='h2r'?'h2r':'r2h'),queue:mix?mixPool():shuffle(buildPool()),i:0,ok:0,done:0,streak:0,newRec:false,item:null,picked:[],bank:[],units:[],checked:false,correct:false}; showBuild(); }
+/* record = la serie più lunga di parole giuste di fila, separata per hiragana / katakana / miscuglio */
+const recKey = () => build.mix ? 'mix' : (prefs.writeScript==='k' ? 'k' : 'h');
+function buildRecord(){ return ((prefs.buildRec||{})[recKey()])||0; }
+function renderBuildRec(){
+  const el=$('buildRec'); if(!el||!build) return;
+  el.classList.toggle('new', build.newRec);
+  el.innerHTML=`<span>${L('Serie')}<b>${build.streak}</b></span><span class="rec">🏆 ${L('Record')}<b>${buildRecord()}</b></span>`;
+}
+function buildStreakHit(ok){
+  if(!ok){ build.streak=0; return; }
+  build.streak++;
+  if(build.streak>buildRecord()){
+    prefs.buildRec=Object.assign({h:0,k:0,mix:0}, prefs.buildRec||{}); prefs.buildRec[recKey()]=build.streak; savePrefs();
+    if(!build.newRec && build.streak>1){ build.newRec=true; toast('Nuovo record!'); }
+  }
+}
 function buildHeader(){
   $('buildScriptSeg').hidden = build.mix;
   $('buildScriptSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.ws===prefs.writeScript));
@@ -3124,7 +3147,7 @@ function buildHeader(){
 }
 function showBuild(){
   buildHeader();
-  if(!build.queue.length){ $('buildBox').innerHTML=`<p class="note">${L('Nessuna parola disponibile con i kana sbloccati finora.')}</p>`; $('buildScore').textContent=''; return; }
+  if(!build.queue.length){ $('buildBox').innerHTML=`<p class="note">${L('Nessuna parola disponibile con i kana sbloccati finora.')}</p>`; $('buildScore').textContent=''; $('buildRec').innerHTML=''; return; }
   if(build.i>=build.queue.length){ build.i=0; build.queue=build.mix?mixPool():shuffle(build.queue); }
   const it=build.item=build.queue[build.i];
   build.picked=[]; build.checked=false; build.correct=false;
@@ -3174,6 +3197,7 @@ function renderBuild(){
     : `<div class="hb-prompt">${badge}<span class="hb-ro">${esc(it.ro)}</span>${it.it?`<span class="hb-it">${esc(L(it.it))}</span>`:''}</div>`;
   $('buildBox').innerHTML=`${prompt}<div class="hb-slots">${slots}</div>${banner}<div class="hb-bank">${bank}</div>`;
   $('buildScore').textContent=`${build.ok} / ${build.done}`;
+  renderBuildRec();
   const hint = build.mix
     ? (h2r ? L('Leggi la parola (hiragana o katakana) e componi il romaji, in ordine.') : L("Guarda l'etichetta: scrivi la parola in hiragana o in katakana. I simboli sotto sono mischiati."))
     : (h2r ? L('Leggi la parola in kana e componi il romaji, in ordine.') : L('Leggi il romaji e tocca i kana giusti, in ordine.'));
@@ -3189,6 +3213,7 @@ function pickTile(i){
     const picked=build.picked.map(bi=>build.bank[bi].ch);
     build.checked=true; build.correct = picked.every((u,idx)=>u===build.units[idx]);
     build.done++; if(build.correct) build.ok++;
+    buildStreakHit(build.correct);
   }
   renderBuild();
   if(build.checked && build.correct) setTimeout(()=>{ build.i++; showBuild(); },1000);
@@ -3203,7 +3228,7 @@ $('buildBox').addEventListener('click',e=>{
   const s=e.target.closest('[data-slot]'); if(s) unpickAt(+s.dataset.slot);
 });
 $('buildClear').onclick=()=>{ if(!build||!build.item) return; build.picked.forEach(bi=>build.bank[bi].used=false); build.picked=[]; build.checked=false; renderBuild(); };
-$('buildNext').onclick=()=>{ if(!build) return; build.i++; showBuild(); };
+$('buildNext').onclick=()=>{ if(!build) return; if(!(build.checked&&build.correct)) build.streak=0; build.i++; showBuild(); };
 $('buildBack').onclick=()=>{ window.history.back(); };
 $('buildDirSeg').addEventListener('click',e=>{ const b=e.target.closest('button[data-bd]'); if(!b) return; prefs.buildDir=b.dataset.bd; savePrefs(); startBuild(build&&build.mix); });
 $('buildScriptSeg').addEventListener('click',e=>{ const b=e.target.closest('button[data-ws]'); if(!b) return; prefs.writeScript=b.dataset.ws; savePrefs(); startBuild(); });

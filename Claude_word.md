@@ -230,6 +230,11 @@ Il repo ha cambiato natura più volte. In ordine:
   parole del vocabolario, verbi coniugati, aggettivi, です e particelle (verificato: tutte le 667
   parole di storie, fumetti e frasi miste hanno romaji e traduzione), e le frasi attaccate dopo 。
   ora si separano. Romaji delle storie nuove generato in automatico. IT/EN completi.
+- *(commit successivo, 2026-12-07, non ancora pushato)* — **Record in Scrivi e Miscuglio**: sotto
+  i selettori compaiono **Serie** (parole giuste di fila) e **🏆 Record** (la serie migliore di
+  sempre), separati per Scrivi hiragana / Scrivi katakana / Miscuglio, salvati in
+  `prefs.buildRec`. Una risposta sbagliata o "Avanti" senza risolvere azzerano la serie; quando
+  superi il record compare "Nuovo record!".
 
 ---
 
@@ -245,7 +250,8 @@ Il repo ha cambiato natura più volte. In ordine:
   stories, story, mixed, yoon, dict`.
 - **Feature principali attive:** studio a swipe (una mano, toggle R romaji), setup/filtri con
   gruppi e %, esercizi **Scrivi** (bidirezionale, hiragana + katakana a/ka/sa/ta/na/ha/ma/ra/wa),
-  **Miscuglio** (Scrivi con hiragana + katakana mischiati) e **Disegna**, **Leggere** (orari/prezzi), **Storie e fumetti** (lista con
+  **Miscuglio** (Scrivi con hiragana + katakana mischiati; Scrivi e Miscuglio hanno serie + record
+  separati) e **Disegna**, **Leggere** (orari/prezzi), **Storie e fumetti** (lista con
   lette/da leggere: 4 fumetti a pagine, 10 storie lunghe hira+kata, 28 storie brevi; tap-parola
   con romaji/traduzione/entrambi), **Frasi miste** (hira+kata), **Pronunce (yōon)** (parole a swipe + ripasso),
   **Dizionario** (con tastiera hiragana), **Ripasso GENKI** (Lezione 1 + 2 fino a p.63),
