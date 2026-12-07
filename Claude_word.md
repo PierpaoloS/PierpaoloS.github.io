@@ -230,7 +230,7 @@ Il repo ha cambiato natura più volte. In ordine:
   parole del vocabolario, verbi coniugati, aggettivi, です e particelle (verificato: tutte le 667
   parole di storie, fumetti e frasi miste hanno romaji e traduzione), e le frasi attaccate dopo 。
   ora si separano. Romaji delle storie nuove generato in automatico. IT/EN completi.
-- *(commit successivo, 2026-12-07, non ancora pushato)* — **Record in Scrivi e Miscuglio**: sotto
+- `04e3c53` (2026-12-07, pushato) — **Record in Scrivi e Miscuglio**: sotto
   i selettori compaiono **Serie** (parole giuste di fila) e **🏆 Record** (la serie migliore di
   sempre), separati per Scrivi hiragana / Scrivi katakana / Miscuglio, salvati in
   `prefs.buildRec`. Una risposta sbagliata o "Avanti" senza risolvere azzerano la serie; quando
@@ -240,7 +240,7 @@ Il repo ha cambiato natura più volte. In ordine:
 
 ## 6. Stato attuale (aggiornato 2026-12-07)
 
-- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `e237319`).
+- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `04e3c53`).
 - **Root del dominio:** portfolio CV "Serrano Pierpaolo" (statico Bootstrap).
 - **`/kotoba/`:** Kotoba Swipe, PWA monofile. Mazzi: **Parole** (`w`), **Kana** (`kk` → hiragana+
   katakana a gruppi, **solo gojūon+dakuten = 71+71**, yōon spostati fuori), **GENKI** (`g`, ~173
