@@ -48,7 +48,7 @@ in locale e si aspetta il **"Pusha"** esplicito prima di `git push origin main`.
 ## 2. Dove vive ogni cosa
 
 - **Nel repo:** `index.html` + `css/ js/ img/ fonts/ html/ vendor/` (portfolio) e la cartella
-  **`kotoba/`** (`index.html` monofile ~2860 righe + `manifest.webmanifest` + icone).
+  **`kotoba/`** (`index.html` monofile ~3450 righe + `manifest.webmanifest` + icone).
   `.nojekyll` e `.well-known/assetlinks.json` stanno nella root del dominio (servono alla TWA).
 - **Fuori dal repo** (NON arrivano con un `git clone`, vanno copiati a mano — vedi `CLAUDE.md` §8):
   - `D:\Kotoba-APK` — progetto TWA Bubblewrap dell'**APK Android** + keystore + password.
@@ -205,10 +205,13 @@ Il repo ha cambiato natura più volte. In ordine:
   / sokuon)**: `yoonPool()` ora include anche le parole con っ (pool 59→72, 18 con doppia), titolo
   sezione → "Pronunce", nuova card esplicativa del っ (raddoppia la consonante: がっこう=gak-kō) +
   chart yōon invariata. i18n aggiornato.
+- *(questo commit)* (2026-12-07) — **Allineata la documentazione**: in `CLAUDE.md` e qui il file
+  `kotoba/index.html` è ora indicato come ~3450 righe (non più ~2860) e la §11 di `CLAUDE.md` parla
+  delle 28 storie tradotte (non più 20). Nessuna modifica all'app.
 
 ---
 
-## 6. Stato attuale (aggiornato 2026-12-02)
+## 6. Stato attuale (aggiornato 2026-12-07)
 
 - **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta `ed55106`).
 - **Root del dominio:** portfolio CV "Serrano Pierpaolo" (statico Bootstrap).

@@ -50,7 +50,7 @@ serves them directly. `.nojekyll` is present so Pages serves files as-is.
 
 ## 3. The Kotoba app — architecture
 
-**Everything is in one file: [`kotoba/index.html`](kotoba/index.html)** (~2860 lines): inline
+**Everything is in one file: [`kotoba/index.html`](kotoba/index.html)** (~3450 lines): inline
 `<style>` + inline `<script>`, plain DOM, no dependencies. Plus `manifest.webmanifest`,
 `icon-192.png`, `icon-512.png`, `icon.svg` in the same folder.
 
@@ -264,7 +264,7 @@ versionCode/versionName for a release. (If you re-clone the APK project, re-read
 The app has a full **IT/EN language toggle** (`langBtn` next to the theme button; pref `prefs.lang`).
 Architecture — one mechanism, keyed by the **exact Italian string**:
 - **`TR`** = one big map built via several `Object.assign(TR, {…})` calls (Italian → English): UI
-  strings, all ~588 word/GENKI **meanings**, block/chapter/theme/group names, prices, the 20 story
+  strings, all ~588 word/GENKI **meanings**, block/chapter/theme/group names, prices, all 28 story
   titles+translations, and the grammar (ripasso) notes/means/examples.
 - **`L(s)`** = `prefs.lang==='en' && TR[s]!=null ? TR[s] : s` (falls back to the Italian). Used
   everywhere a user-visible Italian string is emitted dynamically, e.g. card meanings `L(x.it)`,
