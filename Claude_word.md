@@ -205,7 +205,7 @@ Il repo ha cambiato natura più volte. In ordine:
   / sokuon)**: `yoonPool()` ora include anche le parole con っ (pool 59→72, 18 con doppia), titolo
   sezione → "Pronunce", nuova card esplicativa del っ (raddoppia la consonante: がっこう=gak-kō) +
   chart yōon invariata. i18n aggiornato.
-- *(questo commit)* (2026-12-07) — **Allineata la documentazione**: in `CLAUDE.md` e qui il file
+- `17c09af` (2026-12-07, pushato) — **Allineata la documentazione**: in `CLAUDE.md` e qui il file
   `kotoba/index.html` è ora indicato come ~3450 righe (non più ~2860) e la §11 di `CLAUDE.md` parla
   delle 28 storie tradotte (non più 20). Nessuna modifica all'app.
 
