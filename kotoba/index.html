@@ -391,6 +391,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
 .hb-jp{font-family:var(--jp);font-size:34px;font-weight:700;color:var(--ink);display:block}
 .hb-slot.hb-slot-ro{width:auto;min-width:50px;padding:0 8px;font-family:var(--display);font-size:19px}
 .hb-tile.hb-tile-ro{font-family:var(--display);font-size:19px;min-width:52px}
+.hb-script{display:inline-block;margin-bottom:8px;padding:5px 14px;border-radius:999px;font-family:var(--display);font-size:15px;font-weight:700;letter-spacing:.3px;color:#fff}
+.hb-script.s-h{background:#2B9FDA}
+.hb-script.s-k{background:#FF6F9F}
 .ro-tgl{font-family:var(--display);font-weight:800;font-size:15px}
 .ro-tgl[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
 #study.hide-ro .w-ro{display:none}
@@ -1930,7 +1933,7 @@ Object.assign(TR, {
 "URL database Firebase":"Firebase database URL","Codice segreto (uguale sui due dispositivi)":"Secret code (same on both devices)","Sincronizza automaticamente":"Sync automatically","Carica dal cloud":"Load from cloud","Salva sul cloud":"Save to cloud",
 "Crea i tuoi gruppi e aggiungi le tue parole: entrano nello studio e nell'elenco insieme alle altre. Restano su questo dispositivo — usa":"Create your own groups and add your own words: they join the study and the list with the others. They stay on this device — use","nell'elenco per il backup.":"in the list for backup.","I miei gruppi":"My groups","+ Gruppo":"+ Group","+ Parola":"+ Word",
 "Le regole di grammatica delle lezioni, con esempi.":"The grammar rules from the lessons, with examples.","Leggi la regola, poi copri l'italiano e prova a tradurre gli esempi.":"Read the rule, then cover the translation and try to translate the examples.","Questo è il «bignami» grammaticale. Le parole e le frasi da esercitare sono nel mazzo GENKI (swipe).":"This is the grammar «cheat sheet». The words and sentences to practice are in the GENKI deck (swipe).",
-"Scrivi in hiragana":"Write in hiragana","Scrivi in katakana":"Write in katakana","Leggi il romaji e tocca i kana giusti, in ordine.":"Read the romaji and tap the right kana, in order.","Leggi la parola in kana e componi il romaji, in ordine.":"Read the word in kana and build the romaji, in order.","Solo parole coi simboli sbloccati. Tocca una casella piena per toglierla.":"Only words with unlocked symbols. Tap a filled slot to remove it.","Nessuna parola disponibile con i kana sbloccati finora.":"No words available with the kana unlocked so far.","Giusto!":"Correct!","Non ancora — togli una tessera o premi Avanti":"Not yet — remove a tile or press Next","Pulisci":"Clear","Avanti":"Next",
+"Scrivi in hiragana":"Write in hiragana","Scrivi in katakana":"Write in katakana","Leggi il romaji e tocca i kana giusti, in ordine.":"Read the romaji and tap the right kana, in order.","Leggi la parola in kana e componi il romaji, in ordine.":"Read the word in kana and build the romaji, in order.","Solo parole coi simboli sbloccati. Tocca una casella piena per toglierla.":"Only words with unlocked symbols. Tap a filled slot to remove it.","Nessuna parola disponibile con i kana sbloccati finora.":"No words available with the kana unlocked so far.","Giusto!":"Correct!","Miscuglio":"Mix-up","Hiragana e katakana insieme: componi le parole":"Hiragana and katakana together: build the words","Leggi la parola (hiragana o katakana) e componi il romaji, in ordine.":"Read the word (hiragana or katakana) and build the romaji, in order.","Guarda l'etichetta: scrivi la parola in hiragana o in katakana. I simboli sotto sono mischiati.":"Check the label: write the word in hiragana or in katakana. The symbols below are mixed.","Non ancora — togli una tessera o premi Avanti":"Not yet — remove a tile or press Next","Pulisci":"Clear","Avanti":"Next",
 "Esercizio di lettura e scrittura: imparare a riconoscere il suono (romaji) e comporlo con i simboli giusti. Man mano che sblocchi nuovi gruppi di hiragana, compaiono più parole.":"Reading and writing exercise: learn to recognize the sound (romaji) and build it with the right symbols. As you unlock new kana groups, more words appear.",
 "Disegna gli hiragana":"Draw hiragana","Disegna i katakana":"Draw katakana","Guarda il romaji e disegna l'hiragana col dito.":"Look at the romaji and draw the kana with your finger.","Poi gira la carta (o \"Mostra soluzione\") per vedere il simbolo giusto.":"Then flip the card (or \"Show answer\") to see the correct symbol.","disegna questo":"draw this","Nessuno controlla il disegno: è un esercizio libero di memoria. Gira la carta per confrontare col simbolo corretto.":"Nothing checks your drawing: it's a free memory exercise. Flip the card to compare with the correct symbol.","Mostra soluzione":"Show answer","Nascondi":"Hide",
 "Leggere":"Reading","Orari":"Times","Prezzi":"Prices","Leggi ad alta voce, poi gira la carta per controllare.":"Read aloud, then flip the card to check.","Guarda l'orario e dillo in giapponese, poi gira la carta.":"Look at the time and say it in Japanese, then flip the card.","Leggi il prezzo ad alta voce, poi gira la carta.":"Read the price aloud, then flip the card.","dillo in giapponese":"say it in Japanese","leggi il prezzo":"read the price","leggi":"read","Le letture irregolari (4時 yoji, 9時 kuji; 300 さんびゃく, 600 ろっぴゃく, 1000 せん…) sono quelle che fanno inciampare: ripetile finché diventano automatiche.":"Irregular readings (4時 yoji, 9時 kuji; 300 さんびゃく, 600 ろっぴゃく, 1000 せん…) are the ones that trip you up: repeat them until they become automatic.",
@@ -2159,6 +2162,7 @@ const SECTIONS = {
   kana:{ title:'Kana', tint:'t-kana', sub:'Hiragana e katakana: simboli, scrittura e pronunce.', items:[
     {b:'Studia i simboli', s:'Hiragana e katakana, swipe', act:'study'},
     {b:'Scrivi i kana', s:'Hiragana o katakana: componi dal romaji', act:'build'},
+    {b:'Miscuglio', s:'Hiragana e katakana insieme: componi le parole', act:'mix'},
     {b:'Disegna i kana', s:'Hiragana o katakana: scrivi col dito', act:'draw'},
     {b:'Pronunce', s:'yōon きゃ・しゃ e doppie っ: parole e ripasso', act:'yoon'},
   ]},
@@ -2186,6 +2190,7 @@ function hubAction(act){
     case 'cards': renderCards(); show('cards'); break;
     case 'list': renderList(); show('list'); break;
     case 'build': startBuild(); show('build'); break;
+    case 'mix': startBuild(true); show('build'); break;
     case 'draw': show('draw'); startDraw(); break;
     case 'yoon': show('yoon'); renderYoonChart(); break;
     case 'ripasso': renderRipasso(); show('ripasso'); break;
@@ -2965,30 +2970,55 @@ const BUILD_ITEMS_K = [
   {jp:'マウス',ro:'mausu',it:'mouse'},
 ];
 let build=null;
-const writeSet = () => new Set(ITEMS.filter(x=>x.d===prefs.writeScript && (prefs.kgroups[prefs.writeScript]||[]).includes(x.grp)).map(x=>x.jp));
-const buildPool = () => { const K=writeSet(); const list=(prefs.writeScript==='k'?BUILD_ITEMS_K:BUILD_ITEMS); return list.filter(it=>[...it.jp].every(c=>c===' '||K.has(c))); };
-const KANA_RO = {};
+const writeSet = (s=prefs.writeScript) => new Set(ITEMS.filter(x=>x.d===s && (prefs.kgroups[s]||[]).includes(x.grp)).map(x=>x.jp));
+const roSet = s => ITEMS.filter(x=>x.d===s && (prefs.kgroups[s]||[]).includes(x.grp)).map(x=>x.ro);
+const buildPoolFor = s => { const K=writeSet(s); return (s==='k'?BUILD_ITEMS_K:BUILD_ITEMS).filter(it=>[...it.jp].every(c=>c===' '||K.has(c))).map(it=>({...it,sc:s})); };
+const buildPool = () => buildPoolFor(prefs.writeScript);
+/* Miscuglio: parole hiragana e katakana alternate a caso (la lista piu' corta si ricicla, cosi' i katakana non finiscono subito) */
+const mixPool = () => {
+  const h=shuffle(buildPoolFor('h')), k=shuffle(buildPoolFor('k')), out=[];
+  if(!h.length||!k.length) return h.concat(k);
+  for(let i=0;i<Math.max(h.length,k.length);i++){ const a=h[i%h.length], b=k[i%k.length]; if(Math.random()<.5) out.push(a,b); else out.push(b,a); }
+  return out;
+};
+const KANA_RO = {}, KANA_TWIN = {};
 KANA_ROWS.forEach(r=>{ r.h.forEach((c,i)=>{ KANA_RO[c]=r.r[i]; }); r.k.forEach((c,i)=>{ KANA_RO[c]=r.r[i]; }); });
-function startBuild(){ build={dir:(prefs.buildDir==='h2r'?'h2r':'r2h'),queue:shuffle(buildPool()),i:0,ok:0,done:0,item:null,picked:[],bank:[],units:[],checked:false,correct:false}; showBuild(); }
-function showBuild(){
+KANA_ROWS.forEach(r=>{ if(r.yoon) return; r.h.forEach((c,i)=>{ const t=r.k[i]; if(c&&t){ KANA_TWIN[c]=t; KANA_TWIN[t]=c; } }); });
+function startBuild(mix){ build={mix:!!mix,dir:(prefs.buildDir==='h2r'?'h2r':'r2h'),queue:mix?mixPool():shuffle(buildPool()),i:0,ok:0,done:0,item:null,picked:[],bank:[],units:[],checked:false,correct:false}; showBuild(); }
+function buildHeader(){
+  $('buildScriptSeg').hidden = build.mix;
   $('buildScriptSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.ws===prefs.writeScript));
-  $('buildTitle').textContent = prefs.writeScript==='k'?L('Scrivi in katakana'):L('Scrivi in hiragana');
+  $('buildDirSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.bd===build.dir));
+  $('buildTitle').textContent = build.mix ? L('Miscuglio') : prefs.writeScript==='k'?L('Scrivi in katakana'):L('Scrivi in hiragana');
+}
+function showBuild(){
+  buildHeader();
   if(!build.queue.length){ $('buildBox').innerHTML=`<p class="note">${L('Nessuna parola disponibile con i kana sbloccati finora.')}</p>`; $('buildScore').textContent=''; return; }
-  if(build.i>=build.queue.length){ build.i=0; build.queue=shuffle(build.queue); }
+  if(build.i>=build.queue.length){ build.i=0; build.queue=build.mix?mixPool():shuffle(build.queue); }
   const it=build.item=build.queue[build.i];
   build.picked=[]; build.checked=false; build.correct=false;
   const chars=[...it.jp].filter(c=>c!==' ');
   let ans, disPool;
+  const sc = it.sc||prefs.writeScript;
   if(build.dir==='h2r'){
     ans = chars.map(c=>KANA_RO[c]||romaji(c)||c);
-    disPool = [...new Set(ITEMS.filter(x=>x.d===prefs.writeScript && (prefs.kgroups[prefs.writeScript]||[]).includes(x.grp)).map(x=>x.ro))];
+    disPool = [...new Set(build.mix ? roSet('h').concat(roSet('k')) : roSet(sc))];
   } else {
     ans = chars;
-    disPool = [...writeSet()];
+    disPool = [...writeSet(sc)];
   }
   build.units = ans;
-  const need=Math.max(2,Math.min(4,8-ans.length)), dis=[]; let g=0;
-  while(dis.length<need && g++<300){ const c=disPool[Math.floor(Math.random()*disPool.length)]; if(c && !ans.includes(c) && !dis.includes(c)) dis.push(c); }
+  const dis=[]; let g=0;
+  if(build.mix && build.dir==='r2h'){
+    /* tessere mischiate: i "gemelli" dell'altro alfabeto (ka hiragana <-> ka katakana) + simboli a caso di entrambi */
+    const need=Math.max(3,Math.min(6,10-ans.length));
+    const oth=[...writeSet(sc==='h'?'k':'h')];
+    shuffle(ans.map(c=>KANA_TWIN[c]).filter(Boolean)).forEach(c=>{ if(dis.length<Math.ceil(need/2) && !ans.includes(c) && !dis.includes(c)) dis.push(c); });
+    while(dis.length<need && g++<300){ const P=(dis.length%2?disPool:oth); const src=P.length?P:disPool; const c=src[Math.floor(Math.random()*src.length)]; if(c && !ans.includes(c) && !dis.includes(c)) dis.push(c); }
+  } else {
+    const need=Math.max(2,Math.min(4,8-ans.length));
+    while(dis.length<need && g++<300){ const c=disPool[Math.floor(Math.random()*disPool.length)]; if(c && !ans.includes(c) && !dis.includes(c)) dis.push(c); }
+  }
   build.bank=shuffle(ans.concat(dis)).map(ch=>({ch,used:false}));
   renderBuild();
 }
@@ -3005,15 +3035,18 @@ function renderBuild(){
   if(build.checked) banner=build.correct
     ? `<div class="hb-result ok">${L('Giusto!')} ${esc(it.jp)} = ${esc(it.ro)}${it.it?' · '+esc(L(it.it)):''}</div>`
     : `<div class="hb-result bad">${L('Non ancora — togli una tessera o premi Avanti')}</div>`;
+  const sc = it.sc||prefs.writeScript;
+  const badge = build.mix ? `<span class="hb-script s-${sc}">${sc==='k'?'katakana':'hiragana'}</span>` : '';
   const prompt = h2r
-    ? `<div class="hb-prompt"><span class="hb-jp">${esc(it.jp)}</span>${it.it?`<span class="hb-it">${esc(L(it.it))}</span>`:''}</div>`
-    : `<div class="hb-prompt"><span class="hb-ro">${esc(it.ro)}</span>${it.it?`<span class="hb-it">${esc(L(it.it))}</span>`:''}</div>`;
+    ? `<div class="hb-prompt">${badge}<span class="hb-jp">${esc(it.jp)}</span>${it.it?`<span class="hb-it">${esc(L(it.it))}</span>`:''}</div>`
+    : `<div class="hb-prompt">${badge}<span class="hb-ro">${esc(it.ro)}</span>${it.it?`<span class="hb-it">${esc(L(it.it))}</span>`:''}</div>`;
   $('buildBox').innerHTML=`${prompt}<div class="hb-slots">${slots}</div>${banner}<div class="hb-bank">${bank}</div>`;
   $('buildScore').textContent=`${build.ok} / ${build.done}`;
-  $('buildHint').innerHTML = (h2r ? L('Leggi la parola in kana e componi il romaji, in ordine.') : L('Leggi il romaji e tocca i kana giusti, in ordine.')) + ` <small>${L('Solo parole coi simboli sbloccati. Tocca una casella piena per toglierla.')}</small>`;
-  $('buildDirSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.bd===build.dir));
-  $('buildScriptSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.ws===prefs.writeScript));
-  $('buildTitle').textContent = prefs.writeScript==='k'?L('Scrivi in katakana'):L('Scrivi in hiragana');
+  const hint = build.mix
+    ? (h2r ? L('Leggi la parola (hiragana o katakana) e componi il romaji, in ordine.') : L("Guarda l'etichetta: scrivi la parola in hiragana o in katakana. I simboli sotto sono mischiati."))
+    : (h2r ? L('Leggi la parola in kana e componi il romaji, in ordine.') : L('Leggi il romaji e tocca i kana giusti, in ordine.'));
+  $('buildHint').innerHTML = hint + ` <small>${L('Solo parole coi simboli sbloccati. Tocca una casella piena per toglierla.')}</small>`;
+  buildHeader();
 }
 function pickTile(i){
   if(!build || (build.checked && build.correct)) return;
@@ -3040,7 +3073,7 @@ $('buildBox').addEventListener('click',e=>{
 $('buildClear').onclick=()=>{ if(!build||!build.item) return; build.picked.forEach(bi=>build.bank[bi].used=false); build.picked=[]; build.checked=false; renderBuild(); };
 $('buildNext').onclick=()=>{ if(!build) return; build.i++; showBuild(); };
 $('buildBack').onclick=()=>{ window.history.back(); };
-$('buildDirSeg').addEventListener('click',e=>{ const b=e.target.closest('button[data-bd]'); if(!b) return; prefs.buildDir=b.dataset.bd; savePrefs(); startBuild(); });
+$('buildDirSeg').addEventListener('click',e=>{ const b=e.target.closest('button[data-bd]'); if(!b) return; prefs.buildDir=b.dataset.bd; savePrefs(); startBuild(build&&build.mix); });
 $('buildScriptSeg').addEventListener('click',e=>{ const b=e.target.closest('button[data-ws]'); if(!b) return; prefs.writeScript=b.dataset.ws; savePrefs(); startBuild(); });
 
 /* ---------- disegna gli hiragana (scrivi col dito, gira la carta) ---------- */

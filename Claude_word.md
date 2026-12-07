@@ -208,12 +208,17 @@ Il repo ha cambiato natura più volte. In ordine:
 - `17c09af` (2026-12-07, pushato) — **Allineata la documentazione**: in `CLAUDE.md` e qui il file
   `kotoba/index.html` è ora indicato come ~3450 righe (non più ~2860) e la §11 di `CLAUDE.md` parla
   delle 28 storie tradotte (non più 20). Nessuna modifica all'app.
+- *(da pushare)* (2026-12-07) — **Nuovo esercizio "Miscuglio"** nell'hub Kana: come "Scrivi i
+  kana" ma con parole sia in hiragana sia in katakana (alternate a caso). Ogni parola ha
+  un'etichetta colorata che dice quale alfabeto usare; le tessere sotto sono sempre mischiate tra
+  i due alfabeti (con i "gemelli" か↔カ come trappola). Funziona in entrambe le direzioni
+  (romaji→kana e kana→romaji). Riusa lo schermo `#build` (`build.mix`); i18n IT/EN aggiunto.
 
 ---
 
 ## 6. Stato attuale (aggiornato 2026-12-07)
 
-- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta `ed55106`).
+- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `354952d`).
 - **Root del dominio:** portfolio CV "Serrano Pierpaolo" (statico Bootstrap).
 - **`/kotoba/`:** Kotoba Swipe, PWA monofile. Mazzi: **Parole** (`w`), **Kana** (`kk` → hiragana+
   katakana a gruppi, **solo gojūon+dakuten = 71+71**, yōon spostati fuori), **GENKI** (`g`, ~173
@@ -222,8 +227,8 @@ Il repo ha cambiato natura più volte. In ordine:
 - **Sezioni/schermi:** `home, hub, setup, study, done, list, cards, ripasso, build, draw, reading,
   stories, mixed, yoon, dict`.
 - **Feature principali attive:** studio a swipe (una mano, toggle R romaji), setup/filtri con
-  gruppi e %, esercizi **Scrivi** (bidirezionale, hiragana + katakana a/ka/sa/ta/na/ha/ma/ra/wa) e
-  **Disegna**, **Leggere** (orari/prezzi), **Storie in hiragana** (28, con tap-parola per
+  gruppi e %, esercizi **Scrivi** (bidirezionale, hiragana + katakana a/ka/sa/ta/na/ha/ma/ra/wa),
+  **Miscuglio** (Scrivi con hiragana + katakana mischiati) e **Disegna**, **Leggere** (orari/prezzi), **Storie in hiragana** (28, con tap-parola per
   romaji/traduzione), **Frasi miste** (hira+kata), **Pronunce (yōon)** (parole a swipe + ripasso),
   **Dizionario** (con tastiera hiragana), **Ripasso GENKI** (Lezione 1 + 2 fino a p.63),
   **Le mie parole**, Export/Import JSON, **toggle lingua IT/EN** completo, tema chiaro/scuro,

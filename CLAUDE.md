@@ -147,6 +147,13 @@ Content is authored as **raw template strings** parsed by `buildItems()`:
     maps both scripts' chars → romaji (so h2r works for katakana too). Default enabled katakana
     groups (migrations `kkStartV1`+`kkExtV1`): **a/ka/sa/ta/na/ha/ma/ra/wa** (+wa row = wa/wo/n);
     `BUILD_ITEMS_K` has no-ー loanwords playable with those rows.
+- **"Miscuglio"** (Kana hub, act `mix` → `startBuild(true)`): the same `#build` screen in a mixed
+  mode (`build.mix`). Words come from **both** `BUILD_ITEMS` (hiragana) and `BUILD_ITEMS_K`
+  (katakana), filtered by each script's enabled groups (`buildPoolFor(s)`, items tagged `sc`), and
+  interleaved by `mixPool()` (the shorter list is recycled so katakana don't run out). Each word
+  shows a coloured **hiragana/katakana badge** (`.hb-script`); the Hiragana/Katakana toggle is
+  hidden. In r2h the tile bank always mixes both scripts: the **twins** of the answer chars from
+  the other script (`KANA_TWIN`, か↔カ) + random symbols of both. h2r works too (romaji tiles).
 - **"Leggere"** (`#reading`, home `openReading`): flip-card reading drill with an **Orari / Prezzi**
   segment and a format toggle (`readFmt`: Rōmaji / かな / 漢字 / Tutti). Emphasizes irregular
   readings (よじ/しちじ/くじ, さんびゃく/ろっぴゃく/はっぴゃく, せん/さんぜん/はっせん).
