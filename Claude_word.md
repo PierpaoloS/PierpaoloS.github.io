@@ -246,6 +246,12 @@ Il repo ha cambiato natura più volte. In ordine:
   forma **"senza forma"** = solo scritta/disegno scontornati col bordo bianco (bordo 0 = nessun contorno);
   pulsanti a pillola, pannelli editor/pagamento **scuri** come la barra; tolti i pulsanti −/+ (zoom solo
   con rotella o due dita).
+- *(questo commit)* (2026-12-11) — **Sticker Wall, nuovo flusso "Aggiungi sticker"**: niente più finestra
+  editor separata né finestra di pagamento. Si preme **＋ Aggiungi sticker**, si tocca una casella libera, la vista
+  fa zoom sulla casella e si apre il **pannello di creazione** (di lato su PC, in basso sul telefono) a schede
+  Forma / Disegno / Testo / Usura / Posa. Lo sticker si disegna **direttamente sul muro** (anteprima dal vivo con
+  riflesso lucido/olografico), cambiando formato il disegno resta e la posizione si adatta alla casella scelta
+  (i formati che non ci stanno sono sbiaditi). **Paga** (simulato) conferma il posto e attacca lo sticker.
 
 ---
 
@@ -253,7 +259,7 @@ Il repo ha cambiato natura più volte. In ordine:
 
 - **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `e7fd0b7`).
 - **Root del dominio:** portfolio CV "Serrano Pierpaolo" (statico Bootstrap).
-- **`/sticker/`:** prototipo "Sticker Wall" dell'owner, pagina indipendente, adattata al telefono: formati fino a 3×3, rotazione/grandezza nella casella, scritte scontornate, pannelli scuri.
+- **`/sticker/`:** prototipo "Sticker Wall" dell'owner, pagina indipendente, adattata al telefono: formati fino a 3×3, scritte scontornate, pannelli scuri; flusso Aggiungi sticker → casella → creazione sul muro col pannello a schede → Paga.
 - **`/kotoba/`:** Kotoba Swipe, PWA monofile. Mazzi: **Parole** (`w`), **Kana** (`kk` → hiragana+
   katakana a gruppi, **solo gojūon+dakuten = 71+71**, yōon spostati fuori), **GENKI** (`g`, ~173
   card: Lezione 1, Uso comune, Lezione 2 fino a p.63/64, Numeri e saluti).

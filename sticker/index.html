@@ -233,34 +233,75 @@
   .fmt .cells span { width: 7px; height: 7px; border-radius: 1.5px; background: currentColor; opacity: .75; }
   .fmt small { font-size: 10px; font-weight: 700; }
 
-  /* editor */
-  #editor .panel {
-    display: flex; gap: 20px; padding: 18px;
-    max-width: calc(100vw - 20px); max-height: calc(100vh - 20px); overflow: auto;
+  /* ---------- studio: si crea lo sticker direttamente sul muro ---------- */
+  #studio {
+    position: fixed; z-index: 30; display: none; flex-direction: column;
+    top: 16px; right: 16px; bottom: 16px; width: 360px;
+    border-radius: 26px; overflow: hidden;
+    transform: translateX(calc(100% + 40px)); opacity: .4;
+    transition: transform .5s cubic-bezier(.2, .9, .25, 1), opacity .35s;
   }
-  .ed-left { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
-  .ed-canvas-wrap {
-    border-radius: 12px; border: 1.5px solid var(--ui-line); align-self: center;
-    background: conic-gradient(#dcdce2 25%, #f4f4f7 0 50%, #dcdce2 0 75%, #f4f4f7 0) 0 0 / 20px 20px;
+  #studio.open { display: flex; }
+  #studio.in { transform: none; opacity: 1; }
+  .st-head { display: flex; align-items: center; gap: 8px; padding: 16px 16px 12px; }
+  .st-head .title { margin-right: auto; font-size: 19px; }
+  .st-head .title small { display: block; margin-top: 4px; font: 500 12px system-ui, sans-serif; color: var(--ui-muted); }
+  .icon-btn {
+    width: 38px; height: 38px; border-radius: 50%; border: 0; cursor: pointer; flex: none;
+    background: rgba(255,255,255,.08); color: #e6e6ea; font: 600 17px/1 system-ui, sans-serif;
+    display: grid; place-items: center; transition: background .15s, transform .1s;
   }
-  #edCanvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: none; }
-  .ed-side { width: 270px; display: flex; flex-direction: column; gap: 6px; }
-  .title { font: 800 17px/1.2 system-ui, sans-serif; }
-  .title b { color: var(--fuchsia); }
-  .hint { font: 500 11.5px/1.35 system-ui, sans-serif; color: var(--ui-muted); }
-  .size-row { display: flex; align-items: center; gap: 10px; font: 600 13px system-ui, sans-serif; }
-  .size-row input { flex: 1; }
-  .size-row output { min-width: 26px; text-align: right; color: var(--ui-muted); font-variant-numeric: tabular-nums; }
-  .ed-foot { display: flex; align-items: center; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--ui-line); }
-  .ed-foot .price { margin-right: auto; font: 800 18px system-ui, sans-serif; white-space: nowrap; }
-  .ed-foot .price small { display: block; font: 500 11px system-ui, sans-serif; color: var(--ui-muted); }
+  .icon-btn:hover { background: rgba(255,255,255,.16); }
+  .icon-btn:active { transform: scale(.92); }
+  .st-tabs { display: flex; gap: 4px; padding: 0 10px 10px; overflow-x: auto; scrollbar-width: none; }
+  .st-tabs::-webkit-scrollbar { display: none; }
+  .st-tabs button {
+    flex: 1 0 auto; min-width: 58px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+    padding: 9px 6px 8px; border: 0; border-radius: 16px; cursor: pointer;
+    background: transparent; color: var(--ui-muted); font: 600 11.5px system-ui, sans-serif;
+    transition: background .15s, color .15s;
+  }
+  .st-tabs button i { font-style: normal; font-size: 18px; line-height: 1; height: 18px; }
+  .st-tabs button:hover { color: #e6e6ea; background: rgba(255,255,255,.05); }
+  .st-tabs button.on { background: var(--fuchsia-soft); color: #ff6db8; }
+  .st-body { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 16px 18px; border-top: 1px solid var(--ui-line); }
+  .st-body section { display: none; flex-direction: column; gap: 8px; }
+  .st-body section.on { display: flex; animation: stIn .28s ease both; }
+  @keyframes stIn { from { opacity: 0; transform: translateY(6px); } }
+  .st-body .hint { margin-top: 2px; }
+  .st-foot {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--ui-line); background: rgba(0,0,0,.18);
+  }
+  .st-foot .price { margin-right: auto; font: 800 24px/1 system-ui, sans-serif; white-space: nowrap; }
+  .st-foot .price small { display: block; margin-top: 4px; font: 500 11px system-ui, sans-serif; color: var(--ui-muted); }
+  .st-foot .btn.primary { padding: 14px 24px; font-size: 15px; box-shadow: 0 8px 22px rgba(230,0,126,.4); }
+  .fmt.na { opacity: .28; }
+  .size-row output { min-width: 40px; }
+  #stage.paintable { cursor: crosshair; }
+  #ghost.design .foot { border: 1.5px dashed rgba(255,255,255,.3); background: none; }
+  .sticker.live.pop { animation: pop .45s cubic-bezier(.2, .9, .3, 1.25) both; }
+  @keyframes pop { from { scale: .4; opacity: 0; } }
+  #bar .btn.primary.active { background: #fff; color: var(--fuchsia); }
+  body.designing #bar, body.designing #stats { display: none; }
 
-  /* pagamento */
-  #pay .panel { width: min(380px, calc(100vw - 24px)); padding: 20px; text-align: center; }
-  #payInfo { font: 500 14px/1.5 system-ui, sans-serif; color: #55555e; }
-  #payTotal { font: 800 30px system-ui, sans-serif; margin: 8px 0 2px; }
-  #pay .note { font: 500 11px system-ui, sans-serif; color: var(--ui-muted); margin-bottom: 14px; }
-  #pay .row { justify-content: center; }
+  @media (max-width: 760px) {
+    #studio {
+      top: auto; left: 0; right: 0; bottom: 0; width: auto;
+      height: 48vh; height: 48dvh; border-radius: 24px 24px 0 0;
+      transform: translateY(100%);
+    }
+    #studio::before {
+      content: ""; display: block; flex: none; width: 40px; height: 4px; border-radius: 2px;
+      background: rgba(255,255,255,.22); margin: 8px auto 0;
+    }
+    .st-head { padding: 6px 14px 8px; }
+    .st-head .title { font-size: 17px; }
+    .st-tabs { padding: 0 8px 8px; }
+    .st-tabs button { padding: 7px 4px 6px; }
+    .st-foot { padding-top: 10px; }
+  }
 
   #toast {
     position: fixed; left: 50%; top: 66px; transform: translate(-50%, -140px); z-index: 50;
@@ -313,14 +354,7 @@
   .seg button:hover { border-color: rgba(255,255,255,.3); }
   .seg button.on { border-color: var(--fuchsia); background: var(--fuchsia-soft); color: #ff6db8; }
   .swatch { border-color: rgba(255,255,255,.25); }
-  .ed-canvas-wrap { border-color: rgba(255,255,255,.14); }
-  #payInfo { color: #b9b9c2; }
 
-  /* ---------- sistemare lo sticker nella propria casella ---------- */
-  #payCv { display: block; margin: 8px auto 6px; border-radius: 10px; touch-action: none; }
-  .fit-ctl { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 12px; text-align: left; }
-  .fit-ctl .hint { text-align: center; }
-  .size-row output { min-width: 40px; }
 </style>
 </head>
 <body>
@@ -331,7 +365,7 @@
   <div id="view">
     <canvas id="cv"></canvas>
     <div id="world">
-      <div id="ghost"><div class="foot"></div><img alt=""></div>
+      <div id="ghost"><div class="foot"></div></div>
     </div>
     <div id="light"></div>
     <div id="sheen"></div>
@@ -343,28 +377,37 @@
 <div id="stats"></div>
 
 <div id="placeBanner">
-  <span>Scegli il posto · <b id="pbInfo"></b></span>
+  <span>Dove lo attacchi? <b>Tocca una casella libera</b></span>
   <button class="btn" id="pbCancel">Annulla</button>
 </div>
 
 <div id="bar">
-  <button class="btn primary" id="btnNew">✎ Crea il tuo sticker</button>
+  <button class="btn primary" id="btnNew">＋ Aggiungi sticker</button>
   <span class="sep"></span>
   <button class="btn" id="btnFit" title="Vedi tutto il muro">⤢ Tutto</button>
   <button class="btn" id="btnTilt" title="Blocca/sblocca l'inclinazione">◐ Vista</button>
   <button class="btn" id="btnReset" title="Svuota il muro (solo prototipo)">Reset</button>
 </div>
 
-<!-- editor -->
-<div id="editor" class="modal">
-  <div class="panel">
-    <div class="ed-left">
-      <div class="title">Crea il tuo <b>sticker</b></div>
-      <h3 style="margin-top:2px">Formato (1 casella = 1 €)</h3>
+<!-- studio: creazione dello sticker direttamente sul muro -->
+<aside id="studio" class="panel" aria-label="Crea il tuo sticker">
+  <header class="st-head">
+    <div class="title">Il tuo <b>sticker</b><small id="stPos"></small></div>
+    <button class="icon-btn" id="stUndo" title="Annulla l'ultima modifica (Ctrl+Z)">↶</button>
+    <button class="icon-btn" id="stClose" title="Chiudi senza attaccare (Esc)">✕</button>
+  </header>
+  <nav class="st-tabs">
+    <button data-tab="forma"><i>◐</i>Forma</button>
+    <button data-tab="disegno"><i>✎</i>Disegno</button>
+    <button data-tab="testo"><i>Aa</i>Testo</button>
+    <button data-tab="usura"><i>✂</i>Usura</button>
+    <button data-tab="posa"><i>⟳</i>Posa</button>
+  </nav>
+  <div class="st-body">
+    <section data-tab="forma">
+      <h3>Formato · 1 casella = 1 €</h3>
       <div class="seg" id="formats"></div>
-      <div class="ed-canvas-wrap" id="edWrap"><canvas id="edCanvas"></canvas></div>
-    </div>
-    <div class="ed-side">
+      <div class="hint">I formati sbiaditi non ci stanno in questo punto del muro.</div>
       <h3>Forma</h3>
       <div class="seg" id="shapes">
         <button data-shape="circle"   title="Cerchio"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor"/></svg></button>
@@ -375,31 +418,29 @@
         <button data-shape="none"     title="Nessuna forma: solo scritta o disegno, scontornati"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2.5"/><text x="12" y="17" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor" font-family="system-ui, sans-serif">Aa</text></svg></button>
       </div>
       <div class="hint" id="shapeHint" hidden>Senza forma: resta solo quello che scrivi o disegni, scontornato col bordo (bordo a 0 = senza contorno).</div>
-
       <h3>Colore base</h3>
       <div class="swatches" id="baseSw"></div>
+      <h3>Bordo bianco</h3>
+      <div class="size-row">Spessore <input type="range" id="edBorder" min="0" max="12" step="0.5"><output id="edBorderVal"></output></div>
+    </section>
 
-      <h3>Disegno</h3>
+    <section data-tab="disegno">
+      <div class="hint">Disegna direttamente sullo sticker attaccato al muro. Fuori dallo sticker trascini per muoverti.</div>
       <div class="seg tools" id="tools">
         <button data-tool="brush">✎ Pennello</button>
         <button data-tool="eraser">⌫ Gomma</button>
       </div>
+      <h3>Colore</h3>
       <div class="swatches" id="brushSw"></div>
-      <div class="size-row">Spessore <input type="range" id="brushSize" min="3" max="90" value="16"></div>
-      <div class="row">
+      <h3>Spessore</h3>
+      <div class="size-row"><input type="range" id="brushSize" min="3" max="90" value="16"></div>
+      <div class="row" style="margin-top:6px">
         <button class="btn ghost" id="edUndo" title="Ctrl+Z">↶ Annulla</button>
-        <button class="btn ghost" id="edClear">Pulisci</button>
+        <button class="btn ghost" id="edClear">Pulisci tutto</button>
       </div>
+    </section>
 
-      <h3>Imperfezioni</h3>
-      <div class="seg tools">
-        <button data-tool="scratch" title="Trascina dove vuoi il graffio">〰 Graffio</button>
-        <button data-tool="fold" title="Trascina lungo la linea della piega">⟋ Piega</button>
-        <button data-tool="tear" title="Trascina dove vuoi strappare (meglio vicino al bordo)">✂ Strappo</button>
-      </div>
-      <div class="hint">Trascina sullo sticker dove vuoi metterle · lo spessore regola graffi e strappi</div>
-
-      <h3>Testo</h3>
+    <section data-tab="testo">
       <div class="row">
         <input type="text" id="edText" placeholder="Scrivi…" maxlength="24" style="flex:1; min-width:0">
         <select id="edFont" title="Carattere">
@@ -409,44 +450,41 @@
           <option value="mono">Macchina</option>
         </select>
       </div>
-      <button class="btn ghost" id="edAddText" style="align-self:flex-start">＋ Aggiungi testo (col colore del pennello)</button>
+      <button class="btn ghost" id="edAddText" style="align-self:flex-start">＋ Aggiungi testo</button>
+      <div class="hint">Il testo va al centro dello sticker, col colore scelto in Disegno.</div>
+    </section>
 
-      <h3>Bordo e finitura</h3>
-      <div class="size-row">Bordo <input type="range" id="edBorder" min="0" max="12" step="0.5"><output id="edBorderVal"></output></div>
+    <section data-tab="usura">
+      <div class="seg tools">
+        <button data-tool="scratch" title="Trascina dove vuoi il graffio">〰 Graffio</button>
+        <button data-tool="fold" title="Trascina lungo la linea della piega">⟋ Piega</button>
+        <button data-tool="tear" title="Trascina dove vuoi strappare (meglio vicino al bordo)">✂ Strappo</button>
+      </div>
+      <div class="hint">Trascina sullo sticker dove le vuoi. La piega segue la linea che tracci.</div>
+      <h3>Spessore</h3>
+      <div class="size-row"><input type="range" id="wearSize" min="3" max="90" value="16"></div>
+    </section>
+
+    <section data-tab="posa">
+      <h3>Finitura</h3>
       <div class="seg" id="finishes">
         <button data-finish="gloss">Lucido</button>
         <button data-finish="holo">Olografico</button>
         <button data-finish="matte">Opaco</button>
       </div>
-
-      <div class="ed-foot">
-        <div class="price"><span id="edPrice">1 €</span><small id="edPriceInfo">1 casella</small></div>
-        <button class="btn" id="edCancel">Chiudi</button>
-        <button class="btn primary" id="edOk">Scegli il posto →</button>
-      </div>
-    </div>
+      <h3>Rotazione</h3>
+      <div class="size-row"><input type="range" id="stRot" min="-180" max="180" step="1"><output id="stRotVal"></output></div>
+      <button class="btn ghost" id="stStraight" style="align-self:flex-start">Raddrizza</button>
+      <h3>Grandezza</h3>
+      <div class="size-row"><input type="range" id="stSize" min="30" max="100" step="1"><output id="stSizeVal"></output></div>
+      <div class="hint">Resta sempre dentro le caselle che paghi: nessuno può coprirlo.</div>
+    </section>
   </div>
-</div>
-
-<!-- pagamento (simulato) -->
-<div id="pay" class="modal">
-  <div class="panel">
-    <div class="title">Attacca il tuo <b>sticker</b></div>
-    <canvas id="payCv"></canvas>
-    <div class="fit-ctl">
-      <div class="size-row">Rotazione <input type="range" id="payRot" min="-180" max="180" step="1"><output id="payRotVal"></output></div>
-      <div class="size-row">Grandezza <input type="range" id="paySize" min="30" max="100" step="1"><output id="paySizeVal"></output></div>
-      <div class="hint">Ruotalo e ridimensionalo come vuoi: resta sempre dentro le caselle che paghi.</div>
-    </div>
-    <div id="payInfo"></div>
-    <div id="payTotal"></div>
-    <div class="note">Pagamento simulato: in questo prototipo non viene addebitato nulla.</div>
-    <div class="row">
-      <button class="btn" id="payCancel">Annulla</button>
-      <button class="btn primary" id="payOk">Paga</button>
-    </div>
-  </div>
-</div>
+  <footer class="st-foot">
+    <div class="price"><span id="stPrice"></span><small id="stPriceInfo"></small></div>
+    <button class="btn primary" id="stPay">Paga</button>
+  </footer>
+</aside>
 
 <div id="toast"></div>
 
@@ -489,7 +527,9 @@
   const cam = { x: WORLD_W / 2, y: WORLD_H / 2, z: 0.9 };
   let W = innerWidth, H = innerHeight, dpr = 1;
   let dirty = true;
-  let placing = null;                         // bozza in attesa di posto
+  let placing = null;                         // scelta della casella in corso
+  let design = null;                          // sticker in lavorazione sul muro
+  let capHold = false;                        // tiene lo zoom alto mentre si esce dalla creazione
 
   function makeCanvas(w, h) {
     const c = document.createElement('canvas');
@@ -551,9 +591,10 @@
      Camera: zoom e trascinamento
      ============================================================ */
   const zMin = () => Math.min(W / WORLD_W, H / WORLD_H) * 0.92;
-  const Z_MAX = 2.8;
+  const Z_MAX = 2.8, Z_DESIGN = 4;          // da vicino durante la creazione
+  const zMax = () => (design || capHold) ? Z_DESIGN : Z_MAX;
   function clampCam() {
-    cam.z = clamp(cam.z, zMin(), Z_MAX);
+    cam.z = clamp(cam.z, zMin(), zMax());
     const hw = W / 2 / cam.z, hh = H / 2 / cam.z;
     cam.x = WORLD_W > hw * 2 ? clamp(cam.x, hw * 0.3, WORLD_W - hw * 0.3) : WORLD_W / 2;
     cam.y = WORLD_H > hh * 2 ? clamp(cam.y, hh * 0.3, WORLD_H - hh * 0.3) : WORLD_H / 2;
@@ -561,12 +602,12 @@
   }
   function zoomAt(sx, sy, z) {
     const L = toLocal(sx, sy), before = localToWorld(L);
-    cam.z = clamp(z, zMin(), Z_MAX);
+    cam.z = clamp(z, zMin(), zMax());
     cam.x = before.x - (L.x - W / 2) / cam.z;
     cam.y = before.y - (L.y - H / 2) / cam.z;
     clampCam();
   }
-  function animateTo(x, y, z, ms = 600) {
+  function animateTo(x, y, z, ms = 600, done) {
     const s = { ...cam }, t0 = performance.now();
     const step = now => {
       const t = Math.min(1, (now - t0) / ms), k = 1 - Math.pow(1 - t, 3);
@@ -575,6 +616,7 @@
       cam.x = s.x + (x - s.x) * k; cam.y = s.y + (y - s.y) * k;
       clampCam();
       if (t < 1) requestAnimationFrame(step);
+      else if (done) done();
     };
     requestAnimationFrame(step);
   }
@@ -589,6 +631,12 @@
   stage.addEventListener('pointerdown', e => {
     try { stage.setPointerCapture(e.pointerId); } catch {}
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    // creazione: un dito / il mouse sopra lo sticker disegna, fuori sposta il muro
+    if (design && liveFit && pointers.size === 1 && e.button === 0) {
+      const p = designPoint(e.clientX, e.clientY);
+      if (p.inside) { startDraw(p, e.pointerId); return; }
+    }
+    if (drawing && pointers.size === 2) abortDraw();
     if (pointers.size === 1) {
       panning = { sx: e.clientX, sy: e.clientY, cx: cam.x, cy: cam.y, start: toLocal(e.clientX, e.clientY), moved: false };
     } else if (pointers.size === 2) {
@@ -598,6 +646,17 @@
     }
   });
   stage.addEventListener('pointermove', e => {
+    if (drawing && e.pointerId === drawId) {
+      const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+      for (const ev of (evs.length ? evs : [e])) moveDraw(designPoint(ev.clientX, ev.clientY));
+      edRender();
+      return;
+    }
+    if (design && liveFit && !pinch && !(panning && panning.moved) && e.pointerType !== 'touch') {
+      const p = designPoint(e.clientX, e.clientY), h = p.inside ? p : null;
+      stage.classList.toggle('paintable', p.inside);
+      if (h || hover) { hover = h; edRender(); }
+    }
     if (pointers.has(e.pointerId)) pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pinch && pointers.size === 2) {
       const [a, b] = [...pointers.values()];
@@ -618,6 +677,12 @@
     if (placing) updateGhost(e.clientX, e.clientY);
   });
   function endPointer(e) {
+    if (drawing && e.pointerId === drawId) {
+      pointers.delete(e.pointerId);
+      endDraw();
+      if (!pointers.size) { panning = null; stage.classList.remove('panning'); }
+      return;
+    }
     const wasClick = panning && !panning.moved && pointers.size === 1;
     pointers.delete(e.pointerId);
     if (pointers.size < 2) pinch = null;
@@ -625,6 +690,8 @@
     if (!pointers.size) { panning = null; stage.classList.remove('panning'); }
   }
   stage.addEventListener('pointerup', endPointer);
+  // il mouse esce dal muro (per esempio sul pannello): via il cerchietto del pennello
+  stage.addEventListener('pointerleave', () => { if (design && hover && !drawing) { hover = null; stage.classList.remove('paintable'); edRender(); } });
   stage.addEventListener('pointercancel', endPointer);
 
   $('#btnFit').onclick = () => animateTo(WORLD_W / 2, WORLD_H / 2, zMin(), 700);
@@ -985,7 +1052,7 @@
     const cp = CELL * cam.z;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     drawWall(v);
-    if (placing) drawGrid(v);
+    if (placing || design) drawGrid(v);
 
     if (cp < OV_PX) {
       const a = worldToLocal(0, 0);
@@ -999,6 +1066,11 @@
       ctx.shadowColor = 'transparent';
     }
     syncRich(cp >= RICH_PX ? v : null);
+    if (design && liveFit) {
+      const p = worldToLocal(liveFit.x + liveFit.w / 2, liveFit.y + liveFit.h / 2);
+      live.style.setProperty('--px', ((p.x / W) * 2 - 1).toFixed(3));
+      live.style.setProperty('--py', ((p.y / H) * 2 - 1).toFixed(3));
+    }
 
     world.style.transform = `translate(${W / 2 - cam.x * cam.z}px, ${H / 2 - cam.y * cam.z}px) scale(${cam.z})`;
   }
@@ -1045,7 +1117,9 @@
   }
 
   function frame() {
-    const tx = tiltEnabled ? tiltT.x : 0, ty = tiltEnabled ? tiltT.y : 0;
+    const tk = design ? .3 : 1;
+    let tx = tiltEnabled ? tiltT.x * tk : 0, ty = tiltEnabled ? tiltT.y * tk : 0;
+    if (drawing) { tx = tilt.x; ty = tilt.y; }      // mentre si disegna il muro sta fermo
     const dx = tx - tilt.x, dy = ty - tilt.y;
     if (dirty || Math.abs(dx) > 0.0004 || Math.abs(dy) > 0.0004) {
       tilt.x += dx * 0.07; tilt.y += dy * 0.07;
@@ -1108,36 +1182,30 @@
   }
 
   /* ============================================================
-     Scelta del posto + pagamento simulato
+     Aggiungi sticker — 1) scegli la casella dove attaccarlo
      ============================================================ */
-  const ghost = $('#ghost'), ghostImg = ghost.querySelector('img');
-  let ghostCell = null;
+  const ghost = $('#ghost');
 
-  function enterPlacing(draft) {
-    placing = draft;
-    const tmp = { ...draft, col: 0, row: 0 };
-    fitInCells(tmp);
-    draft.ghostFit = tmp;
-    ghostImg.src = draft.url;
-    ghostImg.style.cssText = `left:${tmp.x}px; top:${tmp.y}px; width:${tmp.w}px; height:${tmp.h}px; rotate:${tmp.r}deg`;
-    ghost.style.width = tmp.fw + 'px'; ghost.style.height = tmp.fh + 'px';
+  function enterPlacing() {
+    placing = { cols: ed.cols, rows: ed.rows };
+    ghost.className = '';
+    ghost.style.width = ed.cols * CELL + 'px'; ghost.style.height = ed.rows * CELL + 'px';
     ghost.style.display = 'none';
-    const n = draft.cols * draft.rows;
-    $('#pbInfo').textContent = `${draft.cols}×${draft.rows} · ${fmtEuro(n * PRICE_PER_CELL)}`;
     $('#placeBanner').classList.add('on');
+    $('#btnNew').classList.add('active');
     stage.classList.add('placing');
     if (CELL * cam.z < 40) animateTo(cam.x, cam.y, 60 / CELL, 500);
     dirty = true;
   }
   function exitPlacing() {
-    if (placing) URL.revokeObjectURL(placing.previewUrl || '');
-    placing = null; ghostCell = null;
-    ghost.style.display = 'none';
+    placing = null;
+    if (!design) ghost.style.display = 'none';
     $('#placeBanner').classList.remove('on');
+    $('#btnNew').classList.remove('active');
     stage.classList.remove('placing');
     dirty = true;
   }
-  $('#pbCancel').onclick = () => { if (placing) URL.revokeObjectURL(placing.url); exitPlacing(); };
+  $('#pbCancel').onclick = exitPlacing;
 
   function cellAt(sx, sy) {
     const p = screenToWorld(sx, sy);
@@ -1148,14 +1216,10 @@
   }
   function updateGhost(sx, sy) {
     const c = cellAt(sx, sy);
-    ghostCell = c;
     ghost.style.display = 'block';
     ghost.style.left = c.col * CELL + 'px'; ghost.style.top = c.row * CELL + 'px';
-    ghostImg.style.left = (placing.ghostFit.x) + 'px';
-    ghostImg.style.top = (placing.ghostFit.y) + 'px';
     ghost.classList.toggle('bad', !isFree(c.col, c.row, placing.cols, placing.rows));
   }
-
   function tryPlace(sx, sy) {
     const c = cellAt(sx, sy);
     updateGhost(sx, sy);
@@ -1163,132 +1227,21 @@
       toast('Questo posto è già occupato: scegline un altro');
       return;
     }
-    openPay(c);
-  }
-
-  let payTarget = null;
-  function openPay(c) {
-    payTarget = c;
-    const n = placing.cols * placing.rows;
-    if (placing.s == null) placing.s = 1;
-    $('#payRot').value = Math.round(placing.r); $('#paySize').value = Math.round(placing.s * 100);
-    payArt = new Image(); payArt.onload = drawPayPreview; payArt.src = placing.url;
-    syncPayCtl();
-    $('#payInfo').innerHTML = `Formato ${placing.cols}×${placing.rows} (${n} ${n > 1 ? 'caselle' : 'casella'})<br>
-      Posizione: colonna ${c.col + 1}, riga ${c.row + 1}`;
-    $('#payTotal').textContent = fmtEuro(n * PRICE_PER_CELL);
-    $('#payOk').textContent = `Paga ${fmtEuro(n * PRICE_PER_CELL)}`;
-    $('#payOk').disabled = false;
-    $('#pay').classList.add('open');
-  }
-  // anteprima delle caselle comprate con lo sticker ruotato/ridimensionato
-  let payArt = null;
-  function syncPayCtl() {
-    if (!placing) return;
-    placing.r = +$('#payRot').value; placing.s = +$('#paySize').value / 100;
-    $('#payRotVal').textContent = Math.round(placing.r) + '°';
-    $('#paySizeVal').textContent = Math.round(placing.s * 100) + '%';
-    drawPayPreview();
-  }
-  function drawPayPreview() {
-    const d = placing; if (!d) return;
-    const pc = $('#payCv'), maxW = Math.min(280, innerWidth - 70), maxH = 190;
-    const k = Math.min(maxW / (d.cols * CELL), maxH / (d.rows * CELL));
-    const w = d.cols * CELL * k, h = d.rows * CELL * k, r = Math.min(2, devicePixelRatio || 1);
-    pc.style.width = w + 'px'; pc.style.height = h + 'px';
-    pc.width = Math.round(w * r); pc.height = Math.round(h * r);
-    const c = pc.getContext('2d');
-    c.setTransform(r * k, 0, 0, r * k, 0, 0);
-    c.fillStyle = '#1b1b1f'; c.fillRect(0, 0, d.cols * CELL, d.rows * CELL);
-    c.strokeStyle = 'rgba(255,255,255,.14)'; c.lineWidth = 1 / k;
-    for (let i = 1; i < d.cols; i++) { c.beginPath(); c.moveTo(i * CELL, 0); c.lineTo(i * CELL, d.rows * CELL); c.stroke(); }
-    for (let j = 1; j < d.rows; j++) { c.beginPath(); c.moveTo(0, j * CELL); c.lineTo(d.cols * CELL, j * CELL); c.stroke(); }
-    c.setLineDash([6 / k, 5 / k]); c.strokeStyle = '#3ee08f'; c.lineWidth = 2 / k;
-    c.strokeRect(1 / k, 1 / k, d.cols * CELL - 2 / k, d.rows * CELL - 2 / k); c.setLineDash([]);
-    if (!payArt || !payArt.complete || !payArt.naturalWidth) return;
-    const t = { ...d, col: 0, row: 0 }; fitInCells(t);
-    c.save();
-    c.translate(t.x + t.w / 2, t.y + t.h / 2); c.rotate(t.r * Math.PI / 180);
-    c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 8 / k; c.shadowOffsetY = 2 / k;
-    c.drawImage(payArt, -t.w / 2, -t.h / 2, t.w, t.h);
-    c.restore();
-  }
-  $('#payRot').addEventListener('input', syncPayCtl);
-  $('#paySize').addEventListener('input', syncPayCtl);
-  // rotella sull'anteprima = grandezza; due dita = ruota/ingrandisci (telefono)
-  $('#payCv').addEventListener('wheel', e => {
-    e.preventDefault();
-    $('#paySize').value = clamp(+$('#paySize').value - Math.sign(e.deltaY) * 4, 30, 100); syncPayCtl();
-  }, { passive: false });
-  const payTouch = new Map(); let payG = null;
-  const gAng = (a, b) => Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
-  $('#payCv').addEventListener('pointerdown', e => {
-    try { $('#payCv').setPointerCapture(e.pointerId); } catch {}
-    payTouch.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX });
-    if (payTouch.size === 1) payG = { one: true, x: e.clientX, r: +$('#payRot').value };
-    if (payTouch.size === 2) {
-      const [a, b] = [...payTouch.values()];
-      payG = { d: Math.hypot(a.x - b.x, a.y - b.y), ang: gAng(a, b), r: +$('#payRot').value, s: +$('#paySize').value };
-    }
-  });
-  $('#payCv').addEventListener('pointermove', e => {
-    if (!payTouch.has(e.pointerId) || !payG) return;
-    payTouch.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (payTouch.size === 2 && !payG.one) {
-      const [a, b] = [...payTouch.values()];
-      let rot = payG.r + gAng(a, b) - payG.ang; rot = ((rot + 540) % 360) - 180;
-      $('#payRot').value = Math.round(rot);
-      $('#paySize').value = clamp(Math.round(payG.s * Math.hypot(a.x - b.x, a.y - b.y) / payG.d), 30, 100);
-      syncPayCtl();
-    } else if (payG.one) {        // un dito / mouse: trascina in orizzontale per ruotare
-      let rot = payG.r + (e.clientX - payG.x) * 0.8; rot = ((rot + 540) % 360) - 180;
-      $('#payRot').value = Math.round(rot); syncPayCtl();
-    }
-  });
-  const payUp = e => {
-    payTouch.delete(e.pointerId);
-    if (payTouch.size === 1) { const [p] = [...payTouch.values()]; payG = { one: true, x: p.x, r: +$('#payRot').value }; }
-    else if (!payTouch.size) payG = null;
-  };
-  $('#payCv').addEventListener('pointerup', payUp);
-  $('#payCv').addEventListener('pointercancel', payUp);
-
-  $('#payCancel').onclick = () => { $('#pay').classList.remove('open'); payTarget = null; };
-  $('#payOk').onclick = async () => {
-    const d = placing, c = payTarget;
-    if (!d || !c) return;
-    $('#payOk').disabled = true; $('#payOk').textContent = 'Pagamento…';
-    await new Promise(r => setTimeout(r, 700));
-    // ricontrollo finale: sul sito vero lo farà il server, con la casella "prenotata" durante il pagamento
-    if (!isFree(c.col, c.row, d.cols, d.rows)) {
-      $('#pay').classList.remove('open');
-      toast('Qualcuno ha appena preso questo posto');
-      return;
-    }
-    const st = {
-      id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
-      col: c.col, row: c.row, cols: d.cols, rows: d.rows, r: d.r, s: d.s, finish: d.finish,
-      blob: d.blob, url: d.url, cw: d.cw, ch: d.ch, thumb: await makeThumb(d.blob, d.cw, d.ch),
-      justAdded: true,
-    };
-    placing = null;
+    // casella toccata: resta dentro lo sticker anche se poi si cambia formato
+    const p = screenToWorld(sx, sy);
+    const anchor = { col: clamp(Math.floor(p.x / CELL), c.col, c.col + placing.cols - 1),
+                     row: clamp(Math.floor(p.y / CELL), c.row, c.row + placing.rows - 1) };
     exitPlacing();
-    $('#pay').classList.remove('open');
-    addToWall(st);
-    updateStats();
-    DB.put(serialize(st));
-    toast('Sticker attaccato! (pagamento simulato)');
-    if (CELL * cam.z < RICH_PX) animateTo(st.fx + st.fw / 2, st.fy + st.fh / 2, (RICH_PX + 30) / CELL, 700);
-  };
+    openDesign(c, anchor);
+  }
 
   /* ============================================================
-     Editor
+     2) Creazione dello sticker direttamente sul muro
      ============================================================ */
-  const edCanvas = $('#edCanvas'), edCtx = edCanvas.getContext('2d');
   const paint = makeCanvas(1, 1), pctx = paint.getContext('2d');
   const ed = { cols: 1, rows: 1, shape: 'circle', base: '#ffd23f', tool: 'brush', color: '#111111', size: 16,
                border: DEFAULT_BORDER, finish: 'gloss' };
-  let editorOpen = false, drawing = false, last = null, hover = null;
+  let drawing = false, last = null, hover = null, drawId = null;
   const undoStack = [];
   const boxW = () => ed.cols * PPC, boxH = () => ed.rows * PPC;
 
@@ -1301,27 +1254,32 @@
     $('#formats').appendChild(b);
   });
   $('#formats').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
+    const b = e.target.closest('button'); if (!b || !design) return;
     const [c, r] = b.dataset.f.split('x').map(Number);
     if (c === ed.cols && r === ed.rows) return;
-    setFormat(c, r);
+    const pos = fitFormat(c, r);
+    if (!pos) { toast('Qui non c\'è spazio per questo formato'); return; }
+    design.col = pos.col; design.row = pos.row;
+    setFormat(c, r, true);
+    afterLayoutChange();
+    focusDesign(500);
   });
 
-  function setFormat(c, r) {
+  // cambia formato; con keep il disegno e le imperfezioni restano, ricentrati
+  function setFormat(c, r, keep) {
+    const oldW = paint.width, oldH = paint.height;
+    let old = null;
+    if (keep) { old = makeCanvas(oldW, oldH); old.getContext('2d').drawImage(paint, 0, 0); }
     ed.cols = c; ed.rows = r;
-    edCanvas.width = paint.width = boxW() + PAD * 2;
-    edCanvas.height = paint.height = boxH() + PAD * 2;
-    pctx.clearRect(0, 0, paint.width, paint.height); markPaint();
-    undoStack.length = 0; wearOps = []; curOp = null;
+    paint.width = boxW() + PAD * 2; paint.height = boxH() + PAD * 2;
+    if (old) {
+      const dx = (paint.width - oldW) / 2, dy = (paint.height - oldH) / 2;
+      pctx.drawImage(old, dx, dy);
+      wearOps.forEach(op => { op.pts = op.pts.map(p => ({ x: p.x + dx, y: p.y + dy })); });
+    } else wearOps = [];
+    markPaint();
+    undoStack.length = 0; curOp = null;
     document.querySelectorAll('#formats button').forEach(b => b.classList.toggle('on', b.dataset.f === `${c}x${r}`));
-    const maxW = Math.min(560, innerWidth - 80), maxH = Math.min(420, innerHeight - 260);
-    const k = Math.min(maxW / edCanvas.width, maxH / edCanvas.height);
-    $('#edWrap').style.width = Math.round(edCanvas.width * k) + 'px';
-    $('#edWrap').style.height = Math.round(edCanvas.height * k) + 'px';
-    const n = c * r;
-    $('#edPrice').textContent = fmtEuro(n * PRICE_PER_CELL);
-    $('#edPriceInfo').textContent = `${c}×${r} · ${n} ${n > 1 ? 'caselle' : 'casella'}`;
-    edRender();
   }
 
   // Forme base, sempre dentro il riquadro del formato
@@ -1492,7 +1450,7 @@
     g.addColorStop(.58, 'rgba(255,255,255,.12)');
     g.addColorStop(1, 'rgba(255,255,255,0)');
     c.fillStyle = g;
-    c.fillRect(0, 0, c.canvas.width, c.canvas.height);
+    c.fillRect(-E, -E, 3 * E, 3 * E);
     // linea della piega
     c.lineCap = 'round';
     c.strokeStyle = 'rgba(0,0,0,.4)'; c.lineWidth = 2;
@@ -1578,33 +1536,86 @@
     applyWear(c, wearOps);
   }
 
-  function edRender() {
-    edCtx.clearRect(0, 0, edCanvas.width, edCanvas.height);
-    if (ed.shape === 'none') {      // senza forma: mostra l'area utilizzabile (non finisce nello sticker)
-      edCtx.save(); edCtx.setLineDash([12, 9]); edCtx.lineWidth = 3; edCtx.strokeStyle = 'rgba(230,0,126,.55)';
-      edCtx.strokeRect(PAD, PAD, boxW(), boxH()); edCtx.restore();
-    }
-    composeSticker(edCtx);
-    applyWear(edCtx, curOp ? [...wearOps, curOp] : wearOps);
-    if (curOp && curOp.type === 'fold' && curOp.pts.length > 1) {    // guida della piega mentre trascini
-      const a = curOp.pts[0], b = curOp.pts[curOp.pts.length - 1];
-      edCtx.save(); edCtx.setLineDash([10, 8]); edCtx.lineWidth = 2; edCtx.strokeStyle = 'rgba(230,0,126,.8)';
-      edCtx.beginPath(); edCtx.moveTo(a.x, a.y); edCtx.lineTo(b.x, b.y); edCtx.stroke(); edCtx.restore();
-    }
-    if (hover && ed.tool !== 'fold') {
-      edCtx.save();
-      edCtx.beginPath();
-      edCtx.arc(hover.x, hover.y, Math.max(2, ed.size / 2), 0, Math.PI * 2);
-      edCtx.lineWidth = 3; edCtx.strokeStyle = 'rgba(255,255,255,.9)'; edCtx.stroke();
-      edCtx.lineWidth = 1.5; edCtx.strokeStyle = 'rgba(0,0,0,.6)'; edCtx.stroke();
-      edCtx.restore();
-    }
+  // ---------- anteprima dal vivo: lo sticker in lavorazione è già attaccato al muro ----------
+  const live = document.createElement('div');
+  live.className = 'sticker live';
+  live.innerHTML = `<canvas class="art"></canvas><div class="fx holo"><i></i></div><div class="fx gloss"><i></i></div>`;
+  const liveCv = live.querySelector('canvas'), liveCtx = liveCv.getContext('2d');
+  let liveFit = null, maskT = 0;
+
+  // area dello sticker nella tela di disegno: il riquadro del formato + il bordo bianco
+  function artRegion() {
+    const bb = Math.ceil(ed.border / 100 * PPC) + 1;
+    return { x: PAD - bb, y: PAD - bb, w: boxW() + 2 * bb, h: boxH() + 2 * bb };
+  }
+  function layoutLive() {
+    if (!design) return;
+    const R = artRegion();
+    if (liveCv.width !== R.w || liveCv.height !== R.h) { liveCv.width = R.w; liveCv.height = R.h; }
+    const st = { col: design.col, row: design.row, cols: ed.cols, rows: ed.rows, r: design.r, s: design.s, cw: R.w, ch: R.h };
+    fitInCells(st);
+    liveFit = { ...st, R, k: st.w / R.w };
+    const s = live.style, rad = st.r * Math.PI / 180;
+    s.setProperty('--x', st.x.toFixed(2)); s.setProperty('--y', st.y.toFixed(2));
+    s.setProperty('--w', st.w.toFixed(2)); s.setProperty('--h', st.h.toFixed(2));
+    s.setProperty('--r', st.r.toFixed(2));
+    s.setProperty('--c', Math.cos(rad).toFixed(4)); s.setProperty('--s', Math.sin(rad).toFixed(4));
+    live.dataset.finish = ed.finish;
+    // contorno tratteggiato delle caselle comprate
+    ghost.className = 'design'; ghost.style.display = 'block';
+    ghost.style.left = st.fx + 'px'; ghost.style.top = st.fy + 'px';
+    ghost.style.width = st.fw + 'px'; ghost.style.height = st.fh + 'px';
+    dirty = true;
+  }
+  // punto sullo schermo → punto nella tela di disegno (tiene conto di inclinazione, zoom e rotazione)
+  function designPoint(sx, sy) {
+    const f = liveFit, p = screenToWorld(sx, sy);
+    const inside = p.x >= f.fx && p.x <= f.fx + f.fw && p.y >= f.fy && p.y <= f.fy + f.fh;
+    const dx = p.x - (f.x + f.w / 2), dy = p.y - (f.y + f.h / 2), a = -f.r * Math.PI / 180;
+    const rx = dx * Math.cos(a) - dy * Math.sin(a), ry = dx * Math.sin(a) + dy * Math.cos(a);
+    return { x: f.R.x + f.R.w / 2 + rx / f.k, y: f.R.y + f.R.h / 2 + ry / f.k, inside };
   }
 
-  const edPoint = e => {
-    const r = edCanvas.getBoundingClientRect();
-    return { x: (e.clientX - r.left) * edCanvas.width / r.width, y: (e.clientY - r.top) * edCanvas.height / r.height };
-  };
+  function edRender() {
+    if (!design || !liveFit) return;
+    const R = liveFit.R, c = liveCtx;
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, liveCv.width, liveCv.height);
+    c.setTransform(1, 0, 0, 1, -R.x, -R.y);
+    if (ed.shape === 'none') {      // senza forma: mostra l'area utilizzabile (non finisce nello sticker)
+      c.save(); c.setLineDash([12, 9]); c.lineWidth = 3; c.strokeStyle = 'rgba(230,0,126,.6)';
+      c.strokeRect(PAD, PAD, boxW(), boxH()); c.restore();
+    }
+    composeSticker(c);
+    applyWear(c, curOp ? [...wearOps, curOp] : wearOps);
+    if (curOp && curOp.type === 'fold' && curOp.pts.length > 1) {    // guida della piega mentre trascini
+      const a = curOp.pts[0], b = curOp.pts[curOp.pts.length - 1];
+      c.save(); c.setLineDash([10, 8]); c.lineWidth = 2.5; c.strokeStyle = 'rgba(230,0,126,.9)';
+      c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); c.restore();
+    }
+    if (hover && ed.tool !== 'fold') {
+      c.save();
+      c.beginPath();
+      c.arc(hover.x, hover.y, Math.max(2, ed.size / 2), 0, Math.PI * 2);
+      c.lineWidth = 3; c.strokeStyle = 'rgba(255,255,255,.9)'; c.stroke();
+      c.lineWidth = 1.5; c.strokeStyle = 'rgba(0,0,0,.6)'; c.stroke();
+      c.restore();
+    }
+    scheduleMask();
+  }
+  // il riflesso (lucido/olografico) segue la forma: maschera aggiornata quando si smette di disegnare
+  function scheduleMask() {
+    clearTimeout(maskT);
+    if (drawing) return;
+    maskT = setTimeout(() => {
+      if (!design || !liveFit) return;
+      const R = liveFit.R, m = makeCanvas(R.w, R.h), x = m.getContext('2d');
+      x.translate(-R.x, -R.y); composeFull(x);
+      const url = m.toDataURL();
+      live.querySelectorAll('.fx').forEach(fx => { fx.style.webkitMaskImage = fx.style.maskImage = `url("${url}"), var(--grain)`; });
+    }, 180);
+  }
+
   function strokeSeg(a, b) {
     pctx.save();
     pctx.globalCompositeOperation = ed.tool === 'eraser' ? 'destination-out' : 'source-over';
@@ -1621,7 +1632,7 @@
   }
   function edUndo() {
     const u = undoStack.pop();
-    if (!u) return;
+    if (!u) { toast('Niente da annullare'); return; }
     if (u.fx) wearOps.pop();
     else {
       pctx.putImageData(u.paint, 0, 0); markPaint();
@@ -1630,38 +1641,27 @@
     edRender();
   }
 
-  edCanvas.addEventListener('pointerdown', e => {
-    e.preventDefault();
-    try { edCanvas.setPointerCapture(e.pointerId); } catch {}
-    drawing = true;
-    last = edPoint(e);
-    hover = last;
+  // disegno direttamente sullo sticker (pennello, gomma, graffio, piega, strappo)
+  function startDraw(p, id) {
+    drawing = true; drawId = id; last = p; hover = p;
     if (FX_TOOLS.includes(ed.tool)) {
-      curOp = { type: ed.tool, pts: [last], size: ed.size, seed: Math.floor(Math.random() * 1e9) };
+      curOp = { type: ed.tool, pts: [p], size: ed.size, seed: Math.floor(Math.random() * 1e9) };
     } else {
       pushUndo();
-      strokeSeg(last, last);
+      strokeSeg(p, p);
     }
     edRender();
-  });
-  edCanvas.addEventListener('pointermove', e => {
-    const evs = drawing && e.getCoalescedEvents ? e.getCoalescedEvents() : [];
-    for (const ev of (evs.length ? evs : [e])) {
-      const p = edPoint(ev);
-      if (drawing) {
-        if (curOp) {
-          const q = curOp.pts[curOp.pts.length - 1];
-          if (Math.hypot(p.x - q.x, p.y - q.y) > 3) curOp.pts.push(p);
-        } else { strokeSeg(last, p); last = p; }
-      }
-      hover = p;
-    }
-    edRender();
-  });
+  }
+  function moveDraw(p) {
+    if (curOp) {
+      const q = curOp.pts[curOp.pts.length - 1];
+      if (Math.hypot(p.x - q.x, p.y - q.y) > 3) curOp.pts.push(p);
+    } else { strokeSeg(last, p); last = p; }
+    hover = p;
+  }
   function endDraw() {
     const was = drawing;
-    drawing = false;
-    if (was && !curOp && ed.shape === 'none') edRender();      // ricalcola il contorno dello scontornato
+    drawing = false; drawId = null;
     if (curOp) {
       const op = curOp;
       curOp = null;
@@ -1670,12 +1670,17 @@
         op.pts.push({ x: p.x + op.size * .6, y: p.y + op.size * .2 });
       }
       if (op.pts.length > 1) { wearOps.push(op); undoStack.push({ fx: true }); }
-      edRender();
     }
+    if (was) edRender();
   }
-  edCanvas.addEventListener('pointerup', endDraw);
-  edCanvas.addEventListener('pointercancel', endDraw);
-  edCanvas.addEventListener('pointerleave', () => { if (!drawing) { hover = null; edRender(); } });
+  // secondo dito sullo schermo: era uno zoom, non un tratto
+  function abortDraw() {
+    if (!drawing) return;
+    if (curOp) curOp = null;
+    else { const u = undoStack.pop(); if (u) { pctx.putImageData(u.paint, 0, 0); markPaint(); } }
+    drawing = false; drawId = null; hover = null;
+    edRender();
+  }
 
   const setSeg = (sel, attr, value) =>
     document.querySelectorAll(`${sel} button`).forEach(b => b.classList.toggle('on', b.dataset[attr] === value));
@@ -1690,11 +1695,12 @@
   }
   document.querySelectorAll('.tools').forEach(t => t.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    ed.tool = b.dataset.tool; setSeg('.tools', 'tool', ed.tool); edRender();
+    setTool(b.dataset.tool);
   }));
+  function setTool(t) { ed.tool = t; setSeg('.tools', 'tool', t); edRender(); }
   $('#finishes').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    ed.finish = b.dataset.finish; setSeg('#finishes', 'finish', ed.finish);
+    ed.finish = b.dataset.finish; setSeg('#finishes', 'finish', ed.finish); live.dataset.finish = ed.finish;
   });
 
   const PALETTE = ['#ffffff', '#111111', '#9aa0a6', '#e6007e', '#ff5fa2', '#e63946',
@@ -1720,7 +1726,10 @@
     ed.color = c;
     if (ed.tool === 'eraser') { ed.tool = 'brush'; setSeg('.tools', 'tool', 'brush'); }
   });
-  $('#brushSize').addEventListener('input', e => { ed.size = +e.target.value; edRender(); });
+  // lo spessore è lo stesso per pennello e imperfezioni (due cursori, uno per scheda)
+  ['#brushSize', '#wearSize'].forEach(id => $(id).addEventListener('input', e => {
+    ed.size = +e.target.value; $('#brushSize').value = $('#wearSize').value = ed.size; edRender();
+  }));
   $('#edUndo').onclick = edUndo;
   $('#edClear').onclick = () => { pushUndo({ ops: wearOps.slice() }); pctx.clearRect(0, 0, paint.width, paint.height); markPaint(); wearOps = []; edRender(); };
 
@@ -1728,7 +1737,7 @@
   borderIn.addEventListener('input', () => {
     ed.border = +borderIn.value;
     $('#edBorderVal').textContent = ed.border.toFixed(1);
-    edRender();
+    afterLayoutChange();
   });
 
   // testo: timbrato al centro, adattato alla forma, col colore del pennello
@@ -1773,50 +1782,168 @@
     return out;
   }
 
-  function openEditor() {
-    if (placing) { URL.revokeObjectURL(placing.url); exitPlacing(); }
-    hover = null;
-    setFormat(ed.cols, ed.rows);
-    setSeg('#shapes', 'shape', ed.shape); syncShapeUI();
-    setSeg('.tools', 'tool', ed.tool);
-    setSeg('#finishes', 'finish', ed.finish);
-    $('#brushSize').value = ed.size;
-    borderIn.value = ed.border; $('#edBorderVal').textContent = ed.border.toFixed(1);
-    $('#editor').classList.add('open');
-    editorOpen = true;
+  function updatePrice() {
+    if (!design) return;
+    const n = ed.cols * ed.rows;
+    $('#stPrice').textContent = fmtEuro(n * PRICE_PER_CELL);
+    $('#stPriceInfo').textContent = `${ed.cols}×${ed.rows} · ${n} ${n > 1 ? 'caselle' : 'casella'} · simulato`;
+    $('#stPay').textContent = `Paga ${fmtEuro(n * PRICE_PER_CELL)}`;
+    $('#stPos').textContent = `Colonna ${design.col + 1} · riga ${design.row + 1}`;
   }
-  function closeEditor() { $('#editor').classList.remove('open'); editorOpen = false; drawing = false; }
-  $('#btnNew').onclick = openEditor;
-  $('#edCancel').onclick = closeEditor;
-  $('#editor').addEventListener('pointerdown', e => { if (e.target.id === 'editor') closeEditor(); });
-
-  $('#edOk').onclick = async () => {
-    const c = makeCanvas(edCanvas.width, edCanvas.height);
-    composeFull(c.getContext('2d'));
-    const art = trim(c);
-    if (!art) { toast('Scrivi o disegna qualcosa prima'); return; }
-    const blob = await canvasToBlob(art);
-    const tilt = ed.cols === ed.rows ? 5 : 1.5;     // strisce: rotazione minima, altrimenti rimpicciolisce troppo
-    closeEditor();
-    enterPlacing({
-      cols: ed.cols, rows: ed.rows, finish: ed.finish,
-      r: (Math.random() * 2 - 1) * tilt,
-      blob, url: URL.createObjectURL(blob), cw: art.width, ch: art.height,
+  // posizione per un formato che contenga la casella toccata, la più centrata possibile
+  function fitFormat(c, r) {
+    const a = design.anchor;
+    let best = null, bd = Infinity;
+    for (let row = a.row - r + 1; row <= a.row; row++) for (let col = a.col - c + 1; col <= a.col; col++) {
+      if (!isFree(col, row, c, r)) continue;
+      const d = Math.hypot(col + c / 2 - (a.col + .5), row + r / 2 - (a.row + .5));
+      if (d < bd) { bd = d; best = { col, row }; }
+    }
+    return best;
+  }
+  function updateFormatAvail() {
+    document.querySelectorAll('#formats button').forEach(b => {
+      const [c, r] = b.dataset.f.split('x').map(Number);
+      b.classList.toggle('na', !(c === ed.cols && r === ed.rows) && !fitFormat(c, r));
     });
-    toast('Clicca su un posto libero del muro');
+  }
+  function afterLayoutChange() { layoutLive(); edRender(); updateFormatAvail(); updatePrice(); }
+
+  // inquadra lo sticker nello spazio libero: a sinistra del pannello (PC) o sopra (telefono)
+  function focusDesign(ms = 650) {
+    if (!design) return;
+    const sd = $('#studio'), mobile = innerWidth <= 760;
+    const fw = ed.cols * CELL, fh = ed.rows * CELL;
+    const areaW = mobile ? W : W - sd.offsetWidth - 16;
+    const top = mobile ? 50 : 0, areaH = (mobile ? H - sd.offsetHeight : H) - top;
+    const z = clamp(Math.min(areaW * 0.62 / fw, areaH * 0.7 / fh) / VIEW_SCALE, zMin(), Z_DESIGN);
+    // punto dello schermo dove va il centro dello sticker → coordinate del piano (vista scalata)
+    const fx = areaW / 2, fy = top + areaH / 2;
+    const lx = W / 2 + (fx - W / 2) / VIEW_SCALE, ly = H / 2 + (fy - H / 2) / VIEW_SCALE;
+    const cx = design.col * CELL + fw / 2, cy = design.row * CELL + fh / 2;
+    animateTo(cx - (lx - W / 2) / z, cy - (ly - H / 2) / z, z, Math.max(1, ms));
+  }
+
+  let beforeDesign = null;
+  function openDesign(c, anchor) {
+    beforeDesign = { x: cam.x, y: cam.y, z: cam.z };
+    design = { col: c.col, row: c.row, anchor, s: 1,
+               r: Math.round((Math.random() * 2 - 1) * (ed.cols === ed.rows ? 4 : 1.2)) };
+    hover = null; drawing = false;
+    setFormat(ed.cols, ed.rows, false);
+    setSeg('#shapes', 'shape', ed.shape); syncShapeUI();
+    setTool(FX_TOOLS.includes(ed.tool) ? 'brush' : ed.tool);
+    setSeg('#finishes', 'finish', ed.finish);
+    $('#brushSize').value = $('#wearSize').value = ed.size;
+    borderIn.value = ed.border; $('#edBorderVal').textContent = ed.border.toFixed(1);
+    $('#stRot').value = design.r; $('#stSize').value = 100; syncPoseOut();
+    live.querySelectorAll('.fx').forEach(fx => { fx.style.webkitMaskImage = fx.style.maskImage = ''; });
+    live.classList.remove('pop'); void live.offsetWidth; live.classList.add('pop');
+    world.appendChild(live);
+    afterLayoutChange();
+    showTab('forma');
+    document.body.classList.add('designing');
+    const sd = $('#studio');
+    sd.classList.add('open');
+    requestAnimationFrame(() => { sd.classList.add('in'); focusDesign(); });
+  }
+
+  function closeDesign(back) {
+    if (!design) return;
+    const d = design, cx = d.col * CELL + ed.cols * CELL / 2, cy = d.row * CELL + ed.rows * CELL / 2;
+    drawing = false; curOp = null; drawId = null; hover = null;
+    design = null; liveFit = null;
+    clearTimeout(maskT);
+    live.remove();
+    ghost.style.display = 'none'; ghost.className = '';
+    stage.classList.remove('paintable');
+    document.body.classList.remove('designing');
+    const sd = $('#studio');
+    sd.classList.remove('in');
+    setTimeout(() => { if (!design) sd.classList.remove('open'); }, 450);
+    // si torna indietro con calma (lo zoom massimo normale è più basso di quello della creazione)
+    capHold = true;
+    const done = () => { capHold = false; clampCam(); };
+    if (back && beforeDesign) animateTo(beforeDesign.x, beforeDesign.y, Math.min(beforeDesign.z, Z_MAX), 650, done);
+    else animateTo(cx, cy, Math.min(cam.z, 1.5), 900, done);
+    dirty = true;
+  }
+
+  // schede del pannello
+  function showTab(t) {
+    document.querySelectorAll('.st-tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+    document.querySelectorAll('.st-body section').forEach(s => s.classList.toggle('on', s.dataset.tab === t));
+    $('.st-body').scrollTop = 0;
+    // lo strumento segue la scheda: Usura → graffio, Disegno → pennello
+    if (t === 'usura' && !FX_TOOLS.includes(ed.tool)) setTool('scratch');
+    if (t === 'disegno' && FX_TOOLS.includes(ed.tool)) setTool('brush');
+  }
+  document.querySelectorAll('.st-tabs button').forEach(b => { b.onclick = () => showTab(b.dataset.tab); });
+
+  // posa: rotazione e grandezza dentro le caselle
+  function syncPoseOut() {
+    $('#stRotVal').textContent = design.r + '°';
+    $('#stSizeVal').textContent = Math.round(design.s * 100) + '%';
+  }
+  $('#stRot').addEventListener('input', e => { if (!design) return; design.r = +e.target.value; syncPoseOut(); layoutLive(); });
+  $('#stSize').addEventListener('input', e => { if (!design) return; design.s = +e.target.value / 100; syncPoseOut(); layoutLive(); });
+  $('#stStraight').onclick = () => { $('#stRot').value = 0; $('#stRot').dispatchEvent(new Event('input')); };
+
+  $('#stClose').onclick = () => closeDesign(true);
+  $('#stUndo').onclick = edUndo;
+  $('#btnNew').onclick = () => { if (design) return; placing ? exitPlacing() : enterPlacing(); };
+  addEventListener('resize', () => { if (design) focusDesign(1); });
+
+  /* ============================================================
+     3) Paga = conferma il posto e attacca lo sticker (simulato)
+     ============================================================ */
+  function isBlank(c) {
+    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    for (let i = 3; i < d.length; i += 4) if (d[i] > 12) return false;
+    return true;
+  }
+  let paying = false;
+  $('#stPay').onclick = async () => {
+    if (!design || paying) return;
+    const R = artRegion(), c = makeCanvas(R.w, R.h), x = c.getContext('2d');
+    x.translate(-R.x, -R.y); composeFull(x);
+    if (isBlank(c)) { toast('Scrivi o disegna qualcosa prima'); showTab('disegno'); return; }
+    paying = true;
+    const btn = $('#stPay');
+    btn.disabled = true; btn.textContent = 'Pagamento…';
+    await new Promise(r => setTimeout(r, 700));
+    paying = false; btn.disabled = false;
+    const d = design;
+    if (!d) return;
+    // ricontrollo finale: sul sito vero lo farà il server, con le caselle "prenotate" durante il pagamento
+    if (!isFree(d.col, d.row, ed.cols, ed.rows)) {
+      updatePrice();
+      toast('Qualcuno ha appena preso questo posto: scegline un altro');
+      closeDesign(true);
+      return;
+    }
+    const blob = await canvasToBlob(c);
+    const st = {
+      id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+      col: d.col, row: d.row, cols: ed.cols, rows: ed.rows, r: d.r, s: d.s, finish: ed.finish,
+      blob, url: URL.createObjectURL(blob), cw: c.width, ch: c.height,
+      thumb: await makeThumb(blob, c.width, c.height), justAdded: true,
+    };
+    closeDesign(false);
+    addToWall(st);
+    updateStats();
+    DB.put(serialize(st));
+    toast('Sticker attaccato! (pagamento simulato)');
   };
 
   addEventListener('keydown', e => {
-    if (editorOpen) {
-      if (e.target.matches('input[type=text]')) return;
+    if (e.target.matches('input[type=text], select')) return;
+    if (design) {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); edUndo(); }
-      else if (e.key === 'Escape') closeEditor();
+      else if (e.key === 'Escape') closeDesign(true);
       return;
     }
-    if (e.key === 'Escape') {
-      if ($('#pay').classList.contains('open')) $('#payCancel').click();
-      else if (placing) $('#pbCancel').click();
-    }
+    if (e.key === 'Escape' && placing) exitPlacing();
   });
 
   /* ============================================================
