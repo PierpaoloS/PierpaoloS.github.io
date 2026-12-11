@@ -237,7 +237,7 @@ Il repo ha cambiato natura più volte. In ordine:
   superi il record compare "Nuovo record!".
 - `945f44f` (2026-12-11, dell'owner) — nuova pagina separata **`/sticker/`** ("Sticker Wall",
   `sticker/index.html` + `Muro.jpg`), staccata da Kotoba e dal portfolio.
-- *(commit successivo, 2026-12-11, non ancora pushato)* — **Sticker Wall sul telefono**: la barra
+- `9f8816f` (2026-12-11, pushato) — **Sticker Wall sul telefono**: la barra
   dei pulsanti in basso usciva dallo schermo (~55 px per lato su 375 px). Sotto i 560 px ora occupa
   tutta la larghezza: "Crea il tuo sticker" sopra, −/+/Tutto/Vista/Reset sotto. Vista PC invariata.
 
@@ -245,7 +245,7 @@ Il repo ha cambiato natura più volte. In ordine:
 
 ## 6. Stato attuale (aggiornato 2026-12-11)
 
-- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `04e3c53`).
+- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `9f8816f`).
 - **Root del dominio:** portfolio CV "Serrano Pierpaolo" (statico Bootstrap).
 - **`/sticker/`:** prototipo "Sticker Wall" dell'owner, pagina indipendente, adattata al telefono.
 - **`/kotoba/`:** Kotoba Swipe, PWA monofile. Mazzi: **Parole** (`w`), **Kana** (`kk` → hiragana+
