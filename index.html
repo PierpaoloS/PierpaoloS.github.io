@@ -1,494 +1,1808 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  
-  <meta name="copyright" content="MACode ID, https://www.macodeid.com/">
-  
-  <title>Serrano Pierpaolo Portfolio</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sticker Wall — test</title>
+<style>
+  :root {
+    --grain: none; --grain-size: 128px;
+    --fuchsia: #e6007e;
+    --fuchsia-hover: #ff1f93;
+    --fuchsia-soft: #ffe3f2;
+    --ui-solid: #ececf0;
+    --ui-line: #d4d4db;
+    --ui-text: #2a2a30;
+    --ui-muted: #85858f;
+    --dark: rgba(42, 42, 46, .92);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden; background: #050506;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    user-select: none; -webkit-user-select: none;
+  }
 
-  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-  
-  <link rel="stylesheet" type="text/css" href="themify-icons.css">
-  
-  <link rel="stylesheet" type="text/css" href="css/bootstrap.css">
+  /* ---------- scena ---------- */
+  #stage {
+    position: fixed; inset: 0; overflow: hidden;
+    perspective: 1600px; perspective-origin: 50% 50%;
+    touch-action: none; cursor: grab;
+  }
+  #stage.panning { cursor: grabbing; }
+  #stage.placing { cursor: crosshair; }
+  /* #view si inclina di pochi gradi; contiene canvas (muro + sticker lontani) e DOM (sticker vicini) */
+  #view {
+    position: absolute; inset: 0; transform-origin: 50% 50%;
+    --lx: 0; --ly: 0; --sx: 0; --sy: 3;
+  }
+  #cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #world { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
 
-  <link rel="stylesheet" type="text/css" href="vendor/animate/animate.css">
-  
-  <link rel="stylesheet" type="text/css" href="vendor/owl-carousel/owl.carousel.css">
-  
-  <link rel="stylesheet" type="text/css" href="vendor/perfect-scrollbar/css/perfect-scrollbar.css">
-  
-  <link rel="stylesheet" type="text/css" href="vendor/nice-select/css/nice-select.css">
-  
-  <link rel="stylesheet" type="text/css" href="vendor/fancybox/css/jquery.fancybox.min.css">
-  
-  <link rel="stylesheet" type="text/css" href="css/virtual.css">
-  
-  <link rel="stylesheet" type="text/css" href="css/topbar.virtual.css">
+  /* luce: faretto morbido che cade su muro e sticker */
+  #light {
+    position: absolute; inset: 0; pointer-events: none;
+    /* sfumatura ampia e "ease-out" (tanti stop): nessun bordo percepibile dell'alone */
+    background: radial-gradient(ellipse 95% 110% at calc(50% - var(--lx) * 3%) calc(48% - var(--ly) * 3%),
+      #ffffff 0%, #fdfdfd 15%, #f7f7f7 28%, #eeeeee 40%, #e3e3e3 52%,
+      #d7d7d7 64%, #cccccc 76%, #c3c3c3 88%, #bdbdbd 100%);
+    mix-blend-mode: multiply;
+  }
+  #sheen {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 70% 80% at calc(50% - var(--lx) * 15%) calc(45% - var(--ly) * 15%),
+      rgba(255,255,255,.07) 0%, rgba(255,255,255,.055) 25%, rgba(255,255,255,.03) 50%,
+      rgba(255,255,255,.01) 75%, rgba(255,255,255,0) 100%);
+    mix-blend-mode: soft-light;
+  }
+  /* grana finissima: rompe gli "scalini" che le sfumature scure creano sugli schermi */
+  #dither {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: var(--dither); background-size: 128px 128px;
+  }
+  #stage::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 110% 110% at center,
+      rgba(0,0,0,0) 45%, rgba(0,0,0,.04) 60%, rgba(0,0,0,.1) 72%,
+      rgba(0,0,0,.18) 84%, rgba(0,0,0,.26) 100%);
+  }
+
+  /* ---------- sticker "vicini" (DOM, con riflessi) ---------- */
+  .sticker {
+    position: absolute;
+    left: calc(var(--x) * 1px); top: calc(var(--y) * 1px);
+    width: calc(var(--w) * 1px); height: calc(var(--h) * 1px);
+    rotate: calc(var(--r) * 1deg);
+  }
+  .sticker.slap { animation: slap .5s cubic-bezier(.2, .9, .3, 1.2) both; }
+  @keyframes slap {
+    0%   { scale: 1.6; opacity: 0; }
+    60%  { scale: .95; opacity: 1; }
+    100% { scale: 1; }
+  }
+  .sticker .art {
+    position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+    filter:
+      drop-shadow(calc((var(--sx) * var(--c) + var(--sy) * var(--s)) * .5px)
+                  calc((var(--sy) * var(--c) - var(--sx) * var(--s)) * .5px)
+                  1px rgba(0,0,0,.6))
+      drop-shadow(0 0 .4px rgba(0,0,0,.6));
+  }
+  .fx {
+    position: absolute; inset: 0; overflow: hidden;
+    -webkit-mask-size: 100% 100%, var(--grain-size) var(--grain-size);
+    mask-size: 100% 100%, var(--grain-size) var(--grain-size);
+    -webkit-mask-repeat: no-repeat, repeat; mask-repeat: no-repeat, repeat;
+    -webkit-mask-composite: source-in; mask-composite: intersect;
+  }
+  /* la banda di luce dipende dalla posizione dello sticker sullo schermo (--px,--py)
+     e dall'inclinazione della vista (--lx,--ly): tutti riflettono la stessa luce */
+  .fx > i {
+    position: absolute; left: -100%; top: -100%; width: 300%; height: 300%;
+    rotate: calc(var(--r) * -1deg);
+    translate: calc((var(--lx) * 1.4 - var(--px)) * 30%) calc((var(--ly) * 1.4 - var(--py)) * 30%);
+  }
+  .fx.gloss { mix-blend-mode: screen; }
+  .fx.gloss > i {
+    background:
+      linear-gradient(112deg, rgba(255,255,255,0) 45.5%, rgba(255,255,255,.85) 49.6%,
+        rgba(255,255,255,.9) 50%, rgba(255,255,255,.85) 50.4%, rgba(255,255,255,0) 54.5%),
+      linear-gradient(112deg, rgba(255,255,255,0) 36%, rgba(255,255,255,.18) 50%, rgba(255,255,255,0) 64%);
+  }
+  .fx.holo { display: none; mix-blend-mode: color-dodge; opacity: .55; }
+  .fx.holo > i {
+    background: repeating-linear-gradient(115deg,
+      hsl(0 100% 60%) 0%, hsl(60 100% 60%) 3%, hsl(120 100% 60%) 6%,
+      hsl(180 100% 60%) 9%, hsl(240 100% 65%) 12%, hsl(300 100% 62%) 15%, hsl(360 100% 60%) 18%);
+  }
+  .sticker[data-finish="holo"] .fx.holo { display: block; }
+  .sticker[data-finish="matte"] .fx.gloss { opacity: .22; }
+
+  /* anteprima durante la scelta del posto */
+  #ghost { position: absolute; display: none; }
+  #ghost .foot {
+    position: absolute; inset: 0; border-radius: 3px;
+    border: 2px dashed #3ee08f; background: rgba(62, 224, 143, .12);
+  }
+  #ghost.bad .foot { border-color: #ff3b6b; background: rgba(255, 59, 107, .18); }
+  #ghost img { position: absolute; opacity: .9; }
+  #ghost.bad img { opacity: .45; }
+
+  /* ---------- UI ---------- */
+  .btn {
+    appearance: none; border: 0; cursor: pointer;
+    font: 600 14px/1 system-ui, sans-serif; color: var(--ui-text);
+    background: rgba(0,0,0,.05); padding: 11px 15px; border-radius: 11px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap;
+    transition: background .15s, transform .1s, color .15s, opacity .15s;
+  }
+  .btn:hover { background: rgba(0,0,0,.1); }
+  .btn:active { transform: scale(.96); }
+  .btn.primary { background: var(--fuchsia); color: #fff; }
+  .btn.primary:hover { background: var(--fuchsia-hover); }
+  .btn.off { opacity: .5; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .btn.ghost { background: #fff; border: 1.5px solid var(--ui-line); padding: 9px 12px; font-size: 13px; }
+  .btn.ghost:hover { border-color: #b9b9c2; background: #fff; }
+
+  #bar {
+    position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    display: flex; gap: 8px; align-items: center; padding: 8px;
+    background: var(--dark); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,.08); border-radius: 16px;
+    box-shadow: 0 12px 34px rgba(0,0,0,.5); z-index: 10;
+  }
+  #bar .btn { color: #e6e6ea; background: rgba(255,255,255,.06); }
+  #bar .btn:hover { background: rgba(255,255,255,.12); }
+  #bar .btn.primary { background: var(--fuchsia); color: #fff; }
+  #bar .btn.primary:hover { background: var(--fuchsia-hover); }
+  #bar .btn.sq { width: 40px; padding: 11px 0; }
+  #bar .sep { width: 1px; align-self: stretch; background: rgba(255,255,255,.12); margin: 2px; }
+
+  #brand {
+    position: fixed; top: 16px; left: 18px; z-index: 10; pointer-events: none;
+    font: 800 15px/1 system-ui, sans-serif; letter-spacing: .14em; color: var(--ui-solid);
+  }
+  #brand b { color: var(--fuchsia); }
+  #brand small { display: block; margin-top: 6px; font-weight: 500; letter-spacing: .02em; font-size: 12px; color: #9d9da6; }
+  #stats {
+    position: fixed; top: 14px; right: 16px; z-index: 10; pointer-events: none; text-align: right;
+    font: 700 14px/1.2 system-ui, sans-serif; color: var(--ui-solid);
+  }
+  #stats small { display: block; font-weight: 500; font-size: 12px; color: #9d9da6; }
+  #stats b { color: var(--fuchsia); }
+
+  #placeBanner {
+    position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 12;
+    display: none; align-items: center; gap: 12px; padding: 8px 8px 8px 16px;
+    background: var(--dark); color: #eee; border-radius: 14px; border: 1px solid rgba(255,255,255,.08);
+    font: 600 14px system-ui, sans-serif; box-shadow: 0 10px 30px rgba(0,0,0,.5);
+  }
+  #placeBanner.on { display: flex; }
+  #placeBanner b { color: #ff6db8; }
+  #placeBanner .btn { color: #e6e6ea; background: rgba(255,255,255,.08); padding: 8px 12px; }
+
+  /* pannelli chiari */
+  .modal {
+    position: fixed; inset: 0; z-index: 40; display: none;
+    align-items: center; justify-content: center;
+    background: rgba(5, 5, 8, .6); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  }
+  .modal.open { display: flex; }
+  .panel {
+    background: var(--ui-solid); color: var(--ui-text);
+    border: 1px solid rgba(255,255,255,.8); border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.55);
+  }
+  .panel h3 {
+    font: 700 11px/1 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ui-muted); margin: 12px 0 2px;
+  }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .panel input[type=text], .panel select {
+    background: #fff; color: var(--ui-text); border: 1.5px solid var(--ui-line); border-radius: 10px;
+    font: 500 14px system-ui, sans-serif; outline: none; padding: 9px 10px;
+    user-select: text; -webkit-user-select: text;
+  }
+  .panel input[type=text]:focus, .panel select:focus { border-color: var(--fuchsia); }
+  input[type=range] { accent-color: var(--fuchsia); cursor: pointer; margin: 0; }
+
+  .swatches { display: flex; gap: 6px; flex-wrap: wrap; }
+  .swatch {
+    width: 24px; height: 24px; border-radius: 50%; cursor: pointer; padding: 0;
+    border: 1px solid rgba(0,0,0,.15); appearance: none; -webkit-appearance: none;
+  }
+  .swatch.on { box-shadow: 0 0 0 2px var(--ui-solid), 0 0 0 4px var(--fuchsia); }
+  input.swatch[type=color] { background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red); overflow: hidden; }
+  input.swatch[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
+  input.swatch[type=color]::-webkit-color-swatch { border: none; border-radius: 50%; opacity: 0; }
+  input.swatch[type=color]::-moz-color-swatch { border: none; opacity: 0; }
+
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg button {
+    height: 38px; min-width: 38px; padding: 0 10px; border-radius: 10px; cursor: pointer;
+    background: #fff; border: 1.5px solid var(--ui-line); color: var(--ui-text);
+    font: 600 13px system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .seg button:hover { border-color: #b9b9c2; }
+  .seg button.on { border-color: var(--fuchsia); background: var(--fuchsia-soft); color: var(--fuchsia); }
+  .seg svg { width: 20px; height: 20px; }
+  .fmt { flex-direction: column; gap: 3px !important; height: auto !important; padding: 6px 8px !important; }
+  .fmt .cells { display: grid; gap: 1.5px; }
+  .fmt .cells span { width: 7px; height: 7px; border-radius: 1.5px; background: currentColor; opacity: .75; }
+  .fmt small { font-size: 10px; font-weight: 700; }
+
+  /* editor */
+  #editor .panel {
+    display: flex; gap: 20px; padding: 18px;
+    max-width: calc(100vw - 20px); max-height: calc(100vh - 20px); overflow: auto;
+  }
+  .ed-left { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .ed-canvas-wrap {
+    border-radius: 12px; border: 1.5px solid var(--ui-line); align-self: center;
+    background: conic-gradient(#dcdce2 25%, #f4f4f7 0 50%, #dcdce2 0 75%, #f4f4f7 0) 0 0 / 20px 20px;
+  }
+  #edCanvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: none; }
+  .ed-side { width: 270px; display: flex; flex-direction: column; gap: 6px; }
+  .title { font: 800 17px/1.2 system-ui, sans-serif; }
+  .title b { color: var(--fuchsia); }
+  .hint { font: 500 11.5px/1.35 system-ui, sans-serif; color: var(--ui-muted); }
+  .size-row { display: flex; align-items: center; gap: 10px; font: 600 13px system-ui, sans-serif; }
+  .size-row input { flex: 1; }
+  .size-row output { min-width: 26px; text-align: right; color: var(--ui-muted); font-variant-numeric: tabular-nums; }
+  .ed-foot { display: flex; align-items: center; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--ui-line); }
+  .ed-foot .price { margin-right: auto; font: 800 18px system-ui, sans-serif; white-space: nowrap; }
+  .ed-foot .price small { display: block; font: 500 11px system-ui, sans-serif; color: var(--ui-muted); }
+
+  /* pagamento */
+  #pay .panel { width: min(380px, calc(100vw - 24px)); padding: 20px; text-align: center; }
+  #payImg { max-width: 220px; max-height: 160px; margin: 6px auto 10px; display: block;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,.25)); }
+  #payInfo { font: 500 14px/1.5 system-ui, sans-serif; color: #55555e; }
+  #payTotal { font: 800 30px system-ui, sans-serif; margin: 8px 0 2px; }
+  #pay .note { font: 500 11px system-ui, sans-serif; color: var(--ui-muted); margin-bottom: 14px; }
+  #pay .row { justify-content: center; }
+
+  #toast {
+    position: fixed; left: 50%; top: 66px; transform: translate(-50%, -140px); z-index: 50;
+    background: var(--ui-solid); color: var(--ui-text); padding: 10px 16px 10px 14px; border-radius: 12px;
+    border-left: 4px solid var(--fuchsia); box-shadow: 0 10px 30px rgba(0,0,0,.45);
+    font: 600 14px system-ui, sans-serif; transition: transform .3s cubic-bezier(.3,1.4,.5,1);
+  }
+  #toast.on { transform: translate(-50%, 0); }
+
+  @media (max-width: 760px) {
+    #editor .panel { flex-direction: column; align-items: center; }
+    .ed-side { width: 100%; }
+    #brand small { display: none; }
+    .btn { padding: 10px; font-size: 13px; }
+  }
+</style>
 </head>
-<body class="theme-red">
-  
-  <!-- Back to top button -->
-  <div class="btn-back_to_top">
-    <span class="ti-arrow-up"></span>
-  </div>
-  
+<body>
 
-  
-  <div class="vg-page page-home" id="home" style="background-image: url(img/bg_image_1.png)"> <!-- background Image header -->
-    <!-- Navbar -->
-    <div class="navbar navbar-expand-lg navbar-dark sticky" data-offset="500">
-      <div class="container">
-        <a href="" class="navbar-brand">Online Portfolio</a>
-        <button class="navbar-toggler" data-toggle="collapse" data-target="#main-navbar" aria-expanded="true">
-          <span class="ti-menu"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="main-navbar">
-          <ul class="navbar-nav ml-auto">
-            <li class="nav-item active">
-              <a href="#home" class="nav-link" data-animate="scrolling">Home</a>
-            </li>
-            <li class="nav-item">
-              <a href="#about" class="nav-link" data-animate="scrolling">About</a>
-            </li>
-            <li class="nav-item">
-              <a href="#portfolio" class="nav-link" data-animate="scrolling">Portfolio</a>
-            </li>
-            <li class="nav-item">
-              <a href="#contact" class="nav-link" data-animate="scrolling">Contact</a>
-            </li>
-          </ul>
-          <ul class="nav ml-auto">
-            <li class="nav-item">
-              <button class="btn btn-fab btn-theme no-shadow">En</button>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div> <!-- End Navbar -->
-    <!-- Caption header -->
-    <div class="caption-header text-center wow zoomInDown">
-      <h5 class="fw-normal">Welcome</h5>
-      <h1 class="fw-light mb-4">I'm <b class="fg-theme">Pierpaolo</b> Serrano</h1>
-      <div class="badge">Innovative 3D Interactive Experiences Developer</div>
-    </div> <!-- End Caption header -->
-    <div class="floating-button"><span class="ti-mouse"></span></div>
+<img id="wallImg" src="Muro.jpg" alt="" hidden>
+
+<div id="stage">
+  <div id="view">
+    <canvas id="cv"></canvas>
+    <div id="world">
+      <div id="ghost"><div class="foot"></div><img alt=""></div>
+    </div>
+    <div id="light"></div>
+    <div id="sheen"></div>
+    <div id="dither"></div>
   </div>
-  
-  <div class="vg-page page-about" id="about">
-    <div class="container py-5">
+</div>
+
+<div id="brand">STICKER <b>WALL</b><small>Trascina per muoverti · rotella per lo zoom · 1 casella = 1 €</small></div>
+<div id="stats"></div>
+
+<div id="placeBanner">
+  <span>Scegli il posto · <b id="pbInfo"></b></span>
+  <button class="btn" id="pbCancel">Annulla</button>
+</div>
+
+<div id="bar">
+  <button class="btn primary" id="btnNew">✎ Crea il tuo sticker</button>
+  <span class="sep"></span>
+  <button class="btn sq" id="btnZoomOut" title="Allontana">−</button>
+  <button class="btn sq" id="btnZoomIn" title="Avvicina">+</button>
+  <button class="btn" id="btnFit" title="Vedi tutto il muro">⤢ Tutto</button>
+  <span class="sep"></span>
+  <button class="btn" id="btnTilt" title="Blocca/sblocca l'inclinazione">◐ Vista</button>
+  <button class="btn" id="btnReset" title="Svuota il muro (solo prototipo)">Reset</button>
+</div>
+
+<!-- editor -->
+<div id="editor" class="modal">
+  <div class="panel">
+    <div class="ed-left">
+      <div class="title">Crea il tuo <b>sticker</b></div>
+      <h3 style="margin-top:2px">Formato (1 casella = 1 €)</h3>
+      <div class="seg" id="formats"></div>
+      <div class="ed-canvas-wrap" id="edWrap"><canvas id="edCanvas"></canvas></div>
+    </div>
+    <div class="ed-side">
+      <h3>Forma</h3>
+      <div class="seg" id="shapes">
+        <button data-shape="circle"   title="Cerchio"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor"/></svg></button>
+        <button data-shape="oval"     title="Ovale"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="6.5" fill="currentColor"/></svg></button>
+        <button data-shape="triangle" title="Triangolo"><svg viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+        <button data-shape="square"   title="Quadrato"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5" fill="currentColor"/></svg></button>
+        <button data-shape="rect"     title="Rettangolo"><svg viewBox="0 0 24 24"><rect x="1.5" y="6" width="21" height="12" rx="2.5" fill="currentColor"/></svg></button>
+      </div>
+
+      <h3>Colore base</h3>
+      <div class="swatches" id="baseSw"></div>
+
+      <h3>Disegno</h3>
+      <div class="seg tools" id="tools">
+        <button data-tool="brush">✎ Pennello</button>
+        <button data-tool="eraser">⌫ Gomma</button>
+      </div>
+      <div class="swatches" id="brushSw"></div>
+      <div class="size-row">Spessore <input type="range" id="brushSize" min="3" max="90" value="16"></div>
       <div class="row">
-        <div class="col-lg-4 py-3">
-          <div class="img-place wow fadeInUp">
-            <img src="img/person.jpg" alt=""> <!-- Foto mia -->
-          </div>
-        </div>
-        <div class="col-lg-6 offset-lg-1 wow fadeInRight">
-          <h1 class="fw-light">Pierpaolo Serrano</h1>
-          <h5 class="fg-theme mb-3">Innovative 3D Interactive Experiences Developer</h5>
-          <p class="text-muted">Hello! I'm a 3D developer, and in recent years, I've honed my expertise in crafting immersive applications, 3D programming, as well as video and photo editing! My passion for video games, photography, and the entire realm of creativity has driven me to broaden my skill set in areas such as photography, video production, video game development, and 3D modeling. I'm enthusiastic about creating content that aligns with branding and everything related to crafting captivating experiences.</p>
-          <ul class="theme-list">
-            <li><b>From:</b> Santiago, Chile</li>
-            <li><b>Lives In:</b> Padua, Italy</li>
-            <li><b>Age:</b> 27</li>
-            <li><b>Gender:</b> Male</li>
-          </ul>
-        </div>
+        <button class="btn ghost" id="edUndo" title="Ctrl+Z">↶ Annulla</button>
+        <button class="btn ghost" id="edClear">Pulisci</button>
       </div>
-    </div>
-    
-    
-    <div class="container pt-5">
+
+      <h3>Imperfezioni</h3>
+      <div class="seg tools">
+        <button data-tool="scratch" title="Trascina dove vuoi il graffio">〰 Graffio</button>
+        <button data-tool="fold" title="Trascina lungo la linea della piega">⟋ Piega</button>
+        <button data-tool="tear" title="Trascina dove vuoi strappare (meglio vicino al bordo)">✂ Strappo</button>
+      </div>
+      <div class="hint">Trascina sullo sticker dove vuoi metterle · lo spessore regola graffi e strappi</div>
+
+      <h3>Testo</h3>
       <div class="row">
-        <div class="col-md-6 wow fadeInRight">
-          <h2 class="fw-normal">Education</h2>
-          <ul class="timeline mt-4 pr-md-5">
-            <li>
-              <div class="title">2023</div>
-              <div class="details">
-                <h5>Master's Degree in Computer Science</h5>
-                <small class="fg-theme">University of Milan, Milan</small>
-                <p>Courses taken: Artificial Intelligence, Computer Vision, Virtual Reality, 3D Video Games, Organization and Digitalization of Multimedia Libraries, Game & Level Design, Online Game Design.</p>
-              </div>
-            </li>
-            <li>
-              <div class="title">2019</div>
-              <div class="details">
-                <h5>Bachelor's Degree in Multimedia Science & Technologies</h5>
-                <small class="fg-theme">University of Udine, Udine</small>
-                <p>Courses taken: Mathematics: Video Editing, Creative Computing, Augmented Reality, Mobile Videogames Development.</p>
-              </div>
-            </li>
-            <li>
-              <div class="title">2015</div>
-              <div class="details">
-                <h5>Diploma in Computer Science</h5>
-                <small class="fg-theme">"F. Severi" Institute, Padua.</small>
-                <p>Courses taken: Mathematics, Computer and Telecommunication Systems Technologies and Design, Telecommunications, Systems and Networks, Chemistry, and Physics.</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-        <div class="col-md-6 wow fadeInRight" data-wow-delay="200ms">
-          <h2 class="fw-normal">Experience</h2>
-          <ul class="timeline mt-4 pr-md-5">
-            <li>
-              <div class="title">2023 - Current</div>
-              <div class="details">
-                <h5>The Room of Tech Innovations</h5>
-                <small class="fg-theme">Commisioned Work</small>
-                <p>Creation of a virtual reality experience that involves the creation of a virtual room. Inside this room, the user has the freedom to move physically and engage in various interactive activities.</p>
-              </div>
-            </li>
-            <li>
-              <div class="title">2023</div>
-              <div class="details">
-                <h5>Hotel Room Viewer</h5>
-                <small class="fg-theme">Commisioned Work</small>
-                <p>The task involved creating a virtual reality (VR) experience where a user could firsthand explore the various room offerings provided by a hotel.</p>
-              </div>
-            </li>
-            <li>
-              <div class="title">2022</div>
-              <div class="details">
-                <h5>Signs of the Elements</h5>
-                <small class="fg-theme">University Project</small>
-                <p>Group work (2 participants). The project involved the creation of a virtual reality video game for the Meta Quest 2 headset. This included the planning phase, asset creation, and game development.</p>
-              </div>
-            </li>
-            <li>
-              <div class="title">2019</div>
-              <div class="details">
-                <h5>Thron S.p.A.</h5>
-                <small class="fg-theme">Training internship</small>
-                <p>Training internship at the marketing department. Creating content to promote the company's brand, video editing, and photo editing.</p>
-              </div>
-            </li>
-            <li>
-              <div class="title">2017 - 2023</div>
-              <div class="details">
-                <h5>Restaurant "Tirovino"</h5>
-                <small class="fg-theme">Waiter</small>
-                <p>Welcoming customers and providing professional, friendly, and competent service. Monitoring and managing the dining room, responding to and handling guest requests.</p>
-              </div>
-            </li>
-            <li>
-              <div class="title">2013 - 2015</div>
-              <div class="details">
-                <h5>Resort “Planibel”</h5>
-                <small class="fg-theme">Head of the dining room.</small>
-                <p>Welcoming customers and providing professional, friendly, and competent service. Monitoring and managing the dining room, responding to and handling guest requests.</p>
-              </div>
-            </li>
-          </ul>
-        </div>
+        <input type="text" id="edText" placeholder="Scrivi…" maxlength="24" style="flex:1; min-width:0">
+        <select id="edFont" title="Carattere">
+          <option value="block">Blocco</option>
+          <option value="script">Corsivo</option>
+          <option value="serif">Elegante</option>
+          <option value="mono">Macchina</option>
+        </select>
+      </div>
+      <button class="btn ghost" id="edAddText" style="align-self:flex-start">＋ Aggiungi testo (col colore del pennello)</button>
+
+      <h3>Bordo e finitura</h3>
+      <div class="size-row">Bordo <input type="range" id="edBorder" min="0" max="12" step="0.5"><output id="edBorderVal"></output></div>
+      <div class="seg" id="finishes">
+        <button data-finish="gloss">Lucido</button>
+        <button data-finish="holo">Olografico</button>
+        <button data-finish="matte">Opaco</button>
+      </div>
+
+      <div class="ed-foot">
+        <div class="price"><span id="edPrice">1 €</span><small id="edPriceInfo">1 casella</small></div>
+        <button class="btn" id="edCancel">Chiudi</button>
+        <button class="btn primary" id="edOk">Scegli il posto →</button>
       </div>
     </div>
   </div>
- 
- 
-  <!-- Cosa posso fare?? -->
-  <div class="vg-page page-service">
-    <div class="container">
-      <div class="text-center wow fadeInUp">
-        <div class="badge badge-subhead">Service</div>
-      </div>
-      <h1 class="fw-normal text-center wow fadeInUp">What can i do?</h1>
-      <div class="row mt-5">
-        <div class="col-md-6 col-lg-4 col-xl-3">
-          <div class="card card-service wow fadeInUp">
-            <div class="icon">
-              <img src="img/Premierelogo.png" width="100" 
-              height="100" alt=""> 
-            </div>
-            <div class="caption">
-              <h4 class="fg-theme">Video Editing</h4>
-              <p>In the core of my passion for videos lies their editing. Over the years, I've become deeply interested in this field and expanded my knowledge, reaching a good understanding of Premiere Pro.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4 col-xl-3">
-          <div class="card card-service wow fadeInUp">
-            <div class="icon">
-              <img src="img/Unitylogo.png" width="100" 
-              height="100" alt=""> 
-            </div>
-            <div class="caption">
-              <h4 class="fg-theme">3D Application Development</h4>
-              <p>In recent years, I have specialized in programming AR, VR, and XR applications to provide various types of immersive experiences.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4 col-xl-3">
-          <div class="card card-service wow fadeInUp">
-            <div class="icon">
-              <img src="img/Blenderlogo.png" width="100" 
-              height="100" alt=""> 
-            </div>
-            <div class="caption">
-              <h4 class="fg-theme">3D Modeling</h4>
-              <p>Currently, I am delving into 3D modeling. While my knowledge in this field is at a basic level for now, I aim to expand my expertise in this area.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4 col-xl-3">
-          <div class="card card-service wow fadeInUp">
-            <div class="icon">
-              <img src="img/CreativeLogo.png" width="100" 
-              height="100" alt=""> 
-            </div>
-            <div class="caption">
-              <h4 class="fg-theme">Creating Contents</h4>
-              <p>I have always considered myself a highly creative individual. From photography and photo editing to video production and even 3D programming, content creation in line with branding or similar themes has consistently been a strong point of interest for me that I am learning to nurture and enhance over time.</p>
-            </div>
-          </div>
-        </div>
-      </div>
+</div>
+
+<!-- pagamento (simulato) -->
+<div id="pay" class="modal">
+  <div class="panel">
+    <div class="title">Attacca il tuo <b>sticker</b></div>
+    <img id="payImg" alt="">
+    <div id="payInfo"></div>
+    <div id="payTotal"></div>
+    <div class="note">Pagamento simulato: in questo prototipo non viene addebitato nulla.</div>
+    <div class="row">
+      <button class="btn" id="payCancel">Annulla</button>
+      <button class="btn primary" id="payOk">Paga</button>
     </div>
   </div>
-  <!-- Lista clienti e progetti realizati - COMMENTATA
-  <div class="vg-page page-funfact" style="background-image: url(img/bg_banner.jpg);"> 
-    <div class="container">
-      <div class="row section-counter">
-        <div class="col-md-6 col-lg-3 py-4 wow fadeIn">
-          <h1 class="number" data-number="768">768</h1>
-          <span>Clients</span>
-        </div>
-        <div class="col-md-6 col-lg-3 py-4 wow fadeIn">
-          <h1 class="number" data-number="230">230</h1>
-          <span>Project Compleate</span>
-        </div>
-        <div class="col-md-6 col-lg-3 py-4 wow fadeIn">
-          <h1 class="number" data-number="97">97</h1>
-          <span>Project Ongoing</span>
-        </div>
-        <div class="col-md-6 col-lg-3 py-4 wow fadeIn">
-          <h1 class="number" data-number="699">699</h1>
-          <span>Client Satisfaction</span>
-        </div>
-      </div>
-    </div>
-  </div>
-  -->
-  
-  
-  <!-- Portfolio page -->
-  <div class="vg-page page-portfolio" id="portfolio">
-    <div class="container">
-      <div class="text-center wow fadeInUp">
-        <div class="badge badge-subhead">Portfolio</div>
-      </div>
-      <h1 class="text-center fw-normal wow fadeInUp">See some of my works!</h1>
-      <div class="filterable-button py-3 wow fadeInUp" data-toggle="selected">
-        <button class="btn btn-theme-outline selected" data-filter="*">All</button>
-        <button class="btn btn-theme-outline" data-filter=".apps">Android Apps</button>
-        <button class="btn btn-theme-outline" data-filter=".ar">AR</button>
-        <button class="btn btn-theme-outline" data-filter=".ios">IOS Apps</button>
-        <button class="btn btn-theme-outline" data-filter=".vr">VR</button>
-        <button class="btn btn-theme-outline" data-filter=".graphic">Video Edits</button>
-        <button class="btn btn-theme-outline" data-filter=".university">University Project</button>
-        <button class="btn btn-theme-outline" data-filter=".client">Commissioned work</button>
-        <button class="btn btn-theme-outline" data-filter=".personal">Personal Project</button>
-      </div>
+</div>
 
-      <div class="gridder my-3">
-        <!-- AR Puzzle
-        <div class="grid-item apps ar client zoomIn">
-          <div class="img-place" data-src="img/work/work-1.PNG" data-fancybox data-caption="<h5 class='fg-theme'>AR Puzzle App</h5> <p>Augmented Reality, Gaming</p>">
-            <img src="img/work/work-1.PNG" alt="">
-            <div class="img-caption">
-              <h5 class="fg-theme">AR Puzzle App</h5>
-              <p>Augmented Reality, Gaming</p>
-            </div>
-          </div>
-        </div> 
-      -->
-      <!-- Innovation Room -->
-      <div class="grid-item vr client wow zoomIn"> 
-        <div class="img-place" data-src="img/work/work-11.png" data-fancybox data-caption="<h5 class='fg-theme'>Room of Innovations</h5> <p>Virtual Reality, Immersive</p>">
-          <img src="img/work/work-11.png" alt="">
-          <div class="img-caption">
-            <h5 class="fg-theme">Room of Innovations</h5>
-            <p>Virtual Reality, Immersive</p>
-          </div>
-        </div>
-      </div>
-      <!-- FCK Football Club -->
-        <div class="grid-item apps ar client zoomIn">
-          <div class="img-place" data-src="img/work/work-2.PNG" data-fancybox data-caption="<h5 class='fg-theme'>FCK Football club App</h5> <p>Augmented Reality, Promoting</p>">
-            <img src="img/work/work-2.PNG" alt="">
-            <div class="img-caption">
-              <h5 class="fg-theme">FCK Football club App</h5>
-              <p>Augmented Reality, Promoting</p>
-            </div>
-          </div>
-        </div>
-        <!-- Streetwear -->
-        <div class="grid-item ios ar university wow zoomIn">
-          <div class="img-place" data-src="img/work/work-3.PNG" data-fancybox data-caption="<h5 class='fg-theme'>StreetweAR</h5> <p>Augmented Reality, Promoting</p>">
-            <img src="img/work/work-3.PNG" alt="">
-            <div class="img-caption">
-              <h5 class="fg-theme">StreetweAR</h5>
-              <p>Augmented Reality, Promoting</p>
-            </div>
-          </div>
-        </div>
-        <!-- Rick Instagram -->
-        <div class="grid-item ar personal ios apps wow zoomIn">
-          <div class="img-place" data-src="img/work/work-4.PNG" data-fancybox data-caption="<h5 class='fg-theme'>Rick's Portal Gun Instagram filter</h5> <p>Augmented Reality, Immersive</p>">
-            <img src="img/work/work-4.PNG" alt="">
-            <div class="img-caption">
-              <h5 class="fg-theme">Rick's Portal Gun Instagram filter</h5>
-              <p>Augmented Reality, Immersive</p>
-            </div>
-          </div>
-        </div>
-        <!-- DrunkWalk -->
-        <div class="grid-item apps university zoomIn">
-          <div class="img-place" data-src="img/work/work-5.PNG" data-fancybox data-caption="<h5 class='fg-theme'>Drunk Walk</h5> <p>Gaming</p>">
-            <img src="img/work/work-5.PNG" alt="">
-            <div class="img-caption">
-              <h5 class="fg-theme">Drunk Walk</h5>
-              <p>Gaming</p>
-            </div>
-          </div>
-        </div>
-        <!-- CinemaAR -->
-        <div class="grid-item apps ar client wow zoomIn">
-          <div class="img-place" data-src="img/work/work-6.PNG" data-fancybox data-caption="<h5 class='fg-theme'>Cinema AR App</h5> <p>Augmented Reality, Promoting</p>">
-            <img src="img/work/work-6.PNG" alt="">
-            <div class="img-caption">
-              <h5 class="fg-theme">Cinema AR App</h5>
-              <p>Augmented Reality, Promoting</p>
-            </div>
-          </div>
-        </div>
-        <!-- ArchitectAR -->
-        <div class="grid-item client ar apps wow zoomIn">
-          <div class="img-place" data-src="img/work/work-7.PNG" data-fancybox data-caption="<h5 class='fg-theme'>Building Internals</h5> <p>Augmented Reality, Demo</p>">
-            <img src="img/work/work-7.PNG" alt="">
-            <div class="img-caption">
-              <h5 class="fg-theme">Building Internals</h5>
-              <p>Augmented Reality, Demo</p>
-            </div>
-          </div>
-        </div>
-        <!-- SOTE VR -->
-        <div class="grid-item vr university wow zoomIn">
-          <div class="img-place" data-src="img/work/work-8.PNG" data-fancybox data-caption="<h5 class='fg-theme'>Signs of the Elements</h5> <p>Virtual Reality, Gaming</p>">
-            <img src="img/work/work-8.PNG" alt="">
-            <div class="img-caption">
-              <h5 class="fg-theme">Signs of the Elements</h5>
-              <p>Virtual Reality, Gaming</p>
-            </div>
-          </div>
-        </div>
-        <!-- Hotel VR -->
-        <div class="grid-item vr client wow zoomIn">
-          <div class="img-place" data-src="img/work/work-9.PNG" data-fancybox data-caption="<h5 class='fg-theme'>Hotel Room Viewer</h5> <p>Virtual Reality, Promotinge</p>">
-            <img src="img/work/work-9.PNG" alt="">
-            <div class="img-caption">
-              <h5 class="fg-theme">Hotel Room Viewer</h5>
-              <p>Virtual Reality, Promoting</p>
-            </div>
-          </div>
-        </div>
-        <!-- RickMortyXR -->
-        <div class="grid-item vr personal ar wow zoomIn">
-          <div class="img-place" data-src="img/work/work-10.PNG" data-fancybox data-caption="<h5 class='fg-theme'>Rick's Portal Gun XR</h5> <p>Virtual Reality, Augmented Reality, Gaming, Immersive</p>">
-            <img src="img/work/work-10.PNG" alt="">
-            <div class="img-caption">
-              <h5 class="fg-theme">Rick's Portal Gun XR</h5>
-              <p>Virtual Reality, Augmented Reality, Gaming, Immersive</p>
-            </div>
-          </div>
-        </div>
-        <!-- Testing Bug
-        <div class="grid-item vr client wow zoomIn"> 
-          <div class="img-place" data-src="img/work/work-11.png" data-fancybox data-caption="<h5 class='fg-theme'>The Room of Tech Innovations</h5> <p>Virtual Reality, Immersive</p>">
-            <img src="img/work/work-11.PNG" alt="">
-            <div class="img-caption">
-              <h5 class="fg-theme">The Room of Tech Innovations</h5>
-              <p>Virtual Reality, Immersive</p>
-            </div>
-          </div>
-        </div>
-       -->
-      </div> <!-- End gridder -->
-      <div class="text-center wow fadeInUp">
-        <a href="https://youtu.be/c66MegoOWsQ" class="btn btn-theme">Portfolio Video</a>
-      </div>
-    </div>
-  </div> <!-- End Portfolio page -->
+<div id="toast"></div>
 
-  <!-- Footer -->
-  <div class="vg-footer" id="contact">
-    <h1 class="text-center">Online Portfolio</h1>
-    <div class="container">
-      <div class="row">
-        
-        <div class="col-md-6 col-lg-3 py-3">
-          <div class="float-lg-right">
-            <p>My Channels</p>
-            <hr class="divider">
-            <ul class="list-unstyled">
-              <li><a href="https://www.fiverr.com/pierpaolos?up_rollout=true">Fiverr</a></li>
-              <li><a href="https://www.linkedin.com/in/pierpaolo-serrano-0ba9a9195/">Linkedin</a></li>
-              <li><a href="#">Twitter</a></li>
-          
-            </ul>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3 py-3">
-          <div class="float-lg-right">
-            <p></p>
-            </ul>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3 py-3">
-          <div class="float-lg-right">
-            <p>Contact me</p>
-            <hr class="divider">
-            <ul class="list-unstyled">
-              <li>serrano.pierpaolo96@yahoo.it</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      
-    </div>
-  </div> <!-- End footer -->
-  
-  
-  <script src="js/jquery-3.5.1.min.js"></script>
-    
-  <script src="js/bootstrap.bundle.min.js"></script>
-    
-  <script src="vendor/owl-carousel/owl.carousel.min.js"></script>
-    
-  <script src="vendor/perfect-scrollbar/js/perfect-scrollbar.js"></script>
-    
-  <script src="vendor/isotope/isotope.pkgd.min.js"></script>
-    
-  <script src="vendor/nice-select/js/jquery.nice-select.min.js"></script>
-    
-  <script src="vendor/fancybox/js/jquery.fancybox.min.js"></script>
+<script>
+(() => {
+  'use strict';
 
-  <script src="vendor/wow/wow.min.js"></script>
+  /* ============================================================
+     Costanti
+     ============================================================ */
+  const COLS = 250, ROWS = 200;            // 250 × 200 = 50.000 caselle
+  const CELL = 100;                        // lato casella in px "mondo"
+  const WORLD_W = COLS * CELL, WORLD_H = ROWS * CELL;
+  const PRICE_PER_CELL = 1;                // €
+  const FORMATS = [                        // massimo 4 caselle: in fila o a quadrato
+    [1, 1], [2, 1], [3, 1], [4, 1], [1, 2], [1, 3], [1, 4], [2, 2],
+  ];
+  const PPC = 256;                         // risoluzione disegno: px per casella
+  const PAD = Math.round(PPC * 0.12) + 2;  // margine per il bordo bianco
+  const FIT_MARGIN = 0.06;                 // spazio libero dentro la casella (frazione)
+  const MAX_TILT = 4.5, PERSP = 1600, VIEW_SCALE = 1.08;
+  const OV_PX = 16;                        // sotto questi px per casella: immagine panoramica
+  const RICH_PX = 72;                      // da questi px per casella: sticker DOM con riflessi
+  const OV_SCALE = 6;                      // px per casella della panoramica
+  const DEFAULT_BORDER = 5;                // % della casella
 
-  <script src=".vendor/animateNumber/jquery.animateNumber.min.js"></script>
+  const $ = s => document.querySelector(s);
+  const stage = $('#stage'), view = $('#view'), world = $('#world');
+  const cv = $('#cv'), ctx = cv.getContext('2d');
+  const wallImg = $('#wallImg');
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const fmtEuro = n => n.toLocaleString('it-IT') + ' €';
 
-  <script src="vendor/waypoints/jquery.waypoints.min.js"></script>
+  /* ============================================================
+     Stato
+     ============================================================ */
+  const occ = new Int32Array(COLS * ROWS);   // 0 = libera, altrimenti indice sticker + 1
+  const stickers = [];
+  const ov = makeCanvas(COLS * OV_SCALE, ROWS * OV_SCALE), ovCtx = ov.getContext('2d');
+  const cam = { x: WORLD_W / 2, y: WORLD_H / 2, z: 0.9 };
+  let W = innerWidth, H = innerHeight, dpr = 1;
+  let dirty = true;
+  let placing = null;                         // bozza in attesa di posto
 
-  <script src="js/google-maps.js"></script>
-    
-  <script src="js/topbar-virtual.js"></script>
+  function makeCanvas(w, h) {
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h));
+    return c;
+  }
+  const canvasToBlob = c => new Promise(r => c.toBlob(r, 'image/png'));
 
-  <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAIA_zqjFMsJM_sxP9-6Pde5vVCTyJmUHM&callback=initMap"></script>
-  
+  /* ============================================================
+     Vista inclinata: matrice per convertire schermo → piano del muro
+     ============================================================ */
+  const tiltT = { x: 0, y: 0 }, tilt = { x: 0, y: 0 };
+  let tiltEnabled = true, gyro = false, viewM = new DOMMatrix();
+
+  function updateViewMatrix(rx, ry) {
+    const cx = W / 2, cy = H / 2;
+    const P = new DOMMatrix(); P.m34 = -1 / PERSP;
+    viewM = new DOMMatrix().translate(cx, cy).multiply(P).scale(VIEW_SCALE)
+      .rotateAxisAngle(1, 0, 0, rx).rotateAxisAngle(0, 1, 0, ry).translate(-cx, -cy);
+  }
+  // punto sullo schermo → coordinate locali del piano inclinato (risolve la prospettiva)
+  function toLocal(sx, sy) {
+    const m = viewM;
+    const a1 = m.m11 - sx * m.m14, b1 = m.m21 - sx * m.m24, c1 = sx * m.m44 - m.m41;
+    const a2 = m.m12 - sy * m.m14, b2 = m.m22 - sy * m.m24, c2 = sy * m.m44 - m.m42;
+    const det = a1 * b2 - a2 * b1;
+    return { x: (c1 * b2 - c2 * b1) / det, y: (a1 * c2 - a2 * c1) / det };
+  }
+  const localToWorld = p => ({ x: cam.x + (p.x - W / 2) / cam.z, y: cam.y + (p.y - H / 2) / cam.z });
+  const worldToLocal = (x, y) => ({ x: W / 2 + (x - cam.x) * cam.z, y: H / 2 + (y - cam.y) * cam.z });
+  const screenToWorld = (sx, sy) => localToWorld(toLocal(sx, sy));
+
+  let panning = null;
+  addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch' || gyro || panning) return;
+    tiltT.x = (e.clientX / W) * 2 - 1;
+    tiltT.y = (e.clientY / H) * 2 - 1;
+  });
+  document.documentElement.addEventListener('mouseleave', () => { tiltT.x = tiltT.y = 0; });
+  addEventListener('deviceorientation', e => {
+    if (e.gamma == null) return;
+    gyro = true;
+    tiltT.x = clamp(e.gamma / 20, -1, 1);
+    tiltT.y = clamp((e.beta - 40) / 20, -1, 1);
+  });
+  addEventListener('pointerdown', function askGyro() {
+    removeEventListener('pointerdown', askGyro);
+    if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      DeviceOrientationEvent.requestPermission().catch(() => {});
+    }
+  });
+  $('#btnTilt').onclick = () => {
+    tiltEnabled = !tiltEnabled;
+    $('#btnTilt').classList.toggle('off', !tiltEnabled);
+    toast(tiltEnabled ? 'Inclinazione attiva' : 'Vista bloccata');
+  };
+
+  /* ============================================================
+     Camera: zoom e trascinamento
+     ============================================================ */
+  const zMin = () => Math.min(W / WORLD_W, H / WORLD_H) * 0.92;
+  const Z_MAX = 2.8;
+  function clampCam() {
+    cam.z = clamp(cam.z, zMin(), Z_MAX);
+    const hw = W / 2 / cam.z, hh = H / 2 / cam.z;
+    cam.x = WORLD_W > hw * 2 ? clamp(cam.x, hw * 0.3, WORLD_W - hw * 0.3) : WORLD_W / 2;
+    cam.y = WORLD_H > hh * 2 ? clamp(cam.y, hh * 0.3, WORLD_H - hh * 0.3) : WORLD_H / 2;
+    dirty = true;
+  }
+  function zoomAt(sx, sy, z) {
+    const L = toLocal(sx, sy), before = localToWorld(L);
+    cam.z = clamp(z, zMin(), Z_MAX);
+    cam.x = before.x - (L.x - W / 2) / cam.z;
+    cam.y = before.y - (L.y - H / 2) / cam.z;
+    clampCam();
+  }
+  function animateTo(x, y, z, ms = 600) {
+    const s = { ...cam }, t0 = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - t0) / ms), k = 1 - Math.pow(1 - t, 3);
+      // zoom in scala logaritmica: movimento più naturale
+      cam.z = Math.exp(Math.log(s.z) + (Math.log(z) - Math.log(s.z)) * k);
+      cam.x = s.x + (x - s.x) * k; cam.y = s.y + (y - s.y) * k;
+      clampCam();
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  stage.addEventListener('wheel', e => {
+    e.preventDefault();
+    zoomAt(e.clientX, e.clientY, cam.z * Math.exp(-e.deltaY * 0.0015));
+  }, { passive: false });
+
+  const pointers = new Map();
+  let pinch = null;
+  stage.addEventListener('pointerdown', e => {
+    try { stage.setPointerCapture(e.pointerId); } catch {}
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 1) {
+      panning = { sx: e.clientX, sy: e.clientY, cx: cam.x, cy: cam.y, start: toLocal(e.clientX, e.clientY), moved: false };
+    } else if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: cam.z };
+      panning = null;
+    }
+  });
+  stage.addEventListener('pointermove', e => {
+    if (pointers.has(e.pointerId)) pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, pinch.z * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d);
+      return;
+    }
+    if (panning) {
+      if (Math.hypot(e.clientX - panning.sx, e.clientY - panning.sy) > 5) {
+        panning.moved = true; stage.classList.add('panning');
+      }
+      if (panning.moved) {
+        const p = toLocal(e.clientX, e.clientY);
+        cam.x = panning.cx - (p.x - panning.start.x) / cam.z;
+        cam.y = panning.cy - (p.y - panning.start.y) / cam.z;
+        clampCam();
+      }
+    }
+    if (placing) updateGhost(e.clientX, e.clientY);
+  });
+  function endPointer(e) {
+    const wasClick = panning && !panning.moved && pointers.size === 1;
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) pinch = null;
+    if (wasClick && placing && e.type === 'pointerup') tryPlace(e.clientX, e.clientY);
+    if (!pointers.size) { panning = null; stage.classList.remove('panning'); }
+  }
+  stage.addEventListener('pointerup', endPointer);
+  stage.addEventListener('pointercancel', endPointer);
+
+  $('#btnZoomIn').onclick = () => animateTo(cam.x, cam.y, cam.z * 1.8, 350);
+  $('#btnZoomOut').onclick = () => animateTo(cam.x, cam.y, cam.z / 1.8, 350);
+  $('#btnFit').onclick = () => animateTo(WORLD_W / 2, WORLD_H / 2, zMin(), 700);
+
+  /* ============================================================
+     Rendering
+     ============================================================ */
+  function resize() {
+    W = innerWidth; H = innerHeight; dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    clampCam();
+  }
+  addEventListener('resize', resize);
+
+  function visibleRect() {
+    const m = 0.12;
+    const hw = W / 2 / cam.z * (1 + m), hh = H / 2 / cam.z * (1 + m);
+    return { x0: cam.x - hw, y0: cam.y - hh, x1: cam.x + hw, y1: cam.y + hh };
+  }
+  const intersects = (st, v) => st.fx < v.x1 && st.fx + st.fw > v.x0 && st.fy < v.y1 && st.fy + st.fh > v.y0;
+
+  /* Muro senza ripetizioni visibili:
+     1) una grande texture (WALL_TILE px mondo) fatta di tanti ritagli casuali della foto con bordi sfumati
+        e sovrapposti, disegnati "a capo" sui bordi → si ripete senza giunture e senza assi di simmetria;
+     2) sopra, macchie ampie di rumore con un periodo diverso (MACRO) → la ripetizione non si nota
+        nemmeno da lontano. Il seme è fisso: il muro è identico per tutti i visitatori. */
+  const WALL_TILE = 3000;   // periodo della texture in px mondo (= 30 caselle)
+  const TEX_PX = 2400;      // risoluzione della texture (1 px foto = 1 px texture)
+  const MACRO = 7300;       // periodo delle macchie, volutamente non multiplo di WALL_TILE
+  const MACRO_N = 128;
+  let wallTex = null, macroTex = null;
+
+  function rng(seed) {     // generatore pseudo-casuale con seme (mulberry32)
+    return () => {
+      seed = seed + 0x6D2B79F5 | 0;
+      let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  function buildWallTexture() {
+    const iw = wallImg.naturalWidth, ih = wallImg.naturalHeight;
+    const rand = rng(20261210), T = TEX_PX;
+    const tex = makeCanvas(T, T), t = tex.getContext('2d');
+
+    // base: parte centrale a specchio (4×4, quindi senza giunture) — finisce quasi tutta coperta
+    const B = T / 4, bx = (iw - B) / 2, by = (ih - B) / 2;
+    for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) {
+      t.save();
+      t.translate(i * B + (i & 1 ? B : 0), j * B + (j & 1 ? B : 0));
+      t.scale(i & 1 ? -1 : 1, j & 1 ? -1 : 1);
+      t.drawImage(wallImg, bx, by, B, B, 0, 0, B, B);
+      t.restore();
+    }
+
+    // ritagli sfumati presi da punti casuali della foto (lontano dai bordi vignettati)
+    const PS = 720, patches = [];
+    for (let k = 0; k < 12; k++) {
+      const p = makeCanvas(PS, PS), pc = p.getContext('2d');
+      const sx = iw * 0.1 + rand() * (iw * 0.8 - PS);
+      const sy = ih * 0.14 + rand() * (ih * 0.72 - PS);
+      pc.save();
+      if (rand() < .5) { pc.translate(PS, 0); pc.scale(-1, 1); }
+      pc.drawImage(wallImg, sx, sy, PS, PS, 0, 0, PS, PS);
+      pc.restore();
+      const g = pc.createRadialGradient(PS / 2, PS / 2, 0, PS / 2, PS / 2, PS / 2);
+      g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(.5, 'rgba(0,0,0,.95)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      pc.globalCompositeOperation = 'destination-in';
+      pc.fillStyle = g; pc.fillRect(0, 0, PS, PS);
+      patches.push(p);
+    }
+    const N = 8, step = T / N;
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const cx = (i + .5) * step + (rand() - .5) * step * .8;
+      const cy = (j + .5) * step + (rand() - .5) * step * .8;
+      const p = patches[Math.floor(rand() * patches.length)];
+      const rot = Math.floor(rand() * 4) * Math.PI / 2;
+      for (const ox of [-T, 0, T]) for (const oy of [-T, 0, T]) {      // "a capo": la texture resta continua
+        const x = cx + ox, y = cy + oy;
+        if (x < -PS / 2 || x > T + PS / 2 || y < -PS / 2 || y > T + PS / 2) continue;
+        t.save(); t.translate(x, y); t.rotate(rot); t.drawImage(p, -PS / 2, -PS / 2); t.restore();
+      }
+    }
+    wallTex = tex;
+    // colore medio della texture (riduzioni successive 2×2 → 1 px): usato quando si guarda da lontano
+    let m = tex;
+    while (m.width > 1 || m.height > 1) {
+      const n = makeCanvas(Math.max(1, m.width >> 1), Math.max(1, m.height >> 1)), nx = n.getContext('2d');
+      nx.imageSmoothingQuality = 'high';
+      nx.drawImage(m, 0, 0, n.width, n.height);
+      m = n;
+    }
+    wallMean = m;
+    dirty = true;
+  }
+  let wallMean = null;
+
+  /* ---------- imperfezioni del muro ----------
+     Sparse con un generatore a seme per "zona" (DECAL_CHUNK): non si ripetono mai e sono uguali per tutti. */
+  const DECAL_CHUNK = 700;
+  const decals = {};
+  const chunkCache = new Map();
+
+  function sprite(w, h, draw) {
+    const c = makeCanvas(w, h);
+    draw(c.getContext('2d'), w, h);
+    return { c, w: c.width, h: c.height };
+  }
+  function buildDecals() {
+    const rand = rng(1337), R = (a, b) => a + rand() * (b - a);
+    const blotches = (x, s, rgb, a0, a1) => {
+      for (let i = 0; i < 16; i++) {
+        const r = R(s * .12, s * .3), cx = R(r, s - r), cy = R(r, s - r);
+        const g = x.createRadialGradient(cx, cy, 0, cx, cy, r);
+        g.addColorStop(0, `rgba(${rgb},${R(a0, a1)})`); g.addColorStop(1, `rgba(${rgb},0)`);
+        x.fillStyle = g; x.fillRect(0, 0, s, s);
+      }
+    };
+    // macchie scure e chiazze di vernice più chiara
+    decals.stain = Array.from({ length: 6 }, () => { const s = Math.round(R(220, 520)); return sprite(s, s, x => blotches(x, s, '0,0,0', .03, .07)); });
+    decals.patch = Array.from({ length: 4 }, () => { const s = Math.round(R(180, 420)); return sprite(s, s, x => blotches(x, s, '255,255,255', .006, .016)); });
+    // scrostature: vernice saltata che lascia vedere l'intonaco
+    decals.chip = Array.from({ length: 8 }, () => {
+      const s = Math.round(R(14, 46));
+      return sprite(s + 6, s + 6, x => {
+        x.beginPath();
+        const n = 11, sq = R(.55, 1);
+        for (let i = 0; i < n; i++) {
+          const a = i / n * Math.PI * 2, r = s / 2 * R(.5, 1);
+          x.lineTo(s / 2 + 3 + Math.cos(a) * r, s / 2 + 3 + Math.sin(a) * r * sq);
+        }
+        x.closePath();
+        x.fillStyle = `rgba(92,92,96,${R(.28, .5)})`; x.fill();
+        x.save(); x.clip(); x.lineWidth = 3; x.strokeStyle = 'rgba(255,255,255,.1)'; x.stroke(); x.restore();
+        x.lineWidth = 1; x.strokeStyle = 'rgba(0,0,0,.5)'; x.stroke();
+      });
+    });
+    // colature verticali
+    decals.drip = Array.from({ length: 5 }, () => {
+      const w = Math.round(R(8, 16)), h = Math.round(R(160, 520)), a = R(.08, .15), ph = R(0, 6);
+      return sprite(w, h, x => {
+        const g = x.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(.7, `rgba(0,0,0,${a * .6})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+        x.strokeStyle = g; x.lineCap = 'round'; x.lineWidth = w * .42;
+        x.beginPath();
+        for (let y = 2; y < h - 2; y += 6) x.lineTo(w / 2 + Math.sin(y * .02 + ph) * w * .15, y);
+        x.stroke();
+        x.fillStyle = `rgba(0,0,0,${a * .5})`;
+        x.beginPath(); x.arc(w / 2, h * .72, w * .32, 0, Math.PI * 2); x.fill();
+      });
+    });
+    // graffi chiari sottili
+    decals.scratch = Array.from({ length: 8 }, () => {
+      const w = Math.round(R(60, 220)), h = 26;
+      return sprite(w, h, x => {
+        x.lineCap = 'round';
+        const lines = 1 + Math.floor(rand() * 3);
+        for (let k = 0; k < lines; k++) {
+          const y0 = R(6, h - 6), bend = R(-6, 6), x0 = R(0, w * .2), x1 = R(w * .7, w);
+          x.strokeStyle = 'rgba(0,0,0,.25)'; x.lineWidth = R(1, 1.6);
+          x.beginPath(); x.moveTo(x0, y0 + 1); x.quadraticCurveTo(w / 2, y0 + bend + 1, x1, y0 + 1 + bend * .3); x.stroke();
+          x.strokeStyle = `rgba(255,255,255,${R(.1, .2)})`; x.lineWidth = R(.8, 1.3);
+          x.beginPath(); x.moveTo(x0, y0); x.quadraticCurveTo(w / 2, y0 + bend, x1, y0 + bend * .3); x.stroke();
+        }
+      });
+    });
+    // crepe sottili ramificate
+    decals.crack = Array.from({ length: 6 }, () => {
+      const w = Math.round(R(140, 380)), h = Math.round(w * .5);
+      return sprite(w, h, x => {
+        const walk = (sx, sy, len, dir, width) => {
+          let px = sx, py = sy;
+          x.beginPath(); x.moveTo(px, py);
+          for (let i = 0; i < len; i++) {
+            dir += R(-.5, .5);
+            px += Math.cos(dir) * 7; py += Math.sin(dir) * 7;
+            x.lineTo(px, py);
+            if (rand() < .08 && width > .8) { x.stroke(); walk(px, py, len * .4, dir + R(-1, 1), width * .7); x.beginPath(); x.moveTo(px, py); }
+          }
+          x.lineWidth = width; x.stroke();
+        };
+        x.lineCap = 'round'; x.lineJoin = 'round';
+        x.strokeStyle = 'rgba(0,0,0,.55)';
+        walk(4, h / 2, Math.floor(w / 7), 0, 1.4);
+      });
+    });
+    // puntini e polvere
+    decals.specks = Array.from({ length: 6 }, () => {
+      const s = Math.round(R(50, 120));
+      return sprite(s, s, x => {
+        for (let i = 0; i < 24; i++) {
+          x.fillStyle = rand() < .6 ? `rgba(0,0,0,${R(.2, .45)})` : `rgba(255,255,255,${R(.06, .14)})`;
+          x.beginPath(); x.arc(R(2, s - 2), R(2, s - 2), R(.5, 1.8), 0, Math.PI * 2); x.fill();
+        }
+      });
+    });
+  }
+
+  function chunkFeatures(ci, cj) {
+    const key = ci * 100000 + cj;
+    let list = chunkCache.get(key);
+    if (list) return list;
+    const rand = rng((ci * 73856093) ^ (cj * 19349663) ^ 0x5bd1e995);
+    list = [];
+    const add = (type, p, k0 = .7, k1 = 1.3, rotate = true) => {
+      if (rand() >= p) return;
+      const arr = decals[type], s = arr[Math.floor(rand() * arr.length)];
+      list.push({ s, x: (ci + rand()) * DECAL_CHUNK, y: (cj + rand()) * DECAL_CHUNK,
+                  k: k0 + rand() * (k1 - k0), r: rotate ? rand() * Math.PI * 2 : (rand() - .5) * .06 });
+    };
+    add('specks', .9); add('specks', .5);
+    add('scratch', .45); add('scratch', .15);
+    add('chip', .35); add('chip', .15);
+    add('stain', .3); add('patch', .2);
+    add('crack', .1);
+    add('drip', .08, .8, 1.2, false);
+    chunkCache.set(key, list);
+    return list;
+  }
+
+  function drawDecals(v) {
+    const C = DECAL_CHUNK, z = cam.z;
+    const c0 = Math.max(0, Math.floor(v.x0 / C) - 1), c1 = Math.min(Math.ceil(WORLD_W / C), Math.floor(v.x1 / C) + 1);
+    const r0 = Math.max(0, Math.floor(v.y0 / C) - 1), r1 = Math.min(Math.ceil(WORLD_H / C), Math.floor(v.y1 / C) + 1);
+    for (let j = r0; j <= r1; j++) for (let i = c0; i <= c1; i++) {
+      for (const f of chunkFeatures(i, j)) {
+        const w = f.s.w * f.k * z, h = f.s.h * f.k * z;
+        if (Math.max(w, h) < 2.5) continue;          // troppo piccola per vedersi
+        const p = worldToLocal(f.x, f.y);
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(f.r);
+        ctx.drawImage(f.s.c, -w / 2, -h / 2, w, h);
+        ctx.restore();
+      }
+    }
+  }
+
+  // grana fine in coordinate muro (più rumore sulla vernice)
+  let noiseTex = null;
+  function buildNoise() {
+    const n = 256, c = makeCanvas(n, n), x = c.getContext('2d');
+    const img = x.createImageData(n, n), d = img.data, rand = rng(5150);
+    for (let i = 0; i < d.length; i += 4) {
+      const g = 128 + (rand() - .5) * 70;
+      d[i] = d[i + 1] = d[i + 2] = g; d[i + 3] = 255;
+    }
+    x.putImageData(img, 0, 0);
+    noiseTex = c;
+  }
+
+  // macchie: rumore periodico morbido, grigio medio = nessun effetto (fusione soft-light)
+  function buildMacroNoise() {
+    const N = MACRO_N, rand = rng(4242);
+    const v = new Float32Array(N * N);
+    for (const [cell, amp] of [[32, .55], [16, .3], [8, .15]]) {
+      const n = N / cell, g = new Float32Array(n * n).map(() => rand());
+      for (let y = 0; y < N; y++) {
+        const fy = y / cell, y0 = Math.floor(fy), ty = fy - y0, sy = ty * ty * (3 - 2 * ty);
+        for (let x = 0; x < N; x++) {
+          const fx = x / cell, x0 = Math.floor(fx), tx = fx - x0, sx = tx * tx * (3 - 2 * tx);
+          const a = g[(y0 % n) * n + x0 % n], b = g[(y0 % n) * n + (x0 + 1) % n];
+          const c = g[((y0 + 1) % n) * n + x0 % n], d = g[((y0 + 1) % n) * n + (x0 + 1) % n];
+          v[y * N + x] += ((a + (b - a) * sx) * (1 - sy) + (c + (d - c) * sx) * sy) * amp;
+        }
+      }
+    }
+    // bordo di 1 px ripetuto "a capo": niente righe quando la texture viene ingrandita
+    const c = makeCanvas(N + 2, N + 2), x = c.getContext('2d');
+    const img = x.createImageData(N + 2, N + 2), d = img.data;
+    for (let y = 0; y < N + 2; y++) for (let xx = 0; xx < N + 2; xx++) {
+      const s = v[((y - 1 + N) % N) * N + (xx - 1 + N) % N];
+      const g = clamp(128 + (s - 0.5) * 120, 0, 255);
+      const i = (y * (N + 2) + xx) * 4;
+      d[i] = d[i + 1] = d[i + 2] = g; d[i + 3] = 255;
+    }
+    x.putImageData(img, 0, 0);
+    macroTex = c;
+  }
+
+  function drawWall(v) {
+    ctx.fillStyle = '#050506';
+    ctx.fillRect(0, 0, W, H);
+    const a = worldToLocal(0, 0);
+    ctx.fillStyle = '#141416';
+    ctx.fillRect(a.x, a.y, WORLD_W * cam.z, WORLD_H * cam.z);
+    if (!wallTex) return;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(a.x, a.y, WORLD_W * cam.z, WORLD_H * cam.z); ctx.clip();
+    // 1) colore medio; 2) texture, che sfuma via allontanandosi (da lontano la ripetizione si vedrebbe)
+    if (wallMean) ctx.drawImage(wallMean, a.x, a.y, WORLD_W * cam.z, WORLD_H * cam.z);
+    const texA = clamp((cam.z - 0.05) / 0.17, 0, 1);
+    if (texA > 0) {
+      ctx.globalAlpha = texA * texA * (3 - 2 * texA);
+      tileOver(v, WALL_TILE, (x, y, s) => ctx.drawImage(wallTex, x - .5, y - .5, s + 1, s + 1));
+      ctx.globalAlpha = 1;
+    }
+    // 3) imperfezioni sparse (mai ripetute)
+    drawDecals(v);
+    // 4) grana fine, solo da vicino
+    if (noiseTex && cam.z > 0.3) {
+      ctx.globalCompositeOperation = 'soft-light';
+      ctx.globalAlpha = clamp((cam.z - 0.3) / 0.4, 0, 1) * 0.6;
+      tileOver(v, 380, (x, y, s) => ctx.drawImage(noiseTex, x, y, s + .5, s + .5));
+      ctx.globalAlpha = 1;
+    }
+    // 5) chiazze ampie su due periodi diversi: insieme non si ripetono in modo riconoscibile
+    if (macroTex) {
+      // da lontano più tenui: un muro vero visto da lontano è quasi uniforme
+      const ma = 0.3 + 0.7 * clamp((cam.z - 0.05) / 0.3, 0, 1);
+      ctx.globalCompositeOperation = 'soft-light';
+      ctx.globalAlpha = ma;
+      tileOver(v, MACRO, (x, y, s) => ctx.drawImage(macroTex, 1, 1, MACRO_N, MACRO_N, x, y, s, s));
+      ctx.globalAlpha = .7 * ma;
+      tileOver(v, MACRO2, (x, y, s) => {
+        ctx.save(); ctx.translate(x + s, y); ctx.scale(-1, 1);
+        ctx.drawImage(macroTex, 1, 1, MACRO_N, MACRO_N, 0, 0, s, s);
+        ctx.restore();
+      });
+    }
+    ctx.restore();
+  }
+  const MACRO2 = 4100;
+  function tileOver(v, size, draw) {
+    const i0 = Math.max(0, Math.floor(v.x0 / size)), i1 = Math.floor(Math.min(WORLD_W, v.x1) / size);
+    const j0 = Math.max(0, Math.floor(v.y0 / size)), j1 = Math.floor(Math.min(WORLD_H, v.y1) / size);
+    const s = size * cam.z;
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+      const p = worldToLocal(i * size, j * size);
+      draw(p.x, p.y, s);
+    }
+  }
+
+  function drawGrid(v) {
+    const cp = CELL * cam.z;
+    if (cp < 8) return;
+    const c0 = Math.max(0, Math.floor(v.x0 / CELL)), c1 = Math.min(COLS, Math.ceil(v.x1 / CELL));
+    const r0 = Math.max(0, Math.floor(v.y0 / CELL)), r1 = Math.min(ROWS, Math.ceil(v.y1 / CELL));
+    ctx.save();
+    ctx.strokeStyle = `rgba(255,255,255,${clamp((cp - 8) / 60, .04, .12)})`;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let c = c0; c <= c1; c++) { const p = worldToLocal(c * CELL, 0); ctx.moveTo(p.x, worldToLocal(0, r0 * CELL).y); ctx.lineTo(p.x, worldToLocal(0, r1 * CELL).y); }
+    for (let r = r0; r <= r1; r++) { const p = worldToLocal(0, r * CELL); ctx.moveTo(worldToLocal(c0 * CELL, 0).x, p.y); ctx.lineTo(worldToLocal(c1 * CELL, 0).x, p.y); }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawStickerThumb(c, st, k, ox, oy) {
+    c.save();
+    c.translate(ox + (st.x + st.w / 2) * k, oy + (st.y + st.h / 2) * k);
+    c.rotate(st.r * Math.PI / 180);
+    c.drawImage(st.thumb, -st.w * k / 2, -st.h * k / 2, st.w * k, st.h * k);
+    c.restore();
+  }
+
+  function render() {
+    const v = visibleRect();
+    const cp = CELL * cam.z;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawWall(v);
+    if (placing) drawGrid(v);
+
+    if (cp < OV_PX) {
+      const a = worldToLocal(0, 0);
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(ov, a.x, a.y, WORLD_W * cam.z, WORLD_H * cam.z);
+    } else if (cp < RICH_PX) {
+      const o = worldToLocal(0, 0);
+      ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 0;
+      ctx.shadowOffsetX = 0; ctx.shadowOffsetY = Math.max(1, cp / 40);
+      for (const st of stickers) if (intersects(st, v)) drawStickerThumb(ctx, st, cam.z, o.x, o.y);
+      ctx.shadowColor = 'transparent';
+    }
+    syncRich(cp >= RICH_PX ? v : null);
+
+    world.style.transform = `translate(${W / 2 - cam.x * cam.z}px, ${H / 2 - cam.y * cam.z}px) scale(${cam.z})`;
+  }
+
+  // Sticker vicini come elementi DOM (riflesso, grana, ombra): creati/rimossi in base a cosa si vede
+  const rich = new Map();
+  function syncRich(v) {
+    const keep = new Set();
+    if (v) {
+      for (const st of stickers) {
+        if (!intersects(st, v)) continue;
+        keep.add(st);
+        let el = rich.get(st);
+        if (!el) { el = buildEl(st); rich.set(st, el); }
+        const p = worldToLocal(st.x + st.w / 2, st.y + st.h / 2);
+        el.style.setProperty('--px', ((p.x / W) * 2 - 1).toFixed(3));
+        el.style.setProperty('--py', ((p.y / H) * 2 - 1).toFixed(3));
+      }
+    }
+    for (const [st, el] of rich) if (!keep.has(st)) { el.remove(); rich.delete(st); }
+  }
+
+  function buildEl(st) {
+    const el = document.createElement('div');
+    el.className = 'sticker';
+    el.innerHTML = `<img class="art" alt="" draggable="false">
+      <div class="fx holo"><i></i></div><div class="fx gloss"><i></i></div>`;
+    el.querySelector('.art').src = st.url;
+    el.querySelectorAll('.fx').forEach(fx => {
+      fx.style.webkitMaskImage = fx.style.maskImage = `url("${st.url}"), var(--grain)`;
+    });
+    const s = el.style, rad = st.r * Math.PI / 180;
+    s.setProperty('--x', st.x.toFixed(2)); s.setProperty('--y', st.y.toFixed(2));
+    s.setProperty('--w', st.w.toFixed(2)); s.setProperty('--h', st.h.toFixed(2));
+    s.setProperty('--r', st.r.toFixed(2));
+    s.setProperty('--c', Math.cos(rad).toFixed(4)); s.setProperty('--s', Math.sin(rad).toFixed(4));
+    el.dataset.finish = st.finish;
+    if (st.justAdded) {
+      el.classList.add('slap');
+      st.justAdded = false;
+    }
+    world.insertBefore(el, $('#ghost'));
+    return el;
+  }
+
+  function frame() {
+    const tx = tiltEnabled ? tiltT.x : 0, ty = tiltEnabled ? tiltT.y : 0;
+    const dx = tx - tilt.x, dy = ty - tilt.y;
+    if (dirty || Math.abs(dx) > 0.0004 || Math.abs(dy) > 0.0004) {
+      tilt.x += dx * 0.07; tilt.y += dy * 0.07;
+      const ry = tilt.x * MAX_TILT, rx = -tilt.y * MAX_TILT;
+      view.style.transform = `scale(${VIEW_SCALE}) rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg)`;
+      view.style.setProperty('--lx', tilt.x.toFixed(4));
+      view.style.setProperty('--ly', tilt.y.toFixed(4));
+      view.style.setProperty('--sx', (-tilt.x * 5).toFixed(2));
+      view.style.setProperty('--sy', (4 - tilt.y * 3).toFixed(2));
+      updateViewMatrix(rx, ry);
+    }
+    if (dirty) { dirty = false; render(); }
+    requestAnimationFrame(frame);
+  }
+
+  /* ============================================================
+     Sticker sul muro: occupazione caselle e adattamento
+     ============================================================ */
+  function isFree(col, row, cols, rows) {
+    if (col < 0 || row < 0 || col + cols > COLS || row + rows > ROWS) return false;
+    for (let r = row; r < row + rows; r++)
+      for (let c = col; c < col + cols; c++) if (occ[r * COLS + c]) return false;
+    return true;
+  }
+
+  // Lo sticker (anche ruotato) viene scalato per stare TUTTO dentro le sue caselle:
+  // per costruzione nessuno sticker può coprirne un altro.
+  function fitInCells(st) {
+    st.fx = st.col * CELL; st.fy = st.row * CELL;
+    st.fw = st.cols * CELL; st.fh = st.rows * CELL;
+    const m = CELL * FIT_MARGIN;
+    const aw = st.fw - 2 * m, ah = st.fh - 2 * m;
+    const rad = Math.abs(st.r) * Math.PI / 180, c = Math.cos(rad), s = Math.sin(rad);
+    const k = Math.min(aw / (st.cw * c + st.ch * s), ah / (st.cw * s + st.ch * c));
+    st.w = st.cw * k; st.h = st.ch * k;
+    st.x = st.fx + st.fw / 2 - st.w / 2; st.y = st.fy + st.fh / 2 - st.h / 2;
+  }
+
+  function addToWall(st) {
+    fitInCells(st);
+    stickers.push(st);
+    const id = stickers.length;
+    for (let r = st.row; r < st.row + st.rows; r++)
+      for (let c = st.col; c < st.col + st.cols; c++) occ[r * COLS + c] = id;
+    drawStickerThumb(ovCtx, st, OV_SCALE / CELL, 0, 0);
+    dirty = true;
+  }
+
+  async function makeThumb(blob, cw, ch) {
+    const L = 160, k = Math.min(1, L / Math.max(cw, ch));
+    return createImageBitmap(blob, { resizeWidth: Math.max(1, Math.round(cw * k)), resizeHeight: Math.max(1, Math.round(ch * k)), resizeQuality: 'high' });
+  }
+
+  function updateStats() {
+    const used = occ.reduce((n, v) => n + (v ? 1 : 0), 0);
+    const real = stickers.filter(s => !s.demo).reduce((n, s) => n + s.cols * s.rows, 0);
+    $('#stats').innerHTML = `<b>${used.toLocaleString('it-IT')}</b> / ${(COLS * ROWS).toLocaleString('it-IT')} posti occupati
+      <small>${stickers.length.toLocaleString('it-IT')} sticker · ${fmtEuro(real * PRICE_PER_CELL)} raccolti (simulati)</small>`;
+  }
+
+  /* ============================================================
+     Scelta del posto + pagamento simulato
+     ============================================================ */
+  const ghost = $('#ghost'), ghostImg = ghost.querySelector('img');
+  let ghostCell = null;
+
+  function enterPlacing(draft) {
+    placing = draft;
+    const tmp = { ...draft, col: 0, row: 0 };
+    fitInCells(tmp);
+    draft.ghostFit = tmp;
+    ghostImg.src = draft.url;
+    ghostImg.style.cssText = `left:${tmp.x}px; top:${tmp.y}px; width:${tmp.w}px; height:${tmp.h}px; rotate:${tmp.r}deg`;
+    ghost.style.width = tmp.fw + 'px'; ghost.style.height = tmp.fh + 'px';
+    ghost.style.display = 'none';
+    const n = draft.cols * draft.rows;
+    $('#pbInfo').textContent = `${draft.cols}×${draft.rows} · ${fmtEuro(n * PRICE_PER_CELL)}`;
+    $('#placeBanner').classList.add('on');
+    stage.classList.add('placing');
+    if (CELL * cam.z < 40) animateTo(cam.x, cam.y, 60 / CELL, 500);
+    dirty = true;
+  }
+  function exitPlacing() {
+    if (placing) URL.revokeObjectURL(placing.previewUrl || '');
+    placing = null; ghostCell = null;
+    ghost.style.display = 'none';
+    $('#placeBanner').classList.remove('on');
+    stage.classList.remove('placing');
+    dirty = true;
+  }
+  $('#pbCancel').onclick = () => { if (placing) URL.revokeObjectURL(placing.url); exitPlacing(); };
+
+  function cellAt(sx, sy) {
+    const p = screenToWorld(sx, sy);
+    return {
+      col: clamp(Math.round(p.x / CELL - placing.cols / 2), 0, COLS - placing.cols),
+      row: clamp(Math.round(p.y / CELL - placing.rows / 2), 0, ROWS - placing.rows),
+    };
+  }
+  function updateGhost(sx, sy) {
+    const c = cellAt(sx, sy);
+    ghostCell = c;
+    ghost.style.display = 'block';
+    ghost.style.left = c.col * CELL + 'px'; ghost.style.top = c.row * CELL + 'px';
+    ghostImg.style.left = (placing.ghostFit.x) + 'px';
+    ghostImg.style.top = (placing.ghostFit.y) + 'px';
+    ghost.classList.toggle('bad', !isFree(c.col, c.row, placing.cols, placing.rows));
+  }
+
+  function tryPlace(sx, sy) {
+    const c = cellAt(sx, sy);
+    updateGhost(sx, sy);
+    if (!isFree(c.col, c.row, placing.cols, placing.rows)) {
+      toast('Questo posto è già occupato: scegline un altro');
+      return;
+    }
+    openPay(c);
+  }
+
+  let payTarget = null;
+  function openPay(c) {
+    payTarget = c;
+    const n = placing.cols * placing.rows;
+    $('#payImg').src = placing.url;
+    $('#payInfo').innerHTML = `Formato ${placing.cols}×${placing.rows} (${n} ${n > 1 ? 'caselle' : 'casella'})<br>
+      Posizione: colonna ${c.col + 1}, riga ${c.row + 1}`;
+    $('#payTotal').textContent = fmtEuro(n * PRICE_PER_CELL);
+    $('#payOk').textContent = `Paga ${fmtEuro(n * PRICE_PER_CELL)}`;
+    $('#payOk').disabled = false;
+    $('#pay').classList.add('open');
+  }
+  $('#payCancel').onclick = () => { $('#pay').classList.remove('open'); payTarget = null; };
+  $('#payOk').onclick = async () => {
+    const d = placing, c = payTarget;
+    if (!d || !c) return;
+    $('#payOk').disabled = true; $('#payOk').textContent = 'Pagamento…';
+    await new Promise(r => setTimeout(r, 700));
+    // ricontrollo finale: sul sito vero lo farà il server, con la casella "prenotata" durante il pagamento
+    if (!isFree(c.col, c.row, d.cols, d.rows)) {
+      $('#pay').classList.remove('open');
+      toast('Qualcuno ha appena preso questo posto');
+      return;
+    }
+    const st = {
+      id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+      col: c.col, row: c.row, cols: d.cols, rows: d.rows, r: d.r, finish: d.finish,
+      blob: d.blob, url: d.url, cw: d.cw, ch: d.ch, thumb: await makeThumb(d.blob, d.cw, d.ch),
+      justAdded: true,
+    };
+    placing = null;
+    exitPlacing();
+    $('#pay').classList.remove('open');
+    addToWall(st);
+    updateStats();
+    DB.put(serialize(st));
+    toast('Sticker attaccato! (pagamento simulato)');
+    if (CELL * cam.z < RICH_PX) animateTo(st.fx + st.fw / 2, st.fy + st.fh / 2, (RICH_PX + 30) / CELL, 700);
+  };
+
+  /* ============================================================
+     Editor
+     ============================================================ */
+  const edCanvas = $('#edCanvas'), edCtx = edCanvas.getContext('2d');
+  const paint = makeCanvas(1, 1), pctx = paint.getContext('2d');
+  const ed = { cols: 1, rows: 1, shape: 'circle', base: '#ffd23f', tool: 'brush', color: '#111111', size: 16,
+               border: DEFAULT_BORDER, finish: 'gloss' };
+  let editorOpen = false, drawing = false, last = null, hover = null;
+  const undoStack = [];
+  const boxW = () => ed.cols * PPC, boxH = () => ed.rows * PPC;
+
+  // formati
+  FORMATS.forEach(([c, r]) => {
+    const b = document.createElement('button');
+    b.className = 'fmt'; b.dataset.f = `${c}x${r}`;
+    b.title = `${c}×${r} — ${c * r} €`;
+    b.innerHTML = `<span class="cells" style="grid-template-columns:repeat(${c},7px)">${'<span></span>'.repeat(c * r)}</span><small>${c * r} €</small>`;
+    $('#formats').appendChild(b);
+  });
+  $('#formats').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const [c, r] = b.dataset.f.split('x').map(Number);
+    if (c === ed.cols && r === ed.rows) return;
+    setFormat(c, r);
+  });
+
+  function setFormat(c, r) {
+    ed.cols = c; ed.rows = r;
+    edCanvas.width = paint.width = boxW() + PAD * 2;
+    edCanvas.height = paint.height = boxH() + PAD * 2;
+    pctx.clearRect(0, 0, paint.width, paint.height);
+    undoStack.length = 0; wearOps = []; curOp = null;
+    document.querySelectorAll('#formats button').forEach(b => b.classList.toggle('on', b.dataset.f === `${c}x${r}`));
+    const maxW = Math.min(560, innerWidth - 80), maxH = Math.min(420, innerHeight - 260);
+    const k = Math.min(maxW / edCanvas.width, maxH / edCanvas.height);
+    $('#edWrap').style.width = Math.round(edCanvas.width * k) + 'px';
+    $('#edWrap').style.height = Math.round(edCanvas.height * k) + 'px';
+    const n = c * r;
+    $('#edPrice').textContent = fmtEuro(n * PRICE_PER_CELL);
+    $('#edPriceInfo').textContent = `${c}×${r} · ${n} ${n > 1 ? 'caselle' : 'casella'}`;
+    edRender();
+  }
+
+  // Forme base, sempre dentro il riquadro del formato
+  function shapePath(c) {
+    const bw = boxW(), bh = boxH(), m = Math.min(bw, bh) * 0.04;
+    const cx = PAD + bw / 2, cy = PAD + bh / 2;
+    const square = bw === bh;
+    const rr = Math.min(bw, bh) * 0.07;
+    c.beginPath();
+    switch (ed.shape) {
+      case 'circle': c.arc(cx, cy, Math.min(bw, bh) / 2 - m, 0, Math.PI * 2); break;
+      case 'oval':
+        if (square) c.ellipse(cx, cy, bw / 2 - m, (bh / 2 - m) * 0.7, 0, 0, Math.PI * 2);
+        else c.ellipse(cx, cy, bw / 2 - m, bh / 2 - m, 0, 0, Math.PI * 2);
+        break;
+      case 'square': {
+        const s = Math.min(bw, bh) - 2 * m;
+        c.roundRect(cx - s / 2, cy - s / 2, s, s, rr); break;
+      }
+      case 'rect':
+        if (square) { const h = (bh - 2 * m) * 0.66; c.roundRect(PAD + m, cy - h / 2, bw - 2 * m, h, rr); }
+        else c.roundRect(PAD + m, PAD + m, bw - 2 * m, bh - 2 * m, rr);
+        break;
+      case 'triangle':
+        roundedPoly(c, [[cx, PAD + m], [PAD + bw - m, PAD + bh - m], [PAD + m, PAD + bh - m]], rr * 1.2);
+        break;
+    }
+    c.closePath();
+  }
+  function roundedPoly(c, pts, r) {
+    const n = pts.length;
+    const s = [(pts[n - 1][0] + pts[0][0]) / 2, (pts[n - 1][1] + pts[0][1]) / 2];
+    c.moveTo(s[0], s[1]);
+    for (let i = 0; i < n; i++) { const p = pts[i], q = pts[(i + 1) % n]; c.arcTo(p[0], p[1], q[0], q[1], r); }
+  }
+
+  // bordo bianco = contorno della forma (spessore regolabile) + base + disegno ritagliato
+  function composeSticker(c) {
+    const b = ed.border / 100 * PPC;
+    c.save();
+    if (b > 0.5) {
+      shapePath(c);
+      c.lineJoin = 'round'; c.lineWidth = b * 2; c.strokeStyle = '#fff';
+      c.stroke(); c.fillStyle = '#fff'; c.fill();
+    }
+    shapePath(c);
+    c.fillStyle = ed.base; c.fill();
+    c.clip();
+    c.drawImage(paint, 0, 0);
+    c.restore();
+  }
+
+  /* ---------- imperfezioni sullo sticker: graffi, pieghe, strappi ----------
+     Salvate come operazioni (tipo + percorso) e applicate sopra lo sticker finito,
+     così stanno anche sul bordo bianco e si possono annullare. */
+  const FX_TOOLS = ['scratch', 'fold', 'tear'];
+  let wearOps = [], curOp = null;
+
+  function resample(pts, step) {
+    const out = [pts[0]];
+    for (let i = 1; i < pts.length; i++) {
+      const a = out[out.length - 1], b = pts[i], d = Math.hypot(b.x - a.x, b.y - a.y);
+      if (d < step) continue;
+      const n = Math.floor(d / step);
+      for (let k = 1; k <= n; k++) out.push({ x: a.x + (b.x - a.x) * k / n, y: a.y + (b.y - a.y) * k / n });
+    }
+    return out;
+  }
+  function jag(pts, amp, rand) {           // bordo frastagliato perpendicolare al percorso
+    return pts.map((p, i) => {
+      const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+      const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1;
+      const o = (rand() - .5) * 2 * amp;
+      return { x: p.x - dy / L * o, y: p.y + dx / L * o };
+    });
+  }
+  function strokePts(c, pts) {
+    c.beginPath(); c.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length; i++) c.lineTo(pts[i].x, pts[i].y);
+    c.stroke();
+  }
+
+  function drawScratch(c, op, rand) {
+    const base = resample(op.pts, 4);
+    if (base.length < 2) return;
+    const w = Math.max(2, op.size * .13);
+    const lines = 2 + Math.floor(rand() * 2);
+    c.save();
+    c.globalCompositeOperation = 'source-atop';
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    for (let k = 0; k < lines; k++) {
+      const spread = op.size * .35;
+      const pts = jag(base, w * .6, rand).map(p => ({ x: p.x, y: p.y }));
+      const off = (rand() - .5) * spread;
+      const a = base[0], b = base[base.length - 1], L = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+      const nx = -(b.y - a.y) / L * off, ny = (b.x - a.x) / L * off;
+      // tratti con piccole interruzioni, come un graffio vero
+      let seg = [];
+      const flush = () => {
+        if (seg.length > 1) {
+          c.strokeStyle = 'rgba(0,0,0,.3)'; c.lineWidth = w;
+          strokePts(c, seg.map(p => ({ x: p.x + .9, y: p.y + .9 })));
+          c.strokeStyle = 'rgba(255,255,255,.65)'; c.lineWidth = w * .7;
+          strokePts(c, seg);
+        }
+        seg = [];
+      };
+      for (const p of pts) {
+        if (rand() < .06) flush();
+        seg.push({ x: p.x + nx, y: p.y + ny });
+      }
+      flush();
+    }
+    c.restore();
+  }
+
+  function drawFold(c, op) {
+    const a = op.pts[0], b = op.pts[op.pts.length - 1];
+    const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy);
+    if (L < 12) return;
+    const ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+    const E = c.canvas.width + c.canvas.height;
+    const D = Math.max(50, op.size * 4);
+    c.save();
+    c.globalCompositeOperation = 'source-atop';
+    // ombreggiatura: un lato in ombra, l'altro che prende luce
+    const g = c.createLinearGradient(a.x - nx * D, a.y - ny * D, a.x + nx * D, a.y + ny * D);
+    g.addColorStop(0, 'rgba(0,0,0,0)');
+    g.addColorStop(.42, 'rgba(0,0,0,.1)');
+    g.addColorStop(.5, 'rgba(0,0,0,.24)');
+    g.addColorStop(.5, 'rgba(255,255,255,.3)');
+    g.addColorStop(.58, 'rgba(255,255,255,.12)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = g;
+    c.fillRect(0, 0, c.canvas.width, c.canvas.height);
+    // linea della piega
+    c.lineCap = 'round';
+    c.strokeStyle = 'rgba(0,0,0,.4)'; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(a.x - ux * E, a.y - uy * E); c.lineTo(a.x + ux * E, a.y + uy * E); c.stroke();
+    c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(a.x - ux * E + nx * 2, a.y - uy * E + ny * 2); c.lineTo(a.x + ux * E + nx * 2, a.y + uy * E + ny * 2); c.stroke();
+    c.restore();
+  }
+
+  // Strappo: forma frastagliata che si assottiglia alle estremità, con bordo di carta irregolare
+  function drawTear(c, op, rand) {
+    const base = resample(op.pts, 4);
+    if (base.length < 2) return;
+    const w = Math.max(18, op.size * 1.6);
+    const rimW = Math.max(4, w * .28);
+    const n = base.length;
+    const L = [], R = [], RL = [], RR = [];
+    let lowL = 0, lowR = 0, rimL = 0, rimR = 0;
+    for (let i = 0; i < n; i++) {
+      const a = base[Math.max(0, i - 1)], b = base[Math.min(n - 1, i + 1)];
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len, ny = dx / len;
+      const t = i / (n - 1);
+      const taper = Math.pow(Math.sin(Math.PI * clamp(t * .92 + .04, 0, 1)), .55);
+      const half = w / 2 * taper;
+      // rumore lento (andamento) + rumore fine (fibre)
+      lowL = lowL * .75 + (rand() - .5) * .5; lowR = lowR * .75 + (rand() - .5) * .5;
+      rimL = rimL * .6 + (rand() - .5) * .9;  rimR = rimR * .6 + (rand() - .5) * .9;
+      const dl = half * (1 + lowL + (rand() - .5) * .18), dr = half * (1 + lowR + (rand() - .5) * .18);
+      const p = base[i];
+      L.push({ x: p.x + nx * dl, y: p.y + ny * dl });
+      R.push({ x: p.x - nx * dr, y: p.y - ny * dr });
+      const el = dl + rimW * taper * (.9 + rimL * .7), er = dr + rimW * taper * (.9 + rimR * .7);
+      RL.push({ x: p.x + nx * el, y: p.y + ny * el });
+      RR.push({ x: p.x - nx * er, y: p.y - ny * er });
+    }
+    const poly = (A, B) => {
+      c.beginPath(); c.moveTo(A[0].x, A[0].y);
+      for (const p of A) c.lineTo(p.x, p.y);
+      for (let i = B.length - 1; i >= 0; i--) c.lineTo(B[i].x, B[i].y);
+      c.closePath();
+    };
+    c.save();
+    c.globalCompositeOperation = 'source-atop';
+    // filo d'ombra sotto il bordo sollevato
+    c.filter = 'blur(1.5px)'; c.fillStyle = 'rgba(0,0,0,.22)';
+    poly(RL, RR); c.fill();
+    c.filter = 'none';
+    // anima di carta bianca, leggermente calda
+    c.fillStyle = '#f2efe7';
+    poly(RL, RR); c.fill();
+    // fibre sottili sul bordo di carta
+    c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 1;
+    for (const side of [RL, RR]) {
+      for (let i = 1; i < side.length - 1; i += 2) {
+        if (rand() < .5) continue;
+        const p = side[i], q = base[i], d = Math.hypot(p.x - q.x, p.y - q.y) || 1;
+        const k = 2 + rand() * 4;
+        c.beginPath(); c.moveTo(p.x, p.y);
+        c.lineTo(p.x + (p.x - q.x) / d * k + (rand() - .5) * 3, p.y + (p.y - q.y) / d * k + (rand() - .5) * 3);
+        c.stroke();
+      }
+    }
+    // il pezzo mancante
+    c.globalCompositeOperation = 'destination-out';
+    c.fillStyle = '#000';
+    poly(L, R); c.fill();
+    c.restore();
+  }
+
+  function applyWear(c, list) {
+    for (const op of list) {
+      if (!op || op.pts.length < 2) continue;
+      const rand = rng(op.seed);
+      if (op.type === 'scratch') drawScratch(c, op, rand);
+      else if (op.type === 'fold') drawFold(c, op);
+      else if (op.type === 'tear') drawTear(c, op, rand);
+    }
+  }
+  // sticker completo: base + disegno + bordo + imperfezioni
+  function composeFull(c) {
+    composeSticker(c);
+    applyWear(c, wearOps);
+  }
+
+  function edRender() {
+    edCtx.clearRect(0, 0, edCanvas.width, edCanvas.height);
+    composeSticker(edCtx);
+    applyWear(edCtx, curOp ? [...wearOps, curOp] : wearOps);
+    if (curOp && curOp.type === 'fold' && curOp.pts.length > 1) {    // guida della piega mentre trascini
+      const a = curOp.pts[0], b = curOp.pts[curOp.pts.length - 1];
+      edCtx.save(); edCtx.setLineDash([10, 8]); edCtx.lineWidth = 2; edCtx.strokeStyle = 'rgba(230,0,126,.8)';
+      edCtx.beginPath(); edCtx.moveTo(a.x, a.y); edCtx.lineTo(b.x, b.y); edCtx.stroke(); edCtx.restore();
+    }
+    if (hover && ed.tool !== 'fold') {
+      edCtx.save();
+      edCtx.beginPath();
+      edCtx.arc(hover.x, hover.y, Math.max(2, ed.size / 2), 0, Math.PI * 2);
+      edCtx.lineWidth = 3; edCtx.strokeStyle = 'rgba(255,255,255,.9)'; edCtx.stroke();
+      edCtx.lineWidth = 1.5; edCtx.strokeStyle = 'rgba(0,0,0,.6)'; edCtx.stroke();
+      edCtx.restore();
+    }
+  }
+
+  const edPoint = e => {
+    const r = edCanvas.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * edCanvas.width / r.width, y: (e.clientY - r.top) * edCanvas.height / r.height };
+  };
+  function strokeSeg(a, b) {
+    pctx.save();
+    pctx.globalCompositeOperation = ed.tool === 'eraser' ? 'destination-out' : 'source-over';
+    pctx.strokeStyle = ed.color; pctx.lineWidth = ed.size;
+    pctx.lineCap = 'round'; pctx.lineJoin = 'round';
+    pctx.beginPath(); pctx.moveTo(a.x, a.y); pctx.lineTo(b.x, b.y); pctx.stroke();
+    pctx.restore();
+  }
+  // annulla: ogni voce è un tratto di disegno (immagine salvata) o un'imperfezione aggiunta
+  function pushUndo(extra = {}) {
+    undoStack.push({ paint: pctx.getImageData(0, 0, paint.width, paint.height), ...extra });
+    if (undoStack.length > 20) undoStack.shift();
+  }
+  function edUndo() {
+    const u = undoStack.pop();
+    if (!u) return;
+    if (u.fx) wearOps.pop();
+    else {
+      pctx.putImageData(u.paint, 0, 0);
+      if (u.ops) wearOps = u.ops;
+    }
+    edRender();
+  }
+
+  edCanvas.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    try { edCanvas.setPointerCapture(e.pointerId); } catch {}
+    drawing = true;
+    last = edPoint(e);
+    hover = last;
+    if (FX_TOOLS.includes(ed.tool)) {
+      curOp = { type: ed.tool, pts: [last], size: ed.size, seed: Math.floor(Math.random() * 1e9) };
+    } else {
+      pushUndo();
+      strokeSeg(last, last);
+    }
+    edRender();
+  });
+  edCanvas.addEventListener('pointermove', e => {
+    const evs = drawing && e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+    for (const ev of (evs.length ? evs : [e])) {
+      const p = edPoint(ev);
+      if (drawing) {
+        if (curOp) {
+          const q = curOp.pts[curOp.pts.length - 1];
+          if (Math.hypot(p.x - q.x, p.y - q.y) > 3) curOp.pts.push(p);
+        } else { strokeSeg(last, p); last = p; }
+      }
+      hover = p;
+    }
+    edRender();
+  });
+  function endDraw() {
+    drawing = false;
+    if (curOp) {
+      const op = curOp;
+      curOp = null;
+      if (op.pts.length === 1 && op.type !== 'fold') {      // semplice clic: piccolo segno
+        const p = op.pts[0];
+        op.pts.push({ x: p.x + op.size * .6, y: p.y + op.size * .2 });
+      }
+      if (op.pts.length > 1) { wearOps.push(op); undoStack.push({ fx: true }); }
+      edRender();
+    }
+  }
+  edCanvas.addEventListener('pointerup', endDraw);
+  edCanvas.addEventListener('pointercancel', endDraw);
+  edCanvas.addEventListener('pointerleave', () => { if (!drawing) { hover = null; edRender(); } });
+
+  const setSeg = (sel, attr, value) =>
+    document.querySelectorAll(`${sel} button`).forEach(b => b.classList.toggle('on', b.dataset[attr] === value));
+  $('#shapes').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    ed.shape = b.dataset.shape; setSeg('#shapes', 'shape', ed.shape); edRender();
+  });
+  document.querySelectorAll('.tools').forEach(t => t.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    ed.tool = b.dataset.tool; setSeg('.tools', 'tool', ed.tool); edRender();
+  }));
+  $('#finishes').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    ed.finish = b.dataset.finish; setSeg('#finishes', 'finish', ed.finish);
+  });
+
+  const PALETTE = ['#ffffff', '#111111', '#9aa0a6', '#e6007e', '#ff5fa2', '#e63946',
+                   '#ff8c1a', '#ffd23f', '#2bb673', '#1d7fe0', '#8e44ec', '#7a5230'];
+  function makeSwatches(container, initial, onPick) {
+    const items = [];
+    const mark = el => items.forEach(x => x.classList.toggle('on', x === el));
+    PALETTE.forEach(c => {
+      const b = document.createElement('button');
+      b.className = 'swatch'; b.style.background = c; b.title = c;
+      b.onclick = () => { mark(b); onPick(c); };
+      if (c === initial) b.classList.add('on');
+      container.appendChild(b); items.push(b);
+    });
+    const custom = document.createElement('input');
+    custom.type = 'color'; custom.className = 'swatch'; custom.title = 'Colore personalizzato';
+    custom.value = initial;
+    custom.oninput = () => { mark(custom); custom.style.background = custom.value; onPick(custom.value); };
+    container.appendChild(custom); items.push(custom);
+  }
+  makeSwatches($('#baseSw'), ed.base, c => { ed.base = c; edRender(); });
+  makeSwatches($('#brushSw'), ed.color, c => {
+    ed.color = c;
+    if (ed.tool === 'eraser') { ed.tool = 'brush'; setSeg('.tools', 'tool', 'brush'); }
+  });
+  $('#brushSize').addEventListener('input', e => { ed.size = +e.target.value; edRender(); });
+  $('#edUndo').onclick = edUndo;
+  $('#edClear').onclick = () => { pushUndo({ ops: wearOps.slice() }); pctx.clearRect(0, 0, paint.width, paint.height); wearOps = []; edRender(); };
+
+  const borderIn = $('#edBorder');
+  borderIn.addEventListener('input', () => {
+    ed.border = +borderIn.value;
+    $('#edBorderVal').textContent = ed.border.toFixed(1);
+    edRender();
+  });
+
+  // testo: timbrato al centro, adattato alla forma, col colore del pennello
+  const FONTS = {
+    block:  { f: '900 {s}px "Arial Black", Impact, sans-serif', up: true },
+    script: { f: 'italic 700 {s}px "Segoe Script", "Brush Script MT", cursive', up: false },
+    serif:  { f: 'italic 700 {s}px Georgia, "Times New Roman", serif', up: false },
+    mono:   { f: '700 {s}px "Courier New", Courier, monospace', up: true },
+  };
+  $('#edAddText').onclick = () => {
+    const raw = $('#edText').value.trim();
+    if (!raw) { $('#edText').focus(); return; }
+    const spec = FONTS[$('#edFont').value];
+    const t = spec.up ? raw.toUpperCase() : raw;
+    pctx.font = spec.f.replace('{s}', 100);
+    const w100 = pctx.measureText(t).width;
+    const shrink = ed.shape === 'triangle' ? 0.5 : ed.shape === 'circle' ? 0.68 : 0.8;
+    const fs = Math.min(boxH() * 0.4, 100 * Math.min(boxW(), ed.shape === 'circle' ? boxH() : boxW()) * shrink / w100);
+    pushUndo();
+    pctx.save();
+    pctx.font = spec.f.replace('{s}', Math.round(fs));
+    pctx.fillStyle = ed.color; pctx.textAlign = 'center'; pctx.textBaseline = 'middle';
+    pctx.fillText(t, PAD + boxW() / 2, PAD + boxH() * (ed.shape === 'triangle' ? 0.66 : 0.5));
+    pctx.restore();
+    $('#edText').value = '';
+    edRender();
+  };
+  $('#edText').addEventListener('keydown', e => { if (e.key === 'Enter') $('#edAddText').click(); });
+
+  function trim(c) {
+    const { data } = c.getContext('2d').getImageData(0, 0, c.width, c.height);
+    let x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
+    for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) {
+      if (data[(y * c.width + x) * 4 + 3] > 12) {
+        if (x < x0) x0 = x; if (x > x1) x1 = x;
+        if (y < y0) y0 = y; if (y > y1) y1 = y;
+      }
+    }
+    if (x1 < 0) return null;
+    const out = makeCanvas(x1 - x0 + 1, y1 - y0 + 1);
+    out.getContext('2d').drawImage(c, -x0, -y0);
+    return out;
+  }
+
+  function openEditor() {
+    if (placing) { URL.revokeObjectURL(placing.url); exitPlacing(); }
+    hover = null;
+    setFormat(ed.cols, ed.rows);
+    setSeg('#shapes', 'shape', ed.shape);
+    setSeg('.tools', 'tool', ed.tool);
+    setSeg('#finishes', 'finish', ed.finish);
+    $('#brushSize').value = ed.size;
+    borderIn.value = ed.border; $('#edBorderVal').textContent = ed.border.toFixed(1);
+    $('#editor').classList.add('open');
+    editorOpen = true;
+  }
+  function closeEditor() { $('#editor').classList.remove('open'); editorOpen = false; drawing = false; }
+  $('#btnNew').onclick = openEditor;
+  $('#edCancel').onclick = closeEditor;
+  $('#editor').addEventListener('pointerdown', e => { if (e.target.id === 'editor') closeEditor(); });
+
+  $('#edOk').onclick = async () => {
+    const c = makeCanvas(edCanvas.width, edCanvas.height);
+    composeFull(c.getContext('2d'));
+    const art = trim(c);
+    if (!art) return;
+    const blob = await canvasToBlob(art);
+    const tilt = ed.cols === ed.rows ? 5 : 1.5;     // strisce: rotazione minima, altrimenti rimpicciolisce troppo
+    closeEditor();
+    enterPlacing({
+      cols: ed.cols, rows: ed.rows, finish: ed.finish,
+      r: (Math.random() * 2 - 1) * tilt,
+      blob, url: URL.createObjectURL(blob), cw: art.width, ch: art.height,
+    });
+    toast('Clicca su un posto libero del muro');
+  };
+
+  addEventListener('keydown', e => {
+    if (editorOpen) {
+      if (e.target.matches('input[type=text]')) return;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); edUndo(); }
+      else if (e.key === 'Escape') closeEditor();
+      return;
+    }
+    if (e.key === 'Escape') {
+      if ($('#pay').classList.contains('open')) $('#payCancel').click();
+      else if (placing) $('#pbCancel').click();
+    }
+  });
+
+  /* ============================================================
+     Reset (solo prototipo)
+     ============================================================ */
+  $('#btnReset').onclick = async () => {
+    if (!stickers.length) { toast('Il muro è già vuoto'); return; }
+    if (!confirm('Svuotare tutto il muro? (solo prototipo)')) return;
+    for (const st of stickers) { if (!st.demo) URL.revokeObjectURL(st.url); }
+    stickers.length = 0; occ.fill(0);
+    ovCtx.clearRect(0, 0, ov.width, ov.height);
+    syncRich(null);
+    updateStats(); dirty = true;
+    await DB.clear();
+    toast('Muro svuotato');
+  };
+
+  /* ============================================================
+     Salvataggio locale (IndexedDB) — sul sito vero sarà il server
+     ============================================================ */
+  const DB = (() => {
+    let dbp = null;
+    const open = () => dbp || (dbp = new Promise((res, rej) => {
+      const r = indexedDB.open('sticker-wall-grid', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('stickers', { keyPath: 'id' });
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    }));
+    const tx = async (mode, fn) => {
+      try {
+        const db = await open();
+        return await new Promise((res, rej) => {
+          const t = db.transaction('stickers', mode);
+          const out = fn(t.objectStore('stickers'));
+          t.oncomplete = () => res(out && out.result);
+          t.onerror = () => rej(t.error);
+        });
+      } catch (e) { console.warn('DB', e); }
+    };
+    return {
+      all: () => tx('readonly', s => s.getAll()),
+      put: rec => tx('readwrite', s => s.put(rec)),
+      clear: () => tx('readwrite', s => s.clear()),
+    };
+  })();
+  const serialize = st => ({
+    id: st.id, col: st.col, row: st.row, cols: st.cols, rows: st.rows,
+    r: st.r, finish: st.finish, blob: st.blob, cw: st.cw, ch: st.ch,
+  });
+  async function restore() {
+    const recs = (await DB.all()) || [];
+    for (const r of recs) {
+      if (!isFree(r.col, r.row, r.cols, r.rows)) continue;
+      addToWall({ ...r, url: URL.createObjectURL(r.blob), thumb: await makeThumb(r.blob, r.cw, r.ch) });
+    }
+    updateStats();
+  }
+
+  /* ============================================================
+     Demo: riempie il muro con sticker finti (non salvati), per provare la scala
+     Dalla console: stickerWall.demo(5000)
+     ============================================================ */
+  async function demo(n = 3000) {
+    const variants = [];
+    const shapes = ['circle', 'oval', 'triangle', 'square', 'rect'];
+    const saved = { ...ed };
+    for (let i = 0; i < 36; i++) {
+      const f = i < 22 ? [1, 1] : FORMATS[1 + (i % (FORMATS.length - 1))];
+      ed.cols = f[0]; ed.rows = f[1];
+      ed.shape = shapes[i % shapes.length];
+      ed.base = PALETTE[2 + (i * 7) % (PALETTE.length - 2)];
+      ed.border = 5;
+      paint.width = boxW() + PAD * 2; paint.height = boxH() + PAD * 2;
+      pctx.strokeStyle = PALETTE[(i * 7 + 1) % PALETTE.length];
+      pctx.lineWidth = 22; pctx.lineCap = 'round';
+      pctx.beginPath();
+      for (let k = 0; k < 4; k++) pctx.lineTo(PAD + Math.random() * boxW(), PAD + Math.random() * boxH());
+      pctx.stroke();
+      const c = makeCanvas(paint.width, paint.height);
+      composeSticker(c.getContext('2d'));
+      const art = trim(c), blob = await canvasToBlob(art);
+      variants.push({ cols: f[0], rows: f[1], blob, url: URL.createObjectURL(blob), cw: art.width, ch: art.height,
+                      thumb: await makeThumb(blob, art.width, art.height) });
+    }
+    Object.assign(ed, saved);
+    let placed = 0, tries = 0;
+    while (placed < n && tries < n * 20) {
+      tries++;
+      const v = variants[Math.floor(Math.random() * variants.length)];
+      const col = Math.floor(Math.random() * (COLS - v.cols + 1)), row = Math.floor(Math.random() * (ROWS - v.rows + 1));
+      if (!isFree(col, row, v.cols, v.rows)) continue;
+      addToWall({ id: 'demo' + tries, demo: true, col, row, cols: v.cols, rows: v.rows,
+        r: (Math.random() * 2 - 1) * (v.cols === v.rows ? 5 : 1.5),
+        finish: Math.random() < .15 ? 'holo' : 'gloss',
+        blob: v.blob, url: v.url, cw: v.cw, ch: v.ch, thumb: v.thumb });
+      placed++;
+    }
+    updateStats();
+    return placed;
+  }
+  // misura (ms) del disegno di un fotogramma al livello di zoom attuale
+  function perf(n = 10) {
+    const v = visibleRect(), out = {};
+    let t = performance.now(); for (let i = 0; i < n; i++) drawWall(v); out.wall = (performance.now() - t) / n;
+    t = performance.now(); for (let i = 0; i < n; i++) render(); out.render = (performance.now() - t) / n;
+    out.cellPx = CELL * cam.z;
+    return out;
+  }
+  window.stickerWall = { demo, perf, cam, wear: () => wearOps.map(o => ({ t: o.type, n: o.pts.length, s: o.size, p0: o.pts[0], p1: o.pts[o.pts.length - 1] })), zoom: z => { cam.z = z; clampCam(); } };
+
+  /* ============================================================
+     Utility e avvio
+     ============================================================ */
+  let toastT;
+  function toast(msg) {
+    const t = $('#toast');
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2000);
+  }
+
+  function makeGrain() {
+    const n = 96, c = makeCanvas(n, n), x = c.getContext('2d');
+    const id = x.createImageData(n, n), d = id.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const v = Math.random();
+      d[i] = d[i + 1] = d[i + 2] = 255;
+      d[i + 3] = v > 0.97 ? 255 : 35 + Math.pow(v, 1.4) * 190;
+    }
+    x.putImageData(id, 0, 0);
+    document.documentElement.style.setProperty('--grain', `url("${c.toDataURL()}")`);
+
+    // dithering: pixel bianchi/neri a bassissima opacità
+    const m = 128, dc = makeCanvas(m, m), dx = dc.getContext('2d');
+    const di = dx.createImageData(m, m), dd = di.data;
+    for (let i = 0; i < dd.length; i += 4) {
+      const v = Math.random() < .5 ? 0 : 255;
+      dd[i] = dd[i + 1] = dd[i + 2] = v;
+      dd[i + 3] = 5 + Math.random() * 7;
+    }
+    dx.putImageData(di, 0, 0);
+    document.documentElement.style.setProperty('--dither', `url("${dc.toDataURL()}")`);
+  }
+
+  buildMacroNoise();
+  buildDecals();
+  buildNoise();
+  if (wallImg.complete && wallImg.naturalWidth) buildWallTexture();
+  else wallImg.addEventListener('load', buildWallTexture);
+  makeGrain();
+  resize();
+  updateViewMatrix(0, 0);
+  updateStats();
+  requestAnimationFrame(frame);
+  restore();
+})();
+</script>
 </body>
 </html>
