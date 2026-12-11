@@ -27,7 +27,7 @@ GitHub **PierpaoloS**). It is a **static site**, served at **https://pierpaolos.
 |-----|------|
 | `/` (domain root) | **"Serrano Pierpaolo Portfolio"** — the owner's personal/CV website (a classic multi-file static portfolio: `index.html` + `css/ js/ img/ fonts/ html/ vendor/`). |
 | `/kotoba/` | **Kotoba Swipe** — a single-file vanilla-JS Japanese-learning PWA. This is where ~all active development happens. |
-| `/sticker/` | **Sticker Wall** — a separate single-file prototype (`sticker/index.html` + `Muro.jpg`) written by the owner: a 3D wall where you create and place stickers (1 casella = 1 €, simulated). Fully independent of Kotoba (no links between them); not in the Kotoba TWA scope. Has a phone layout (`@media (max-width:560px)` wraps the bottom `#bar`). |
+| `/sticker/` | **Sticker Wall** — a separate single-file prototype (`sticker/index.html` + `Muro.jpg`) written by the owner: a 3D wall where you create and place stickers (1 casella = 1 €, simulated). Fully independent of Kotoba (no links between them); not in the Kotoba TWA scope. Has a phone layout (`@media (max-width:560px)` wraps the bottom `#bar`). Formats up to 4 in a row + squares 2×2 / 3×3 (`FORMATS`); shape `none` = only the text/drawing, die-cut with a white rim (`cutoutLayers()`); in the pay dialog the buyer rotates (`st.r`) and resizes (`st.s` 0.3–1) the sticker, always inside the paid cells (`fitInCells`). Dark panels, pill buttons, zoom only by wheel/pinch. |
 
 There is no build step, no framework, no bundler, no CI. You edit files and push; GitHub Pages
 serves them directly. `.nojekyll` is present so Pages serves files as-is.

@@ -240,6 +240,12 @@ Il repo ha cambiato natura più volte. In ordine:
 - `9f8816f` (2026-12-11, pushato) — **Sticker Wall sul telefono**: la barra
   dei pulsanti in basso usciva dallo schermo (~55 px per lato su 375 px). Sotto i 560 px ora occupa
   tutta la larghezza: "Crea il tuo sticker" sopra, −/+/Tutto/Vista/Reset sotto. Vista PC invariata.
+- *(commit successivo, 2026-12-11)* — **Sticker Wall, modifiche richieste**: nuovo formato quadrato
+  **3×3** (9 €); nella finestra "Attacca" si **ruota** (−180°…180°) e si **ridimensiona** (30–100%) lo sticker,
+  con anteprima delle caselle (cursori, rotella, due dita), sempre dentro le caselle pagate (`st.s`);
+  forma **"senza forma"** = solo scritta/disegno scontornati col bordo bianco (bordo 0 = nessun contorno);
+  pulsanti a pillola, pannelli editor/pagamento **scuri** come la barra; tolti i pulsanti −/+ (zoom solo
+  con rotella o due dita).
 
 ---
 
@@ -247,7 +253,7 @@ Il repo ha cambiato natura più volte. In ordine:
 
 - **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `9f8816f`).
 - **Root del dominio:** portfolio CV "Serrano Pierpaolo" (statico Bootstrap).
-- **`/sticker/`:** prototipo "Sticker Wall" dell'owner, pagina indipendente, adattata al telefono.
+- **`/sticker/`:** prototipo "Sticker Wall" dell'owner, pagina indipendente, adattata al telefono: formati fino a 3×3, rotazione/grandezza nella casella, scritte scontornate, pannelli scuri.
 - **`/kotoba/`:** Kotoba Swipe, PWA monofile. Mazzi: **Parole** (`w`), **Kana** (`kk` → hiragana+
   katakana a gruppi, **solo gojūon+dakuten = 71+71**, yōon spostati fuori), **GENKI** (`g`, ~173
   card: Lezione 1, Uso comune, Lezione 2 fino a p.63/64, Numeri e saluti).

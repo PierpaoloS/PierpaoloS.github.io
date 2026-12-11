@@ -257,8 +257,6 @@
 
   /* pagamento */
   #pay .panel { width: min(380px, calc(100vw - 24px)); padding: 20px; text-align: center; }
-  #payImg { max-width: 220px; max-height: 160px; margin: 6px auto 10px; display: block;
-    filter: drop-shadow(0 4px 10px rgba(0,0,0,.25)); }
   #payInfo { font: 500 14px/1.5 system-ui, sans-serif; color: #55555e; }
   #payTotal { font: 800 30px system-ui, sans-serif; margin: 8px 0 2px; }
   #pay .note { font: 500 11px system-ui, sans-serif; color: var(--ui-muted); margin-bottom: 14px; }
@@ -287,9 +285,42 @@
     }
     #bar .sep { display: none; }
     #bar .btn { flex: 1 1 0; min-width: 0; padding: 11px 6px; }
-    #bar .btn.sq { width: auto; padding: 11px 0; }
     #bar .btn.primary { flex: 1 1 100%; font-size: 15px; padding: 13px; }
   }
+
+  /* ---------- pulsanti più tondi ai lati ---------- */
+  .btn, .seg button, #placeBanner, #placeBanner .btn { border-radius: 999px; }
+  .seg button.fmt { border-radius: 14px; }
+  #bar { border-radius: 28px; }
+  .panel input[type=text], .panel select { border-radius: 999px; padding: 9px 14px; }
+
+  /* ---------- pannelli scuri come la barra in basso ---------- */
+  .panel {
+    --ui-solid: #2a2a2f; --ui-line: rgba(255,255,255,.14); --ui-text: #ececf0; --ui-muted: #9d9da6;
+    --fuchsia-soft: rgba(230,0,126,.2);
+    background: #2a2a2f; color: var(--ui-text); border-color: rgba(255,255,255,.08);
+    color-scheme: dark;
+  }
+  .panel .btn { color: #e6e6ea; background: rgba(255,255,255,.08); }
+  .panel .btn:hover { background: rgba(255,255,255,.14); }
+  .panel .btn.primary { background: var(--fuchsia); color: #fff; }
+  .panel .btn.primary:hover { background: var(--fuchsia-hover); }
+  .panel .btn.ghost { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14); }
+  .panel .btn.ghost:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.25); }
+  .panel input[type=text], .panel select { background: rgba(255,255,255,.07); color: var(--ui-text); border-color: rgba(255,255,255,.14); }
+  .panel select option { background: #2a2a2f; color: #ececf0; }
+  .seg button { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14); color: #e6e6ea; }
+  .seg button:hover { border-color: rgba(255,255,255,.3); }
+  .seg button.on { border-color: var(--fuchsia); background: var(--fuchsia-soft); color: #ff6db8; }
+  .swatch { border-color: rgba(255,255,255,.25); }
+  .ed-canvas-wrap { border-color: rgba(255,255,255,.14); }
+  #payInfo { color: #b9b9c2; }
+
+  /* ---------- sistemare lo sticker nella propria casella ---------- */
+  #payCv { display: block; margin: 8px auto 6px; border-radius: 10px; touch-action: none; }
+  .fit-ctl { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 12px; text-align: left; }
+  .fit-ctl .hint { text-align: center; }
+  .size-row output { min-width: 40px; }
 </style>
 </head>
 <body>
@@ -308,7 +339,7 @@
   </div>
 </div>
 
-<div id="brand">STICKER <b>WALL</b><small>Trascina per muoverti · rotella per lo zoom · 1 casella = 1 €</small></div>
+<div id="brand">STICKER <b>WALL</b><small>Trascina per muoverti · rotella o due dita per lo zoom · 1 casella = 1 €</small></div>
 <div id="stats"></div>
 
 <div id="placeBanner">
@@ -319,10 +350,7 @@
 <div id="bar">
   <button class="btn primary" id="btnNew">✎ Crea il tuo sticker</button>
   <span class="sep"></span>
-  <button class="btn sq" id="btnZoomOut" title="Allontana">−</button>
-  <button class="btn sq" id="btnZoomIn" title="Avvicina">+</button>
   <button class="btn" id="btnFit" title="Vedi tutto il muro">⤢ Tutto</button>
-  <span class="sep"></span>
   <button class="btn" id="btnTilt" title="Blocca/sblocca l'inclinazione">◐ Vista</button>
   <button class="btn" id="btnReset" title="Svuota il muro (solo prototipo)">Reset</button>
 </div>
@@ -344,7 +372,9 @@
         <button data-shape="triangle" title="Triangolo"><svg viewBox="0 0 24 24"><path d="M12 3.5 21.5 20h-19z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
         <button data-shape="square"   title="Quadrato"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5" fill="currentColor"/></svg></button>
         <button data-shape="rect"     title="Rettangolo"><svg viewBox="0 0 24 24"><rect x="1.5" y="6" width="21" height="12" rx="2.5" fill="currentColor"/></svg></button>
+        <button data-shape="none"     title="Nessuna forma: solo scritta o disegno, scontornati"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2.5"/><text x="12" y="17" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor" font-family="system-ui, sans-serif">Aa</text></svg></button>
       </div>
+      <div class="hint" id="shapeHint" hidden>Senza forma: resta solo quello che scrivi o disegni, scontornato col bordo (bordo a 0 = senza contorno).</div>
 
       <h3>Colore base</h3>
       <div class="swatches" id="baseSw"></div>
@@ -402,7 +432,12 @@
 <div id="pay" class="modal">
   <div class="panel">
     <div class="title">Attacca il tuo <b>sticker</b></div>
-    <img id="payImg" alt="">
+    <canvas id="payCv"></canvas>
+    <div class="fit-ctl">
+      <div class="size-row">Rotazione <input type="range" id="payRot" min="-180" max="180" step="1"><output id="payRotVal"></output></div>
+      <div class="size-row">Grandezza <input type="range" id="paySize" min="30" max="100" step="1"><output id="paySizeVal"></output></div>
+      <div class="hint">Ruotalo e ridimensionalo come vuoi: resta sempre dentro le caselle che paghi.</div>
+    </div>
     <div id="payInfo"></div>
     <div id="payTotal"></div>
     <div class="note">Pagamento simulato: in questo prototipo non viene addebitato nulla.</div>
@@ -426,8 +461,8 @@
   const CELL = 100;                        // lato casella in px "mondo"
   const WORLD_W = COLS * CELL, WORLD_H = ROWS * CELL;
   const PRICE_PER_CELL = 1;                // €
-  const FORMATS = [                        // massimo 4 caselle: in fila o a quadrato
-    [1, 1], [2, 1], [3, 1], [4, 1], [1, 2], [1, 3], [1, 4], [2, 2],
+  const FORMATS = [                        // in fila fino a 4 caselle, oppure a quadrato 2×2 / 3×3
+    [1, 1], [2, 1], [3, 1], [4, 1], [1, 2], [1, 3], [1, 4], [2, 2], [3, 3],
   ];
   const PPC = 256;                         // risoluzione disegno: px per casella
   const PAD = Math.round(PPC * 0.12) + 2;  // margine per il bordo bianco
@@ -592,8 +627,6 @@
   stage.addEventListener('pointerup', endPointer);
   stage.addEventListener('pointercancel', endPointer);
 
-  $('#btnZoomIn').onclick = () => animateTo(cam.x, cam.y, cam.z * 1.8, 350);
-  $('#btnZoomOut').onclick = () => animateTo(cam.x, cam.y, cam.z / 1.8, 350);
   $('#btnFit').onclick = () => animateTo(WORLD_W / 2, WORLD_H / 2, zMin(), 700);
 
   /* ============================================================
@@ -1046,7 +1079,8 @@
     const m = CELL * FIT_MARGIN;
     const aw = st.fw - 2 * m, ah = st.fh - 2 * m;
     const rad = Math.abs(st.r) * Math.PI / 180, c = Math.cos(rad), s = Math.sin(rad);
-    const k = Math.min(aw / (st.cw * c + st.ch * s), ah / (st.cw * s + st.ch * c));
+    // st.s (0.3–1) = grandezza scelta dall'utente rispetto al massimo che ci sta: resta sempre dentro
+    const k = Math.min(aw / (st.cw * c + st.ch * s), ah / (st.cw * s + st.ch * c)) * clamp(st.s || 1, 0.3, 1);
     st.w = st.cw * k; st.h = st.ch * k;
     st.x = st.fx + st.fw / 2 - st.w / 2; st.y = st.fy + st.fh / 2 - st.h / 2;
   }
@@ -1136,7 +1170,10 @@
   function openPay(c) {
     payTarget = c;
     const n = placing.cols * placing.rows;
-    $('#payImg').src = placing.url;
+    if (placing.s == null) placing.s = 1;
+    $('#payRot').value = Math.round(placing.r); $('#paySize').value = Math.round(placing.s * 100);
+    payArt = new Image(); payArt.onload = drawPayPreview; payArt.src = placing.url;
+    syncPayCtl();
     $('#payInfo').innerHTML = `Formato ${placing.cols}×${placing.rows} (${n} ${n > 1 ? 'caselle' : 'casella'})<br>
       Posizione: colonna ${c.col + 1}, riga ${c.row + 1}`;
     $('#payTotal').textContent = fmtEuro(n * PRICE_PER_CELL);
@@ -1144,6 +1181,78 @@
     $('#payOk').disabled = false;
     $('#pay').classList.add('open');
   }
+  // anteprima delle caselle comprate con lo sticker ruotato/ridimensionato
+  let payArt = null;
+  function syncPayCtl() {
+    if (!placing) return;
+    placing.r = +$('#payRot').value; placing.s = +$('#paySize').value / 100;
+    $('#payRotVal').textContent = Math.round(placing.r) + '°';
+    $('#paySizeVal').textContent = Math.round(placing.s * 100) + '%';
+    drawPayPreview();
+  }
+  function drawPayPreview() {
+    const d = placing; if (!d) return;
+    const pc = $('#payCv'), maxW = Math.min(280, innerWidth - 70), maxH = 190;
+    const k = Math.min(maxW / (d.cols * CELL), maxH / (d.rows * CELL));
+    const w = d.cols * CELL * k, h = d.rows * CELL * k, r = Math.min(2, devicePixelRatio || 1);
+    pc.style.width = w + 'px'; pc.style.height = h + 'px';
+    pc.width = Math.round(w * r); pc.height = Math.round(h * r);
+    const c = pc.getContext('2d');
+    c.setTransform(r * k, 0, 0, r * k, 0, 0);
+    c.fillStyle = '#1b1b1f'; c.fillRect(0, 0, d.cols * CELL, d.rows * CELL);
+    c.strokeStyle = 'rgba(255,255,255,.14)'; c.lineWidth = 1 / k;
+    for (let i = 1; i < d.cols; i++) { c.beginPath(); c.moveTo(i * CELL, 0); c.lineTo(i * CELL, d.rows * CELL); c.stroke(); }
+    for (let j = 1; j < d.rows; j++) { c.beginPath(); c.moveTo(0, j * CELL); c.lineTo(d.cols * CELL, j * CELL); c.stroke(); }
+    c.setLineDash([6 / k, 5 / k]); c.strokeStyle = '#3ee08f'; c.lineWidth = 2 / k;
+    c.strokeRect(1 / k, 1 / k, d.cols * CELL - 2 / k, d.rows * CELL - 2 / k); c.setLineDash([]);
+    if (!payArt || !payArt.complete || !payArt.naturalWidth) return;
+    const t = { ...d, col: 0, row: 0 }; fitInCells(t);
+    c.save();
+    c.translate(t.x + t.w / 2, t.y + t.h / 2); c.rotate(t.r * Math.PI / 180);
+    c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 8 / k; c.shadowOffsetY = 2 / k;
+    c.drawImage(payArt, -t.w / 2, -t.h / 2, t.w, t.h);
+    c.restore();
+  }
+  $('#payRot').addEventListener('input', syncPayCtl);
+  $('#paySize').addEventListener('input', syncPayCtl);
+  // rotella sull'anteprima = grandezza; due dita = ruota/ingrandisci (telefono)
+  $('#payCv').addEventListener('wheel', e => {
+    e.preventDefault();
+    $('#paySize').value = clamp(+$('#paySize').value - Math.sign(e.deltaY) * 4, 30, 100); syncPayCtl();
+  }, { passive: false });
+  const payTouch = new Map(); let payG = null;
+  const gAng = (a, b) => Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+  $('#payCv').addEventListener('pointerdown', e => {
+    try { $('#payCv').setPointerCapture(e.pointerId); } catch {}
+    payTouch.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX });
+    if (payTouch.size === 1) payG = { one: true, x: e.clientX, r: +$('#payRot').value };
+    if (payTouch.size === 2) {
+      const [a, b] = [...payTouch.values()];
+      payG = { d: Math.hypot(a.x - b.x, a.y - b.y), ang: gAng(a, b), r: +$('#payRot').value, s: +$('#paySize').value };
+    }
+  });
+  $('#payCv').addEventListener('pointermove', e => {
+    if (!payTouch.has(e.pointerId) || !payG) return;
+    payTouch.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (payTouch.size === 2 && !payG.one) {
+      const [a, b] = [...payTouch.values()];
+      let rot = payG.r + gAng(a, b) - payG.ang; rot = ((rot + 540) % 360) - 180;
+      $('#payRot').value = Math.round(rot);
+      $('#paySize').value = clamp(Math.round(payG.s * Math.hypot(a.x - b.x, a.y - b.y) / payG.d), 30, 100);
+      syncPayCtl();
+    } else if (payG.one) {        // un dito / mouse: trascina in orizzontale per ruotare
+      let rot = payG.r + (e.clientX - payG.x) * 0.8; rot = ((rot + 540) % 360) - 180;
+      $('#payRot').value = Math.round(rot); syncPayCtl();
+    }
+  });
+  const payUp = e => {
+    payTouch.delete(e.pointerId);
+    if (payTouch.size === 1) { const [p] = [...payTouch.values()]; payG = { one: true, x: p.x, r: +$('#payRot').value }; }
+    else if (!payTouch.size) payG = null;
+  };
+  $('#payCv').addEventListener('pointerup', payUp);
+  $('#payCv').addEventListener('pointercancel', payUp);
+
   $('#payCancel').onclick = () => { $('#pay').classList.remove('open'); payTarget = null; };
   $('#payOk').onclick = async () => {
     const d = placing, c = payTarget;
@@ -1158,7 +1267,7 @@
     }
     const st = {
       id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
-      col: c.col, row: c.row, cols: d.cols, rows: d.rows, r: d.r, finish: d.finish,
+      col: c.col, row: c.row, cols: d.cols, rows: d.rows, r: d.r, s: d.s, finish: d.finish,
       blob: d.blob, url: d.url, cw: d.cw, ch: d.ch, thumb: await makeThumb(d.blob, d.cw, d.ch),
       justAdded: true,
     };
@@ -1202,7 +1311,7 @@
     ed.cols = c; ed.rows = r;
     edCanvas.width = paint.width = boxW() + PAD * 2;
     edCanvas.height = paint.height = boxH() + PAD * 2;
-    pctx.clearRect(0, 0, paint.width, paint.height);
+    pctx.clearRect(0, 0, paint.width, paint.height); markPaint();
     undoStack.length = 0; wearOps = []; curOp = null;
     document.querySelectorAll('#formats button').forEach(b => b.classList.toggle('on', b.dataset.f === `${c}x${r}`));
     const maxW = Math.min(560, innerWidth - 80), maxH = Math.min(420, innerHeight - 260);
@@ -1249,9 +1358,45 @@
     for (let i = 0; i < n; i++) { const p = pts[i], q = pts[(i + 1) % n]; c.arcTo(p[0], p[1], q[0], q[1], r); }
   }
 
+  /* Senza forma: solo il disegno/scritta, scontornato. Il bordo bianco segue il contorno del disegno
+     (il disegno "timbrato" tutt'intorno); calcolato solo quando il disegno o il bordo cambiano. */
+  let paintVer = 0, cutCache = null;
+  const markPaint = () => { paintVer++; };
+  function cutoutLayers(b) {
+    const key = `${paintVer}|${b}|${paint.width}x${paint.height}`;
+    if (cutCache && cutCache.key === key && !(cutCache.stale && !drawing)) return cutCache;
+    const art = makeCanvas(paint.width, paint.height), a = art.getContext('2d');
+    a.beginPath(); a.rect(PAD, PAD, boxW(), boxH()); a.clip();     // resta dentro il formato
+    a.drawImage(paint, 0, 0);
+    let rim = null;
+    // mentre si disegna si riusa il contorno precedente (ricalcolarlo a ogni movimento è pesante sul telefono)
+    if (drawing && cutCache && cutCache.rim && cutCache.size === `${paint.width}x${paint.height}|${b}`) {
+      return (cutCache = { key, art, rim: cutCache.rim, size: cutCache.size, stale: true });
+    }
+    if (b > 0.5) {
+      const sil = makeCanvas(paint.width, paint.height), s = sil.getContext('2d');
+      s.drawImage(art, 0, 0);
+      s.globalCompositeOperation = 'source-in'; s.fillStyle = '#fff'; s.fillRect(0, 0, sil.width, sil.height);
+      rim = makeCanvas(paint.width, paint.height);
+      const r = rim.getContext('2d');
+      for (const rr of [b, b * 0.66, b * 0.33]) {
+        const N = Math.max(12, Math.ceil(Math.PI * 2 * rr / 3));
+        for (let i = 0; i < N; i++) { const t = i / N * Math.PI * 2; r.drawImage(sil, Math.cos(t) * rr, Math.sin(t) * rr); }
+      }
+      r.drawImage(sil, 0, 0);
+    }
+    return (cutCache = { key, art, rim, size: `${paint.width}x${paint.height}|${b}` });
+  }
+
   // bordo bianco = contorno della forma (spessore regolabile) + base + disegno ritagliato
   function composeSticker(c) {
     const b = ed.border / 100 * PPC;
+    if (ed.shape === 'none') {
+      const L = cutoutLayers(b);
+      if (L.rim) c.drawImage(L.rim, 0, 0);
+      c.drawImage(L.art, 0, 0);
+      return;
+    }
     c.save();
     if (b > 0.5) {
       shapePath(c);
@@ -1435,6 +1580,10 @@
 
   function edRender() {
     edCtx.clearRect(0, 0, edCanvas.width, edCanvas.height);
+    if (ed.shape === 'none') {      // senza forma: mostra l'area utilizzabile (non finisce nello sticker)
+      edCtx.save(); edCtx.setLineDash([12, 9]); edCtx.lineWidth = 3; edCtx.strokeStyle = 'rgba(230,0,126,.55)';
+      edCtx.strokeRect(PAD, PAD, boxW(), boxH()); edCtx.restore();
+    }
     composeSticker(edCtx);
     applyWear(edCtx, curOp ? [...wearOps, curOp] : wearOps);
     if (curOp && curOp.type === 'fold' && curOp.pts.length > 1) {    // guida della piega mentre trascini
@@ -1463,6 +1612,7 @@
     pctx.lineCap = 'round'; pctx.lineJoin = 'round';
     pctx.beginPath(); pctx.moveTo(a.x, a.y); pctx.lineTo(b.x, b.y); pctx.stroke();
     pctx.restore();
+    markPaint();
   }
   // annulla: ogni voce è un tratto di disegno (immagine salvata) o un'imperfezione aggiunta
   function pushUndo(extra = {}) {
@@ -1474,7 +1624,7 @@
     if (!u) return;
     if (u.fx) wearOps.pop();
     else {
-      pctx.putImageData(u.paint, 0, 0);
+      pctx.putImageData(u.paint, 0, 0); markPaint();
       if (u.ops) wearOps = u.ops;
     }
     edRender();
@@ -1509,7 +1659,9 @@
     edRender();
   });
   function endDraw() {
+    const was = drawing;
     drawing = false;
+    if (was && !curOp && ed.shape === 'none') edRender();      // ricalcola il contorno dello scontornato
     if (curOp) {
       const op = curOp;
       curOp = null;
@@ -1529,8 +1681,13 @@
     document.querySelectorAll(`${sel} button`).forEach(b => b.classList.toggle('on', b.dataset[attr] === value));
   $('#shapes').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    ed.shape = b.dataset.shape; setSeg('#shapes', 'shape', ed.shape); edRender();
+    ed.shape = b.dataset.shape; setSeg('#shapes', 'shape', ed.shape); syncShapeUI(); edRender();
   });
+  function syncShapeUI() {
+    $('#shapeHint').hidden = ed.shape !== 'none';
+    $('#baseSw').style.opacity = ed.shape === 'none' ? .35 : '';
+    $('#baseSw').style.pointerEvents = ed.shape === 'none' ? 'none' : '';
+  }
   document.querySelectorAll('.tools').forEach(t => t.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     ed.tool = b.dataset.tool; setSeg('.tools', 'tool', ed.tool); edRender();
@@ -1565,7 +1722,7 @@
   });
   $('#brushSize').addEventListener('input', e => { ed.size = +e.target.value; edRender(); });
   $('#edUndo').onclick = edUndo;
-  $('#edClear').onclick = () => { pushUndo({ ops: wearOps.slice() }); pctx.clearRect(0, 0, paint.width, paint.height); wearOps = []; edRender(); };
+  $('#edClear').onclick = () => { pushUndo({ ops: wearOps.slice() }); pctx.clearRect(0, 0, paint.width, paint.height); markPaint(); wearOps = []; edRender(); };
 
   const borderIn = $('#edBorder');
   borderIn.addEventListener('input', () => {
@@ -1588,14 +1745,14 @@
     const t = spec.up ? raw.toUpperCase() : raw;
     pctx.font = spec.f.replace('{s}', 100);
     const w100 = pctx.measureText(t).width;
-    const shrink = ed.shape === 'triangle' ? 0.5 : ed.shape === 'circle' ? 0.68 : 0.8;
+    const shrink = ed.shape === 'triangle' ? 0.5 : ed.shape === 'circle' ? 0.68 : ed.shape === 'none' ? 0.86 : 0.8;
     const fs = Math.min(boxH() * 0.4, 100 * Math.min(boxW(), ed.shape === 'circle' ? boxH() : boxW()) * shrink / w100);
     pushUndo();
     pctx.save();
     pctx.font = spec.f.replace('{s}', Math.round(fs));
     pctx.fillStyle = ed.color; pctx.textAlign = 'center'; pctx.textBaseline = 'middle';
     pctx.fillText(t, PAD + boxW() / 2, PAD + boxH() * (ed.shape === 'triangle' ? 0.66 : 0.5));
-    pctx.restore();
+    pctx.restore(); markPaint();
     $('#edText').value = '';
     edRender();
   };
@@ -1620,7 +1777,7 @@
     if (placing) { URL.revokeObjectURL(placing.url); exitPlacing(); }
     hover = null;
     setFormat(ed.cols, ed.rows);
-    setSeg('#shapes', 'shape', ed.shape);
+    setSeg('#shapes', 'shape', ed.shape); syncShapeUI();
     setSeg('.tools', 'tool', ed.tool);
     setSeg('#finishes', 'finish', ed.finish);
     $('#brushSize').value = ed.size;
@@ -1637,7 +1794,7 @@
     const c = makeCanvas(edCanvas.width, edCanvas.height);
     composeFull(c.getContext('2d'));
     const art = trim(c);
-    if (!art) return;
+    if (!art) { toast('Scrivi o disegna qualcosa prima'); return; }
     const blob = await canvasToBlob(art);
     const tilt = ed.cols === ed.rows ? 5 : 1.5;     // strisce: rotazione minima, altrimenti rimpicciolisce troppo
     closeEditor();
@@ -1707,7 +1864,7 @@
   })();
   const serialize = st => ({
     id: st.id, col: st.col, row: st.row, cols: st.cols, rows: st.rows,
-    r: st.r, finish: st.finish, blob: st.blob, cw: st.cw, ch: st.ch,
+    r: st.r, s: st.s || 1, finish: st.finish, blob: st.blob, cw: st.cw, ch: st.ch,
   });
   async function restore() {
     const recs = (await DB.all()) || [];
