@@ -278,6 +278,18 @@
     #brand small { display: none; }
     .btn { padding: 10px; font-size: 13px; }
   }
+  /* telefono: la barra in basso occupa tutta la larghezza, "Crea" sopra e gli altri pulsanti sotto */
+  @media (max-width: 560px) {
+    #bar {
+      left: 10px; right: 10px; transform: none;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      flex-wrap: wrap; gap: 6px; padding: 7px;
+    }
+    #bar .sep { display: none; }
+    #bar .btn { flex: 1 1 0; min-width: 0; padding: 11px 6px; }
+    #bar .btn.sq { width: auto; padding: 11px 0; }
+    #bar .btn.primary { flex: 1 1 100%; font-size: 15px; padding: 13px; }
+  }
 </style>
 </head>
 <body>

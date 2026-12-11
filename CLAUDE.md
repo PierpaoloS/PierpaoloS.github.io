@@ -27,6 +27,7 @@ GitHub **PierpaoloS**). It is a **static site**, served at **https://pierpaolos.
 |-----|------|
 | `/` (domain root) | **"Serrano Pierpaolo Portfolio"** — the owner's personal/CV website (a classic multi-file static portfolio: `index.html` + `css/ js/ img/ fonts/ html/ vendor/`). |
 | `/kotoba/` | **Kotoba Swipe** — a single-file vanilla-JS Japanese-learning PWA. This is where ~all active development happens. |
+| `/sticker/` | **Sticker Wall** — a separate single-file prototype (`sticker/index.html` + `Muro.jpg`) written by the owner: a 3D wall where you create and place stickers (1 casella = 1 €, simulated). Fully independent of Kotoba (no links between them); not in the Kotoba TWA scope. Has a phone layout (`@media (max-width:560px)` wraps the bottom `#bar`). |
 
 There is no build step, no framework, no bundler, no CI. You edit files and push; GitHub Pages
 serves them directly. `.nojekyll` is present so Pages serves files as-is.
