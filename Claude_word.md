@@ -246,7 +246,7 @@ Il repo ha cambiato natura più volte. In ordine:
   forma **"senza forma"** = solo scritta/disegno scontornati col bordo bianco (bordo 0 = nessun contorno);
   pulsanti a pillola, pannelli editor/pagamento **scuri** come la barra; tolti i pulsanti −/+ (zoom solo
   con rotella o due dita).
-- *(questo commit)* (2026-12-11) — **Sticker Wall, nuovo flusso "Aggiungi sticker"**: niente più finestra
+- `2b9ef02` (2026-12-11, pushato) — **Sticker Wall, nuovo flusso "Aggiungi sticker"**: niente più finestra
   editor separata né finestra di pagamento. Si preme **＋ Aggiungi sticker**, si tocca una casella libera, la vista
   fa zoom sulla casella e si apre il **pannello di creazione** (di lato su PC, in basso sul telefono) a schede
   Forma / Disegno / Testo / Usura / Posa. Lo sticker si disegna **direttamente sul muro** (anteprima dal vivo con
@@ -257,7 +257,7 @@ Il repo ha cambiato natura più volte. In ordine:
 
 ## 6. Stato attuale (aggiornato 2026-12-11)
 
-- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `e7fd0b7`).
+- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `2b9ef02`).
 - **Root del dominio:** portfolio CV "Serrano Pierpaolo" (statico Bootstrap).
 - **`/sticker/`:** prototipo "Sticker Wall" dell'owner, pagina indipendente, adattata al telefono: formati fino a 3×3, scritte scontornate, pannelli scuri; flusso Aggiungi sticker → casella → creazione sul muro col pannello a schede → Paga.
 - **`/kotoba/`:** Kotoba Swipe, PWA monofile. Mazzi: **Parole** (`w`), **Kana** (`kk` → hiragana+
