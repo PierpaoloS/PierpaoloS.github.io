@@ -240,7 +240,7 @@ Il repo ha cambiato natura più volte. In ordine:
 - `9f8816f` (2026-12-11, pushato) — **Sticker Wall sul telefono**: la barra
   dei pulsanti in basso usciva dallo schermo (~55 px per lato su 375 px). Sotto i 560 px ora occupa
   tutta la larghezza: "Crea il tuo sticker" sopra, −/+/Tutto/Vista/Reset sotto. Vista PC invariata.
-- *(commit successivo, 2026-12-11)* — **Sticker Wall, modifiche richieste**: nuovo formato quadrato
+- `e7fd0b7` (2026-12-11, pushato) — **Sticker Wall, modifiche richieste**: nuovo formato quadrato
   **3×3** (9 €); nella finestra "Attacca" si **ruota** (−180°…180°) e si **ridimensiona** (30–100%) lo sticker,
   con anteprima delle caselle (cursori, rotella, due dita), sempre dentro le caselle pagate (`st.s`);
   forma **"senza forma"** = solo scritta/disegno scontornati col bordo bianco (bordo 0 = nessun contorno);
@@ -251,7 +251,7 @@ Il repo ha cambiato natura più volte. In ordine:
 
 ## 6. Stato attuale (aggiornato 2026-12-11)
 
-- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `9f8816f`).
+- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `e7fd0b7`).
 - **Root del dominio:** portfolio CV "Serrano Pierpaolo" (statico Bootstrap).
 - **`/sticker/`:** prototipo "Sticker Wall" dell'owner, pagina indipendente, adattata al telefono: formati fino a 3×3, rotazione/grandezza nella casella, scritte scontornate, pannelli scuri.
 - **`/kotoba/`:** Kotoba Swipe, PWA monofile. Mazzi: **Parole** (`w`), **Kana** (`kk` → hiragana+
