@@ -1152,9 +1152,13 @@
     st.fw = st.cols * CELL; st.fh = st.rows * CELL;
     const m = CELL * FIT_MARGIN;
     const aw = st.fw - 2 * m, ah = st.fh - 2 * m;
-    const rad = Math.abs(st.r) * Math.PI / 180, c = Math.cos(rad), s = Math.sin(rad);
-    // st.s (0.3–1) = grandezza scelta dall'utente rispetto al massimo che ci sta: resta sempre dentro
-    const k = Math.min(aw / (st.cw * c + st.ch * s), ah / (st.cw * s + st.ch * c)) * clamp(st.s || 1, 0.3, 1);
+    // ingombro dello sticker ruotato: valori assoluti, altrimenti oltre i 90° il conto sbaglia e lo sticker esce
+    const rad = st.r * Math.PI / 180, c = Math.abs(Math.cos(rad)), s = Math.abs(Math.sin(rad));
+    // st.s (0.3–1) = grandezza scelta rispetto al massimo da dritto: ruotando la grandezza resta la stessa,
+    // e si rimpicciolisce solo quando, ruotato, non starebbe più dentro le caselle
+    const kFlat = Math.min(aw / st.cw, ah / st.ch);
+    const kRot = Math.min(aw / (st.cw * c + st.ch * s), ah / (st.cw * s + st.ch * c));
+    const k = Math.min(kFlat * clamp(st.s || 1, 0.3, 1), kRot);
     st.w = st.cw * k; st.h = st.ch * k;
     st.x = st.fx + st.fw / 2 - st.w / 2; st.y = st.fy + st.fh / 2 - st.h / 2;
   }

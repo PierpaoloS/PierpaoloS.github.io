@@ -252,6 +252,9 @@ Il repo ha cambiato natura più volte. In ordine:
   Forma / Disegno / Testo / Usura / Posa. Lo sticker si disegna **direttamente sul muro** (anteprima dal vivo con
   riflesso lucido/olografico), cambiando formato il disegno resta e la posizione si adatta alla casella scelta
   (i formati che non ci stanno sono sbiaditi). **Paga** (simulato) conferma il posto e attacca lo sticker.
+- *(fix, 2026-12-12)* — **Sticker Wall, rotazione**: ruotando lo sticker oltre i 90° si ingrandiva (e poteva uscire
+  dalle caselle) perché `fitInCells` usava coseno/seno con segno. Ora usa i valori assoluti; inoltre la grandezza
+  scelta resta la stessa mentre ruoti e lo sticker si rimpicciolisce solo se ruotato non ci starebbe.
 
 ---
 
