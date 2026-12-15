@@ -255,7 +255,7 @@ Il repo ha cambiato natura più volte. In ordine:
 - *(fix, 2026-12-12)* — **Sticker Wall, rotazione**: ruotando lo sticker oltre i 90° si ingrandiva (e poteva uscire
   dalle caselle) perché `fitInCells` usava coseno/seno con segno. Ora usa i valori assoluti; inoltre la grandezza
   scelta resta la stessa mentre ruoti e lo sticker si rimpicciolisce solo se ruotato non ci starebbe.
-- *(commit successivo, 2026-12-15)* + *(fuori repo)* **APK v1.0.2 con i widget per la schermata home**:
+- `882d446` (2026-12-15, pushato) + *(fuori repo)* **APK v1.0.2 con i widget per la schermata home**:
   (1) **Frase giapponese** — frase a caso (81: 66 frasi tipiche + le 15 frasi miste), pulsante *Traduzione*
   (romaji + italiano), *Altra frase →*, cambia da sola ogni ~30 min; (2) **Kana** — hiragana/katakana a caso
   (scelta Entrambi/Hiragana/Katakana), tocco = romaji, ✓ La so / ✗ Ripasso (coda di ripasso solo del widget).
@@ -269,7 +269,7 @@ Il repo ha cambiato natura più volte. In ordine:
 
 ## 6. Stato attuale (aggiornato 2026-12-15)
 
-- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `2b9ef02`).
+- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `882d446`).
 - **Root del dominio:** portfolio CV "Serrano Pierpaolo" (statico Bootstrap).
 - **`/sticker/`:** prototipo "Sticker Wall" dell'owner, pagina indipendente, adattata al telefono: formati fino a 3×3, scritte scontornate, pannelli scuri; flusso Aggiungi sticker → casella → creazione sul muro col pannello a schede → Paga.
 - **`/kotoba/`:** Kotoba Swipe, PWA monofile. Mazzi: **Parole** (`w`), **Kana** (`kk` → hiragana+
