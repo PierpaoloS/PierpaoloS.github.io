@@ -1,0 +1,1265 @@
+{
+ "v": 1,
+ "updated": "2026-12-15",
+ "phrases": [
+  {
+   "jp": "おはよう ございます。",
+   "ro": "Ohayou gozaimasu.",
+   "it": "Buongiorno."
+  },
+  {
+   "jp": "こんにちは。",
+   "ro": "Konnichiwa.",
+   "it": "Ciao / buon pomeriggio."
+  },
+  {
+   "jp": "こんばんは。",
+   "ro": "Konbanwa.",
+   "it": "Buonasera."
+  },
+  {
+   "jp": "おやすみなさい。",
+   "ro": "Oyasuminasai.",
+   "it": "Buonanotte."
+  },
+  {
+   "jp": "ありがとう ございます。",
+   "ro": "Arigatou gozaimasu.",
+   "it": "Grazie (cortese)."
+  },
+  {
+   "jp": "どう いたしまして。",
+   "ro": "Dou itashimashite.",
+   "it": "Prego (risposta a grazie)."
+  },
+  {
+   "jp": "すみません。",
+   "ro": "Sumimasen.",
+   "it": "Mi scusi / permesso."
+  },
+  {
+   "jp": "ごめんなさい。",
+   "ro": "Gomennasai.",
+   "it": "Scusa / mi dispiace."
+  },
+  {
+   "jp": "はじめまして。",
+   "ro": "Hajimemashite.",
+   "it": "Piacere (prima volta che ci si incontra)."
+  },
+  {
+   "jp": "よろしく おねがいします。",
+   "ro": "Yoroshiku onegaishimasu.",
+   "it": "Piacere / conto su di te."
+  },
+  {
+   "jp": "おげんきですか。",
+   "ro": "Ogenki desu ka.",
+   "it": "Come stai?"
+  },
+  {
+   "jp": "はい、げんきです。",
+   "ro": "Hai, genki desu.",
+   "it": "Sì, sto bene."
+  },
+  {
+   "jp": "いただきます。",
+   "ro": "Itadakimasu.",
+   "it": "Buon appetito (prima di mangiare)."
+  },
+  {
+   "jp": "ごちそうさまでした。",
+   "ro": "Gochisousama deshita.",
+   "it": "Grazie del pasto (dopo aver mangiato)."
+  },
+  {
+   "jp": "いってきます。",
+   "ro": "Ittekimasu.",
+   "it": "Vado e torno (quando esci di casa)."
+  },
+  {
+   "jp": "いってらっしゃい。",
+   "ro": "Itterasshai.",
+   "it": "Vai e torna (a chi esce)."
+  },
+  {
+   "jp": "ただいま。",
+   "ro": "Tadaima.",
+   "it": "Sono a casa! (quando rientri)"
+  },
+  {
+   "jp": "おかえりなさい。",
+   "ro": "Okaerinasai.",
+   "it": "Bentornato."
+  },
+  {
+   "jp": "おつかれさまです。",
+   "ro": "Otsukaresama desu.",
+   "it": "Buon lavoro / grazie della fatica."
+  },
+  {
+   "jp": "しつれいします。",
+   "ro": "Shitsurei shimasu.",
+   "it": "Con permesso (entrando o uscendo)."
+  },
+  {
+   "jp": "どうぞ。",
+   "ro": "Douzo.",
+   "it": "Prego, faccia pure."
+  },
+  {
+   "jp": "じゃあ、また。",
+   "ro": "Jaa, mata.",
+   "it": "Allora, ci vediamo."
+  },
+  {
+   "jp": "また あした。",
+   "ro": "Mata ashita.",
+   "it": "A domani."
+  },
+  {
+   "jp": "さようなら。",
+   "ro": "Sayounara.",
+   "it": "Arrivederci."
+  },
+  {
+   "jp": "わかりません。",
+   "ro": "Wakarimasen.",
+   "it": "Non capisco."
+  },
+  {
+   "jp": "わかりました。",
+   "ro": "Wakarimashita.",
+   "it": "Ho capito / va bene."
+  },
+  {
+   "jp": "もう いちど おねがいします。",
+   "ro": "Mou ichido onegaishimasu.",
+   "it": "Ancora una volta, per favore."
+  },
+  {
+   "jp": "ゆっくり おねがいします。",
+   "ro": "Yukkuri onegaishimasu.",
+   "it": "Più piano, per favore."
+  },
+  {
+   "jp": "ちょっと まって ください。",
+   "ro": "Chotto matte kudasai.",
+   "it": "Aspetti un attimo, per favore."
+  },
+  {
+   "jp": "だいじょうぶです。",
+   "ro": "Daijoubu desu.",
+   "it": "Va tutto bene / non c'è problema."
+  },
+  {
+   "jp": "これは いくらですか。",
+   "ro": "Kore wa ikura desu ka.",
+   "it": "Quanto costa questo?"
+  },
+  {
+   "jp": "これを ください。",
+   "ro": "Kore o kudasai.",
+   "it": "Mi dia questo, per favore."
+  },
+  {
+   "jp": "おかいけい おねがいします。",
+   "ro": "Okaikei onegaishimasu.",
+   "it": "Il conto, per favore."
+  },
+  {
+   "jp": "みずを ください。",
+   "ro": "Mizu o kudasai.",
+   "it": "Dell'acqua, per favore."
+  },
+  {
+   "jp": "メニューを ください。",
+   "ro": "Menyuu o kudasai.",
+   "it": "Il menù, per favore."
+  },
+  {
+   "jp": "とても おいしいです。",
+   "ro": "Totemo oishii desu.",
+   "it": "È buonissimo."
+  },
+  {
+   "jp": "おなかが すきました。",
+   "ro": "Onaka ga sukimashita.",
+   "it": "Ho fame."
+  },
+  {
+   "jp": "トイレは どこですか。",
+   "ro": "Toire wa doko desu ka.",
+   "it": "Dov'è il bagno?"
+  },
+  {
+   "jp": "えきは どこですか。",
+   "ro": "Eki wa doko desu ka.",
+   "it": "Dov'è la stazione?"
+  },
+  {
+   "jp": "まっすぐ いって ください。",
+   "ro": "Massugu itte kudasai.",
+   "it": "Vada dritto, per favore."
+  },
+  {
+   "jp": "みぎに まがって ください。",
+   "ro": "Migi ni magatte kudasai.",
+   "it": "Giri a destra, per favore."
+  },
+  {
+   "jp": "いま なんじですか。",
+   "ro": "Ima nanji desu ka.",
+   "it": "Che ore sono adesso?"
+  },
+  {
+   "jp": "ごご さんじです。",
+   "ro": "Gogo sanji desu.",
+   "it": "Sono le tre del pomeriggio."
+  },
+  {
+   "jp": "きょうは いい てんきですね。",
+   "ro": "Kyou wa ii tenki desu ne.",
+   "it": "Oggi è una bella giornata, eh."
+  },
+  {
+   "jp": "きょうは さむいですね。",
+   "ro": "Kyou wa samui desu ne.",
+   "it": "Oggi fa freddo, eh."
+  },
+  {
+   "jp": "きょうは あついですね。",
+   "ro": "Kyou wa atsui desu ne.",
+   "it": "Oggi fa caldo, eh."
+  },
+  {
+   "jp": "あめが ふって います。",
+   "ro": "Ame ga futte imasu.",
+   "it": "Sta piovendo."
+  },
+  {
+   "jp": "わたしは イタリアじんです。",
+   "ro": "Watashi wa itariajin desu.",
+   "it": "Sono italiano."
+  },
+  {
+   "jp": "にほんごを べんきょうして います。",
+   "ro": "Nihongo o benkyou shite imasu.",
+   "it": "Sto studiando giapponese."
+  },
+  {
+   "jp": "にほんごは すこし だけです。",
+   "ro": "Nihongo wa sukoshi dake desu.",
+   "it": "Parlo solo un po' di giapponese."
+  },
+  {
+   "jp": "えいごを はなせますか。",
+   "ro": "Eigo o hanasemasu ka.",
+   "it": "Sa parlare inglese?"
+  },
+  {
+   "jp": "なまえは なんですか。",
+   "ro": "Namae wa nan desu ka.",
+   "it": "Come ti chiami?"
+  },
+  {
+   "jp": "しゅみは なんですか。",
+   "ro": "Shumi wa nan desu ka.",
+   "it": "Qual è il tuo hobby?"
+  },
+  {
+   "jp": "にほんが だいすきです。",
+   "ro": "Nihon ga daisuki desu.",
+   "it": "Adoro il Giappone."
+  },
+  {
+   "jp": "たのしかったです。",
+   "ro": "Tanoshikatta desu.",
+   "it": "È stato divertente."
+  },
+  {
+   "jp": "がんばって ください。",
+   "ro": "Ganbatte kudasai.",
+   "it": "Forza! / Ce la puoi fare!"
+  },
+  {
+   "jp": "ほんとうですか。",
+   "ro": "Hontou desu ka.",
+   "it": "Davvero?"
+  },
+  {
+   "jp": "そうですね。",
+   "ro": "Sou desu ne.",
+   "it": "È vero / già."
+  },
+  {
+   "jp": "すごいですね。",
+   "ro": "Sugoi desu ne.",
+   "it": "Fantastico!"
+  },
+  {
+   "jp": "かわいいですね。",
+   "ro": "Kawaii desu ne.",
+   "it": "Che carino!"
+  },
+  {
+   "jp": "おめでとう ございます。",
+   "ro": "Omedetou gozaimasu.",
+   "it": "Congratulazioni / auguri."
+  },
+  {
+   "jp": "きを つけて。",
+   "ro": "Ki o tsukete.",
+   "it": "Stai attento / fai buon viaggio."
+  },
+  {
+   "jp": "また きて ください。",
+   "ro": "Mata kite kudasai.",
+   "it": "Torni a trovarci."
+  },
+  {
+   "jp": "でんしゃは なんじに きますか。",
+   "ro": "Densha wa nanji ni kimasu ka.",
+   "it": "A che ora arriva il treno?"
+  },
+  {
+   "jp": "きっぷを いちまい ください。",
+   "ro": "Kippu o ichimai kudasai.",
+   "it": "Un biglietto, per favore."
+  },
+  {
+   "jp": "しゃしんを とっても いいですか。",
+   "ro": "Shashin o tottemo ii desu ka.",
+   "it": "Posso fare una foto?"
+  },
+  {
+   "jp": "コーヒーを のみます。",
+   "ro": "Koohii o nomimasu.",
+   "it": "Bevo un caffè."
+  },
+  {
+   "jp": "ラーメンは とても おいしいです。",
+   "ro": "Raamen wa totemo oishii desu.",
+   "it": "Il ramen è molto buono."
+  },
+  {
+   "jp": "カメラで しゃしんを とります。",
+   "ro": "Kamera de shashin o torimasu.",
+   "it": "Scatto foto con la macchina fotografica."
+  },
+  {
+   "jp": "タクシーで えきへ いきます。",
+   "ro": "Takushii de eki e ikimasu.",
+   "it": "Vado alla stazione in taxi."
+  },
+  {
+   "jp": "ケーキを たべます。",
+   "ro": "Keeki o tabemasu.",
+   "it": "Mangio una torta."
+  },
+  {
+   "jp": "ホテルは えきの となりです。",
+   "ro": "Hoteru wa eki no tonari desu.",
+   "it": "L'hotel è accanto alla stazione."
+  },
+  {
+   "jp": "トイレは あそこです。",
+   "ro": "Toire wa asoko desu.",
+   "it": "Il bagno è laggiù."
+  },
+  {
+   "jp": "トマトと やさいを かいます。",
+   "ro": "Tomato to yasai o kaimasu.",
+   "it": "Compro pomodori e verdura."
+  },
+  {
+   "jp": "アニメが だいすきです。",
+   "ro": "Anime ga daisuki desu.",
+   "it": "Adoro gli anime."
+  },
+  {
+   "jp": "テニスは たのしいです。",
+   "ro": "Tenisu wa tanoshii desu.",
+   "it": "Il tennis è divertente."
+  },
+  {
+   "jp": "ワインを のみます。",
+   "ro": "Wain o nomimasu.",
+   "it": "Bevo del vino."
+  },
+  {
+   "jp": "メロンは あまいです。",
+   "ro": "Meron wa amai desu.",
+   "it": "Il melone è dolce."
+  },
+  {
+   "jp": "ノートに かきます。",
+   "ro": "Nooto ni kakimasu.",
+   "it": "Scrivo sul quaderno."
+  },
+  {
+   "jp": "カレーは すこし からいです。",
+   "ro": "Karee wa sukoshi karai desu.",
+   "it": "Il curry è un po' piccante."
+  },
+  {
+   "jp": "コーヒーと ケーキを ください。",
+   "ro": "Koohii to keeki o kudasai.",
+   "it": "Un caffè e una torta, per favore."
+  }
+ ],
+ "kana": [
+  {
+   "c": "あ",
+   "ro": "a",
+   "s": "h",
+   "g": "a"
+  },
+  {
+   "c": "い",
+   "ro": "i",
+   "s": "h",
+   "g": "a"
+  },
+  {
+   "c": "う",
+   "ro": "u",
+   "s": "h",
+   "g": "a"
+  },
+  {
+   "c": "え",
+   "ro": "e",
+   "s": "h",
+   "g": "a"
+  },
+  {
+   "c": "お",
+   "ro": "o",
+   "s": "h",
+   "g": "a"
+  },
+  {
+   "c": "ア",
+   "ro": "a",
+   "s": "k",
+   "g": "a"
+  },
+  {
+   "c": "イ",
+   "ro": "i",
+   "s": "k",
+   "g": "a"
+  },
+  {
+   "c": "ウ",
+   "ro": "u",
+   "s": "k",
+   "g": "a"
+  },
+  {
+   "c": "エ",
+   "ro": "e",
+   "s": "k",
+   "g": "a"
+  },
+  {
+   "c": "オ",
+   "ro": "o",
+   "s": "k",
+   "g": "a"
+  },
+  {
+   "c": "か",
+   "ro": "ka",
+   "s": "h",
+   "g": "ka"
+  },
+  {
+   "c": "き",
+   "ro": "ki",
+   "s": "h",
+   "g": "ka"
+  },
+  {
+   "c": "く",
+   "ro": "ku",
+   "s": "h",
+   "g": "ka"
+  },
+  {
+   "c": "け",
+   "ro": "ke",
+   "s": "h",
+   "g": "ka"
+  },
+  {
+   "c": "こ",
+   "ro": "ko",
+   "s": "h",
+   "g": "ka"
+  },
+  {
+   "c": "カ",
+   "ro": "ka",
+   "s": "k",
+   "g": "ka"
+  },
+  {
+   "c": "キ",
+   "ro": "ki",
+   "s": "k",
+   "g": "ka"
+  },
+  {
+   "c": "ク",
+   "ro": "ku",
+   "s": "k",
+   "g": "ka"
+  },
+  {
+   "c": "ケ",
+   "ro": "ke",
+   "s": "k",
+   "g": "ka"
+  },
+  {
+   "c": "コ",
+   "ro": "ko",
+   "s": "k",
+   "g": "ka"
+  },
+  {
+   "c": "さ",
+   "ro": "sa",
+   "s": "h",
+   "g": "sa"
+  },
+  {
+   "c": "し",
+   "ro": "shi",
+   "s": "h",
+   "g": "sa"
+  },
+  {
+   "c": "す",
+   "ro": "su",
+   "s": "h",
+   "g": "sa"
+  },
+  {
+   "c": "せ",
+   "ro": "se",
+   "s": "h",
+   "g": "sa"
+  },
+  {
+   "c": "そ",
+   "ro": "so",
+   "s": "h",
+   "g": "sa"
+  },
+  {
+   "c": "サ",
+   "ro": "sa",
+   "s": "k",
+   "g": "sa"
+  },
+  {
+   "c": "シ",
+   "ro": "shi",
+   "s": "k",
+   "g": "sa"
+  },
+  {
+   "c": "ス",
+   "ro": "su",
+   "s": "k",
+   "g": "sa"
+  },
+  {
+   "c": "セ",
+   "ro": "se",
+   "s": "k",
+   "g": "sa"
+  },
+  {
+   "c": "ソ",
+   "ro": "so",
+   "s": "k",
+   "g": "sa"
+  },
+  {
+   "c": "た",
+   "ro": "ta",
+   "s": "h",
+   "g": "ta"
+  },
+  {
+   "c": "ち",
+   "ro": "chi",
+   "s": "h",
+   "g": "ta"
+  },
+  {
+   "c": "つ",
+   "ro": "tsu",
+   "s": "h",
+   "g": "ta"
+  },
+  {
+   "c": "て",
+   "ro": "te",
+   "s": "h",
+   "g": "ta"
+  },
+  {
+   "c": "と",
+   "ro": "to",
+   "s": "h",
+   "g": "ta"
+  },
+  {
+   "c": "タ",
+   "ro": "ta",
+   "s": "k",
+   "g": "ta"
+  },
+  {
+   "c": "チ",
+   "ro": "chi",
+   "s": "k",
+   "g": "ta"
+  },
+  {
+   "c": "ツ",
+   "ro": "tsu",
+   "s": "k",
+   "g": "ta"
+  },
+  {
+   "c": "テ",
+   "ro": "te",
+   "s": "k",
+   "g": "ta"
+  },
+  {
+   "c": "ト",
+   "ro": "to",
+   "s": "k",
+   "g": "ta"
+  },
+  {
+   "c": "な",
+   "ro": "na",
+   "s": "h",
+   "g": "na"
+  },
+  {
+   "c": "に",
+   "ro": "ni",
+   "s": "h",
+   "g": "na"
+  },
+  {
+   "c": "ぬ",
+   "ro": "nu",
+   "s": "h",
+   "g": "na"
+  },
+  {
+   "c": "ね",
+   "ro": "ne",
+   "s": "h",
+   "g": "na"
+  },
+  {
+   "c": "の",
+   "ro": "no",
+   "s": "h",
+   "g": "na"
+  },
+  {
+   "c": "ナ",
+   "ro": "na",
+   "s": "k",
+   "g": "na"
+  },
+  {
+   "c": "ニ",
+   "ro": "ni",
+   "s": "k",
+   "g": "na"
+  },
+  {
+   "c": "ヌ",
+   "ro": "nu",
+   "s": "k",
+   "g": "na"
+  },
+  {
+   "c": "ネ",
+   "ro": "ne",
+   "s": "k",
+   "g": "na"
+  },
+  {
+   "c": "ノ",
+   "ro": "no",
+   "s": "k",
+   "g": "na"
+  },
+  {
+   "c": "は",
+   "ro": "ha",
+   "s": "h",
+   "g": "ha"
+  },
+  {
+   "c": "ひ",
+   "ro": "hi",
+   "s": "h",
+   "g": "ha"
+  },
+  {
+   "c": "ふ",
+   "ro": "fu",
+   "s": "h",
+   "g": "ha"
+  },
+  {
+   "c": "へ",
+   "ro": "he",
+   "s": "h",
+   "g": "ha"
+  },
+  {
+   "c": "ほ",
+   "ro": "ho",
+   "s": "h",
+   "g": "ha"
+  },
+  {
+   "c": "ハ",
+   "ro": "ha",
+   "s": "k",
+   "g": "ha"
+  },
+  {
+   "c": "ヒ",
+   "ro": "hi",
+   "s": "k",
+   "g": "ha"
+  },
+  {
+   "c": "フ",
+   "ro": "fu",
+   "s": "k",
+   "g": "ha"
+  },
+  {
+   "c": "ヘ",
+   "ro": "he",
+   "s": "k",
+   "g": "ha"
+  },
+  {
+   "c": "ホ",
+   "ro": "ho",
+   "s": "k",
+   "g": "ha"
+  },
+  {
+   "c": "ま",
+   "ro": "ma",
+   "s": "h",
+   "g": "ma"
+  },
+  {
+   "c": "み",
+   "ro": "mi",
+   "s": "h",
+   "g": "ma"
+  },
+  {
+   "c": "む",
+   "ro": "mu",
+   "s": "h",
+   "g": "ma"
+  },
+  {
+   "c": "め",
+   "ro": "me",
+   "s": "h",
+   "g": "ma"
+  },
+  {
+   "c": "も",
+   "ro": "mo",
+   "s": "h",
+   "g": "ma"
+  },
+  {
+   "c": "マ",
+   "ro": "ma",
+   "s": "k",
+   "g": "ma"
+  },
+  {
+   "c": "ミ",
+   "ro": "mi",
+   "s": "k",
+   "g": "ma"
+  },
+  {
+   "c": "ム",
+   "ro": "mu",
+   "s": "k",
+   "g": "ma"
+  },
+  {
+   "c": "メ",
+   "ro": "me",
+   "s": "k",
+   "g": "ma"
+  },
+  {
+   "c": "モ",
+   "ro": "mo",
+   "s": "k",
+   "g": "ma"
+  },
+  {
+   "c": "や",
+   "ro": "ya",
+   "s": "h",
+   "g": "ya"
+  },
+  {
+   "c": "ゆ",
+   "ro": "yu",
+   "s": "h",
+   "g": "ya"
+  },
+  {
+   "c": "よ",
+   "ro": "yo",
+   "s": "h",
+   "g": "ya"
+  },
+  {
+   "c": "ヤ",
+   "ro": "ya",
+   "s": "k",
+   "g": "ya"
+  },
+  {
+   "c": "ユ",
+   "ro": "yu",
+   "s": "k",
+   "g": "ya"
+  },
+  {
+   "c": "ヨ",
+   "ro": "yo",
+   "s": "k",
+   "g": "ya"
+  },
+  {
+   "c": "ら",
+   "ro": "ra",
+   "s": "h",
+   "g": "ra"
+  },
+  {
+   "c": "り",
+   "ro": "ri",
+   "s": "h",
+   "g": "ra"
+  },
+  {
+   "c": "る",
+   "ro": "ru",
+   "s": "h",
+   "g": "ra"
+  },
+  {
+   "c": "れ",
+   "ro": "re",
+   "s": "h",
+   "g": "ra"
+  },
+  {
+   "c": "ろ",
+   "ro": "ro",
+   "s": "h",
+   "g": "ra"
+  },
+  {
+   "c": "ラ",
+   "ro": "ra",
+   "s": "k",
+   "g": "ra"
+  },
+  {
+   "c": "リ",
+   "ro": "ri",
+   "s": "k",
+   "g": "ra"
+  },
+  {
+   "c": "ル",
+   "ro": "ru",
+   "s": "k",
+   "g": "ra"
+  },
+  {
+   "c": "レ",
+   "ro": "re",
+   "s": "k",
+   "g": "ra"
+  },
+  {
+   "c": "ロ",
+   "ro": "ro",
+   "s": "k",
+   "g": "ra"
+  },
+  {
+   "c": "わ",
+   "ro": "wa",
+   "s": "h",
+   "g": "wa"
+  },
+  {
+   "c": "を",
+   "ro": "o",
+   "s": "h",
+   "g": "wa"
+  },
+  {
+   "c": "ん",
+   "ro": "n",
+   "s": "h",
+   "g": "wa"
+  },
+  {
+   "c": "ワ",
+   "ro": "wa",
+   "s": "k",
+   "g": "wa"
+  },
+  {
+   "c": "ヲ",
+   "ro": "o",
+   "s": "k",
+   "g": "wa"
+  },
+  {
+   "c": "ン",
+   "ro": "n",
+   "s": "k",
+   "g": "wa"
+  },
+  {
+   "c": "が",
+   "ro": "ga",
+   "s": "h",
+   "g": "ga"
+  },
+  {
+   "c": "ぎ",
+   "ro": "gi",
+   "s": "h",
+   "g": "ga"
+  },
+  {
+   "c": "ぐ",
+   "ro": "gu",
+   "s": "h",
+   "g": "ga"
+  },
+  {
+   "c": "げ",
+   "ro": "ge",
+   "s": "h",
+   "g": "ga"
+  },
+  {
+   "c": "ご",
+   "ro": "go",
+   "s": "h",
+   "g": "ga"
+  },
+  {
+   "c": "ガ",
+   "ro": "ga",
+   "s": "k",
+   "g": "ga"
+  },
+  {
+   "c": "ギ",
+   "ro": "gi",
+   "s": "k",
+   "g": "ga"
+  },
+  {
+   "c": "グ",
+   "ro": "gu",
+   "s": "k",
+   "g": "ga"
+  },
+  {
+   "c": "ゲ",
+   "ro": "ge",
+   "s": "k",
+   "g": "ga"
+  },
+  {
+   "c": "ゴ",
+   "ro": "go",
+   "s": "k",
+   "g": "ga"
+  },
+  {
+   "c": "ざ",
+   "ro": "za",
+   "s": "h",
+   "g": "za"
+  },
+  {
+   "c": "じ",
+   "ro": "ji",
+   "s": "h",
+   "g": "za"
+  },
+  {
+   "c": "ず",
+   "ro": "zu",
+   "s": "h",
+   "g": "za"
+  },
+  {
+   "c": "ぜ",
+   "ro": "ze",
+   "s": "h",
+   "g": "za"
+  },
+  {
+   "c": "ぞ",
+   "ro": "zo",
+   "s": "h",
+   "g": "za"
+  },
+  {
+   "c": "ザ",
+   "ro": "za",
+   "s": "k",
+   "g": "za"
+  },
+  {
+   "c": "ジ",
+   "ro": "ji",
+   "s": "k",
+   "g": "za"
+  },
+  {
+   "c": "ズ",
+   "ro": "zu",
+   "s": "k",
+   "g": "za"
+  },
+  {
+   "c": "ゼ",
+   "ro": "ze",
+   "s": "k",
+   "g": "za"
+  },
+  {
+   "c": "ゾ",
+   "ro": "zo",
+   "s": "k",
+   "g": "za"
+  },
+  {
+   "c": "だ",
+   "ro": "da",
+   "s": "h",
+   "g": "da"
+  },
+  {
+   "c": "ぢ",
+   "ro": "ji",
+   "s": "h",
+   "g": "da"
+  },
+  {
+   "c": "づ",
+   "ro": "zu",
+   "s": "h",
+   "g": "da"
+  },
+  {
+   "c": "で",
+   "ro": "de",
+   "s": "h",
+   "g": "da"
+  },
+  {
+   "c": "ど",
+   "ro": "do",
+   "s": "h",
+   "g": "da"
+  },
+  {
+   "c": "ダ",
+   "ro": "da",
+   "s": "k",
+   "g": "da"
+  },
+  {
+   "c": "ヂ",
+   "ro": "ji",
+   "s": "k",
+   "g": "da"
+  },
+  {
+   "c": "ヅ",
+   "ro": "zu",
+   "s": "k",
+   "g": "da"
+  },
+  {
+   "c": "デ",
+   "ro": "de",
+   "s": "k",
+   "g": "da"
+  },
+  {
+   "c": "ド",
+   "ro": "do",
+   "s": "k",
+   "g": "da"
+  },
+  {
+   "c": "ば",
+   "ro": "ba",
+   "s": "h",
+   "g": "ba"
+  },
+  {
+   "c": "び",
+   "ro": "bi",
+   "s": "h",
+   "g": "ba"
+  },
+  {
+   "c": "ぶ",
+   "ro": "bu",
+   "s": "h",
+   "g": "ba"
+  },
+  {
+   "c": "べ",
+   "ro": "be",
+   "s": "h",
+   "g": "ba"
+  },
+  {
+   "c": "ぼ",
+   "ro": "bo",
+   "s": "h",
+   "g": "ba"
+  },
+  {
+   "c": "バ",
+   "ro": "ba",
+   "s": "k",
+   "g": "ba"
+  },
+  {
+   "c": "ビ",
+   "ro": "bi",
+   "s": "k",
+   "g": "ba"
+  },
+  {
+   "c": "ブ",
+   "ro": "bu",
+   "s": "k",
+   "g": "ba"
+  },
+  {
+   "c": "ベ",
+   "ro": "be",
+   "s": "k",
+   "g": "ba"
+  },
+  {
+   "c": "ボ",
+   "ro": "bo",
+   "s": "k",
+   "g": "ba"
+  },
+  {
+   "c": "ぱ",
+   "ro": "pa",
+   "s": "h",
+   "g": "pa"
+  },
+  {
+   "c": "ぴ",
+   "ro": "pi",
+   "s": "h",
+   "g": "pa"
+  },
+  {
+   "c": "ぷ",
+   "ro": "pu",
+   "s": "h",
+   "g": "pa"
+  },
+  {
+   "c": "ぺ",
+   "ro": "pe",
+   "s": "h",
+   "g": "pa"
+  },
+  {
+   "c": "ぽ",
+   "ro": "po",
+   "s": "h",
+   "g": "pa"
+  },
+  {
+   "c": "パ",
+   "ro": "pa",
+   "s": "k",
+   "g": "pa"
+  },
+  {
+   "c": "ピ",
+   "ro": "pi",
+   "s": "k",
+   "g": "pa"
+  },
+  {
+   "c": "プ",
+   "ro": "pu",
+   "s": "k",
+   "g": "pa"
+  },
+  {
+   "c": "ペ",
+   "ro": "pe",
+   "s": "k",
+   "g": "pa"
+  },
+  {
+   "c": "ポ",
+   "ro": "po",
+   "s": "k",
+   "g": "pa"
+  }
+ ]
+}

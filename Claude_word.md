@@ -255,10 +255,19 @@ Il repo ha cambiato natura più volte. In ordine:
 - *(fix, 2026-12-12)* — **Sticker Wall, rotazione**: ruotando lo sticker oltre i 90° si ingrandiva (e poteva uscire
   dalle caselle) perché `fitInCells` usava coseno/seno con segno. Ora usa i valori assoluti; inoltre la grandezza
   scelta resta la stessa mentre ruoti e lo sticker si rimpicciolisce solo se ruotato non ci starebbe.
+- *(commit successivo, 2026-12-15)* + *(fuori repo)* **APK v1.0.2 con i widget per la schermata home**:
+  (1) **Frase giapponese** — frase a caso (81: 66 frasi tipiche + le 15 frasi miste), pulsante *Traduzione*
+  (romaji + italiano), *Altra frase →*, cambia da sola ogni ~30 min; (2) **Kana** — hiragana/katakana a caso
+  (scelta Entrambi/Hiragana/Katakana), tocco = romaji, ✓ La so / ✗ Ripasso (coda di ripasso solo del widget).
+  Lo swipe vero non è possibile nei widget Android. Dati in `kotoba/widget.json` (script
+  `tools/gen-widget-json.js`), scaricati dal widget al massimo ogni 12 ore, copia di riserva nell'APK.
+  Codice Java in `D:\Kotoba-APK\app\src\main\java\…\widget\`, firmato con la stessa chiave
+  → `D:\Kotoba-APK\Kotoba-1.0.2.apk` (si installa sopra la 1.0.1). Compilato e verificato (firma, manifest,
+  risorse) ma **non provato su un telefono** (nessun dispositivo/emulatore collegato).
 
 ---
 
-## 6. Stato attuale (aggiornato 2026-12-11)
+## 6. Stato attuale (aggiornato 2026-12-15)
 
 - **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `2b9ef02`).
 - **Root del dominio:** portfolio CV "Serrano Pierpaolo" (statico Bootstrap).
@@ -278,8 +287,9 @@ Il repo ha cambiato natura più volte. In ordine:
   **Dizionario** (con tastiera hiragana), **Ripasso GENKI** (Lezione 1 + 2 fino a p.63),
   **Le mie parole**, Export/Import JSON, **toggle lingua IT/EN** completo, tema chiaro/scuro,
   ombre profonde per dare rilievo ai blocchi.
-- **APK Android (TWA):** v1.0.1 (versionCode 2), apre `/kotoba/`, aggiornamenti contenuto senza
-  rebuild. Progetto + keystore fuori dal repo (`D:\Kotoba-APK`).
+- **APK Android (TWA):** v1.0.2 (versionCode 3), apre `/kotoba/`, aggiornamenti contenuto senza
+  rebuild; **2 widget** (Frase giapponese, Kana) con dati da `kotoba/widget.json`. Progetto + keystore
+  fuori dal repo (`D:\Kotoba-APK`).
 - **Feature rimosse/dismesse:** Canzoni/karaoke, Frase del giorno (IA Gemini), pagina "conti"
   spese. Codice morto innocuo lasciato in `index.html`: `RAW_PHRASES`, `RAW_KANJI`, `LESSONS`.
 
