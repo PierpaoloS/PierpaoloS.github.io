@@ -271,7 +271,7 @@ Il repo ha cambiato natura più volte. In ordine:
   irregolari, Frasi al negozio). Ripasso L2 (pp. 58-66) +4 punti: numeri grandi e prezzi, を おねがいします,
   どうぞ/どうも, いらっしゃいませ/ぜんぶで. Traduzioni EN complete. Sempre basato sul GENKI standard (PDF non su disco).
 
-- *(commit successivo, 2026-12-16, non ancora pushato)* — **Ripasso GENKI a schede**: Grammatica · **Frasi** ·
+- `b9d0733` (2026-12-16, pushato) — **Ripasso GENKI a schede**: Grammatica · **Frasi** ·
   **Tabelle**. Frasi = 9 gruppi di mini-dialoghi A/B (presentarsi, numero di telefono, chiedere/dire l'ora,
   prezzi, negozio e ristorante, di chi è, じゃないです, dov'è, も; 56 frasi con romaji e italiano). Tabelle = ore
   1-12 con はん, prezzi centinaia/migliaia, decine, cifre del telefono, こ・そ・あ・ど; letture irregolari in rosa.
@@ -281,7 +281,7 @@ Il repo ha cambiato natura più volte. In ordine:
 
 ## 6. Stato attuale (aggiornato 2026-12-16)
 
-- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `105290f`).
+- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `b9d0733`).
 - **Root del dominio:** portfolio CV "Serrano Pierpaolo" (statico Bootstrap).
 - **`/sticker/`:** prototipo "Sticker Wall" dell'owner, pagina indipendente, adattata al telefono: formati fino a 3×3, scritte scontornate, pannelli scuri; flusso Aggiungi sticker → casella → creazione sul muro col pannello a schede → Paga.
 - **`/kotoba/`:** Kotoba Swipe, PWA monofile. Mazzi: **Parole** (`w`), **Kana** (`kk` → hiragana+
