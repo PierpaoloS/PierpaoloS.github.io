@@ -265,7 +265,7 @@ Il repo ha cambiato natura più volte. In ordine:
   → `D:\Kotoba-APK\Kotoba-1.0.2.apk` (si installa sopra la 1.0.1). Compilato e verificato (firma, manifest,
   risorse) ma **non provato su un telefono** (nessun dispositivo/emulatore collegato).
 
-- *(commit successivo, 2026-12-16)* — **GENKI fino a p.65/66**: mazzo GENKI da 173 a **211** card (Lezione 2:
+- `105290f` (2026-12-16, pushato) — **GENKI fino a p.65/66**: mazzo GENKI da 173 a **211** card (Lezione 2:
   Cibo おいしい/さかな/にく/とんかつ/やさい/メニュー, Altre cose ほん/くつ/スマホ/トイレ, Espressioni al negozio
   いらっしゃいませ/～を おねがいします/どうぞ/どうも/～えん/ぜんぶで, Numeri grandi 100-10.000 con le letture
   irregolari, Frasi al negozio). Ripasso L2 (pp. 58-66) +4 punti: numeri grandi e prezzi, を おねがいします,
@@ -275,7 +275,7 @@ Il repo ha cambiato natura più volte. In ordine:
 
 ## 6. Stato attuale (aggiornato 2026-12-16)
 
-- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `882d446`).
+- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `105290f`).
 - **Root del dominio:** portfolio CV "Serrano Pierpaolo" (statico Bootstrap).
 - **`/sticker/`:** prototipo "Sticker Wall" dell'owner, pagina indipendente, adattata al telefono: formati fino a 3×3, scritte scontornate, pannelli scuri; flusso Aggiungi sticker → casella → creazione sul muro col pannello a schede → Paga.
 - **`/kotoba/`:** Kotoba Swipe, PWA monofile. Mazzi: **Parole** (`w`), **Kana** (`kk` → hiragana+
