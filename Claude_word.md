@@ -271,6 +271,12 @@ Il repo ha cambiato natura più volte. In ordine:
   irregolari, Frasi al negozio). Ripasso L2 (pp. 58-66) +4 punti: numeri grandi e prezzi, を おねがいします,
   どうぞ/どうも, いらっしゃいませ/ぜんぶで. Traduzioni EN complete. Sempre basato sul GENKI standard (PDF non su disco).
 
+- *(commit successivo, 2026-12-16, non ancora pushato)* — **Ripasso GENKI a schede**: Grammatica · **Frasi** ·
+  **Tabelle**. Frasi = 9 gruppi di mini-dialoghi A/B (presentarsi, numero di telefono, chiedere/dire l'ora,
+  prezzi, negozio e ristorante, di chi è, じゃないです, dov'è, も; 56 frasi con romaji e italiano). Tabelle = ore
+  1-12 con はん, prezzi centinaia/migliaia, decine, cifre del telefono, こ・そ・あ・ど; letture irregolari in rosa.
+  Traduzioni EN complete.
+
 ---
 
 ## 6. Stato attuale (aggiornato 2026-12-16)
@@ -290,7 +296,7 @@ Il repo ha cambiato natura più volte. In ordine:
   separati) e **Disegna**, **Leggere** (orari/prezzi), **Storie e fumetti** (lista con
   lette/da leggere: 4 fumetti a pagine, 10 storie lunghe hira+kata, 28 storie brevi; tap-parola
   con romaji/traduzione/entrambi), **Frasi miste** (hira+kata), **Pronunce (yōon)** (parole a swipe + ripasso),
-  **Dizionario** (con tastiera hiragana), **Ripasso GENKI** (Lezione 1 + 2 fino a p.65/66),
+  **Dizionario** (con tastiera hiragana), **Ripasso GENKI** (schede Grammatica/Frasi/Tabelle, Lezione 1 + 2 fino a p.65/66),
   **Le mie parole**, Export/Import JSON, **toggle lingua IT/EN** completo, tema chiaro/scuro,
   ombre profonde per dare rilievo ai blocchi.
 - **APK Android (TWA):** v1.0.2 (versionCode 3), apre `/kotoba/`, aggiornamenti contenuto senza

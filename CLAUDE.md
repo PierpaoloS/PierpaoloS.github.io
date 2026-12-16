@@ -203,7 +203,11 @@ Content is authored as **raw template strings** parsed by `buildItems()`:
   chart** (`renderYoonChart()` from `YOON_ROWS`: hiragana + katakana + romaji for all 33 combos).
 - **"Dizionario"** (`#dict`, Parole hub): searches all ITEMS by it/jp/kana/romaji substring,
   with an on-screen **hiragana keyboard** (`buildDictKbd()`).
-- **"Ripasso GENKI"** (`#ripasso`, GENKI hub): a grammar "bignami" (`GENKI_REVIEW`),
+- **"Ripasso GENKI"** (`#ripasso`, GENKI hub): three tabs `#ripSeg` (pref `prefs.ripTab` g/f/t) —
+  **Grammatica** = the grammar "bignami" below; **Frasi** = ready-made mini-dialogues A/B by topic
+  (`RIP_PHRASES`: presentarsi, numero di telefono, ore, prezzi, negozio/ristorante, di chi è, じゃないです,
+  dov'è, も); **Tabelle** = hours 1-12 (+ はん), prices ×100/×1000, tens, phone digits, こ・そ・あ・ど
+  (`RIP_HOURS/HUND/THOU/TENS/DIGITS/DEMO`, irregular readings in pink). Grammar (`GENKI_REVIEW`),
   Lezione 1 + Lezione 2 **through p.65/66** (all L2 grammar: demonstratives, …の/だれの, も,
   じゃないです, ～ね/～よ, … を ください, plus big numbers/prices ひゃく/せん/まん, を おねがいします,
   どうぞ/どうも, いらっしゃいませ/ぜんぶで). GENKI deck = 211 cards (L2 also has Cibo, Altre cose,

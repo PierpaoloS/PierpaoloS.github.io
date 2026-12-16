@@ -399,6 +399,21 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
 .gp-jp{font-family:var(--jp);font-weight:700;font-size:19px;line-height:1.5}
 .gp-ro{font-family:var(--display);font-size:14px;color:var(--ramune);font-weight:600}
 .gp-it{font-size:14px;color:var(--muted);font-weight:600}
+.rp-row{display:flex;gap:10px;align-items:flex-start;border-left:3px solid var(--ramune);padding-left:10px}
+.rp-row.b{border-left-color:var(--sakura)}
+.rp-who{flex:none;width:22px;height:22px;border-radius:50%;background:var(--ramune);color:#fff;font:800 12px var(--display);display:flex;align-items:center;justify-content:center;margin-top:4px}
+.rp-row.b .rp-who{background:var(--sakura)}
+.rp-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.rt-wrap{overflow-x:auto;margin:0 -4px}
+.rt{width:100%;border-collapse:collapse;font-size:14px}
+.rt th{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);text-align:left;padding:4px 4px 6px}
+.rt.demo .jp{font-size:15px}
+.rt td{padding:7px 4px;border-top:1px solid var(--line, rgba(127,127,127,.15));vertical-align:middle}
+.rt .jp{font-family:var(--jp);font-weight:700;font-size:17px;white-space:nowrap}
+.rt .ro{font-family:var(--display);color:var(--ramune);font-weight:600;white-space:nowrap}
+.rt .w{font-family:var(--display);font-weight:800;white-space:nowrap}
+.rt tr.irr .jp,.rt tr.irr .ro,.rt td.irr .jp,.rt td.irr .ro{color:var(--sakura)}
+.rt .tag{font-size:11px;font-weight:800;color:var(--sakura);margin-left:4px}
 .gp-note{font-size:13px;color:var(--muted);font-weight:600;background:var(--surface2);border-radius:12px;padding:9px 12px;line-height:1.5}
 .lvocab{display:flex;flex-direction:column;gap:7px;background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:13px 15px}
 .lvocab span{font-size:14px;font-weight:600;color:var(--muted)}
@@ -643,10 +658,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
       <button class="icon-btn" id="ripassoBack" aria-label="Indietro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <h1>Ripasso GENKI</h1>
     </div>
-    <p class="hello">Le regole di grammatica delle lezioni, con esempi.
-      <small>Leggi la regola, poi copri l'italiano e prova a tradurre gli esempi.</small></p>
+    <p class="hello">Regole, frasi pronte e tabelle delle lezioni GENKI.
+      <small>Leggi, poi copri l'italiano e prova a tradurre da solo.</small></p>
+    <div class="seg" id="ripSeg"><button data-rt="g">Grammatica</button><button data-rt="f">Frasi</button><button data-rt="t">Tabelle</button></div>
     <div id="ripassoBox"></div>
-    <p class="note">Questo è il «bignami» grammaticale. Le parole e le frasi da esercitare sono nel mazzo GENKI (swipe).</p>
+    <p class="note">Questo è il «bignami» delle lezioni. Le parole e le frasi da esercitare sono anche nel mazzo GENKI (swipe).</p>
   </section>
 
   <!-- SCRIVI IN HIRAGANA -->
@@ -2909,6 +2925,118 @@ Object.assign(TR, {
 "Dell’acqua, per favore.": "Some water, please.",
 "In tutto sono 1500 yen.": "That's 1,500 yen altogether."
 });
+Object.assign(TR, {
+"Regole, frasi pronte e tabelle delle lezioni GENKI.": "Rules, ready-made phrases and tables from the GENKI lessons.",
+"Leggi, poi copri l'italiano e prova a tradurre da solo.": "Read, then cover the English and try to translate on your own.",
+"Grammatica": "Grammar",
+"Frasi": "Phrases",
+"Tabelle": "Tables",
+"Questo è il «bignami» delle lezioni. Le parole e le frasi da esercitare sono anche nel mazzo GENKI (swipe).": "This is the lessons' cheat sheet. The words and phrases to practise are also in the GENKI deck (swipe).",
+"Presentarsi": "Introducing yourself",
+"Lezione 1": "Lesson 1",
+"Per conoscere qualcuno: nome, provenienza, studi, età.": "Meeting someone: name, origin, studies, age.",
+"Piacere. Sono Mary.": "Nice to meet you. I am Mary.",
+"Sono americana. Piacere di conoscerti.": "I am American. Pleased to meet you.",
+"Qual è la tua materia?": "What is your major?",
+"Giapponese.": "Japanese.",
+"Che anno frequenti?": "What year are you in?",
+"Il secondo anno.": "I am a sophomore (second year).",
+"Quanti anni hai?": "How old are you?",
+"Ho diciannove anni.": "I am nineteen.",
+"Numero di telefono": "Phone number",
+"Si legge cifra per cifra; al posto del trattino si dice の (no). 0 = ゼロ / れい, 4 = よん, 7 = なな, 9 = きゅう.": "Read it digit by digit; say の (no) for the dash. 0 = ゼロ / れい, 4 = よん, 7 = なな, 9 = きゅう.",
+"Qual è il tuo numero di telefono?": "What is your phone number?",
+"È 869-521-3141.": "It is 869-521-3141.",
+"Qual è il numero di Takeshi?": "What is Takeshi's phone number?",
+"È 090-1234-5678.": "It is 090-1234-5678.",
+"Chiedere e dire l'ora": "Asking and telling the time",
+"なんじ = che ora. ～じ = le ore, ～じはん = e mezza, ごぜん = di mattina (AM), ごご = del pomeriggio (PM). Attenzione: よじ (4), しちじ (7), くじ (9).": "なんじ = what time. ～じ = o'clock, ～じはん = half past, ごぜん = AM, ごご = PM. Watch out: よじ (4), しちじ (7), くじ (9).",
+"Che ore sono adesso?": "What time is it now?",
+"Sono le due del pomeriggio.": "It is 2 PM.",
+"Scusi, che ore sono?": "Excuse me, what time is it?",
+"Sono le nove e mezza.": "It is half past nine.",
+"Che ore sono adesso a Tokyo?": "What time is it in Tokyo now?",
+"Sono le quattro di mattina.": "It is 4 AM.",
+"Che ore sono adesso a Roma?": "What time is it in Rome now?",
+"Sono le sette e mezza di sera.": "It is 7:30 PM.",
+"Chiedere il prezzo": "Asking the price",
+"Lezione 2": "Lesson 2",
+"いくら = quanto (costa). Si risponde con il numero + えん (yen). Vedi la tabella dei prezzi.": "いくら = how much. Answer with the number + えん (yen). See the price table.",
+"Scusi, quanto costa questo?": "Excuse me, how much is this?",
+"Quello costa 300 yen.": "That is 300 yen.",
+"Quanto costa questo orologio?": "How much is this watch?",
+"Costa 8000 yen.": "It is 8,000 yen.",
+"È caro, eh. Allora, quanto costa quel cappello?": "That's expensive. Then how much is that hat?",
+"Costa 1500 yen.": "It is 1,500 yen.",
+"Allora, mi dia quel cappello.": "Then I'll take that hat, please.",
+"Al negozio e al ristorante": "At the shop and restaurant",
+"Frasi pronte per entrare, ordinare e pagare.": "Ready-made phrases to enter, order and pay.",
+"Benvenuto!": "Welcome!",
+"Il menù, per favore.": "The menu, please.",
+"Ecco a lei.": "Here you are.",
+"Grazie. Una cotoletta di maiale, per favore.": "Thanks. A pork cutlet, please.",
+"Anche dell'acqua, per favore.": "Some water too, please.",
+"Quanto è in tutto?": "How much is it altogether?",
+"In tutto sono 1200 yen.": "It's 1,200 yen altogether.",
+"Di chi è?": "Whose is it?",
+"だれの = di chi. Risposta: nome + の (+ cosa). Il nome della cosa si può togliere: わたしの = il mio.": "だれの = whose. Answer: name + の (+ thing). The thing can be dropped: わたしの = mine.",
+"Di chi è questo ombrello?": "Whose umbrella is this?",
+"È l'ombrello di Mary.": "It is Mary's umbrella.",
+"Di chi è quella borsa?": "Whose bag is that?",
+"È mia.": "It is mine.",
+"Quella bici è di Takeshi?": "Is that bicycle Takeshi's?",
+"No, non è di Takeshi. È di Robert.": "No, it isn't Takeshi's. It is Robert's.",
+"Frasi con じゃないです": "Sentences with じゃないです",
+"じゃないです (ja nai desu) = non è / non sono. Spesso si corregge subito dopo con la frase giusta.": "じゃないです (ja nai desu) = is not / am not. Often followed straight away by the correct sentence.",
+"Non sono un insegnante. Sono uno studente.": "I am not a teacher. I am a student.",
+"Questo non è il mio ombrello.": "This is not my umbrella.",
+"Quella non è carne. È pesce.": "That is not meat. It is fish.",
+"Qui non è la banca. È l'ufficio postale.": "This is not the bank. It is the post office.",
+"Takeshi è uno studente straniero?": "Is Takeshi an international student?",
+"No, non è uno studente straniero. È giapponese.": "No, he isn't an international student. He is Japanese.",
+"Dov'è?": "Where is it?",
+"どこ = dove. Risposta con ここ / そこ / あそこ.": "どこ = where. Answer with ここ / そこ / あそこ.",
+"Scusi, dov'è il bagno?": "Excuse me, where is the toilet?",
+"È laggiù.": "It is over there.",
+"Dov'è la banca?": "Where is the bank?",
+"È lì, guarda.": "It's right there.",
+"Dov'è la biblioteca?": "Where is the library?",
+"È qui.": "It is here.",
+"Anche (も)": "Also (も)",
+"も sostituisce は / を: «anche».": "も replaces は / を: \"also\".",
+"Io sono uno studente.": "I am a student.",
+"Anch'io sono uno studente.": "I am a student too.",
+"Anche questo è un libro di giapponese.": "This is also a Japanese book.",
+"Mi dia anche quello.": "I'll take that one too, please.",
+"Ore": "Hours",
+"Ora": "Time",
+"e mezza": "half past",
+"irregolare": "irregular",
+"Orari": "Times",
+"Le ore dall'1 alle 12": "Hours from 1 to 12",
+"～じ = le ore · ～じはん = e mezza · ごぜん = mattina (AM) · ごご = pomeriggio/sera (PM). In rosa le letture irregolari.": "～じ = o'clock · ～じはん = half past · ごぜん = morning (AM) · ごご = afternoon/evening (PM). Irregular readings in pink.",
+"Prezzi": "Prices",
+"Centinaia e migliaia": "Hundreds and thousands",
+"Prezzo = numero + えん. 1000 è せん (non いっせん); 10.000 è いちまん. In rosa le letture irregolari.": "Price = number + えん. 1000 is せん (not いっせん); 10,000 is いちまん. Irregular readings in pink.",
+"Decine": "Tens",
+"Per prezzi come 680 = ろっぴゃく + はちじゅう.": "For prices like 680 = ろっぴゃく + はちじゅう.",
+"Numeri di telefono": "Phone numbers",
+"Cifre": "Digits",
+"Cifra per cifra; il trattino si legge の. Es. 090-1234 = ゼロきゅうゼロの いちにさんよん.": "Digit by digit; the dash is read の. E.g. 090-1234 = ゼロきゅうゼロの いちにさんよん.",
+"Dimostrativi": "Demonstratives",
+"こ・そ・あ・ど": "ko · so · a · do",
+"こ = vicino a me · そ = vicino a te · あ = lontano da tutti e due · ど = domanda.": "こ = near me · そ = near you · あ = far from both · ど = question.",
+"vicino a me": "near me",
+"vicino a te": "near you",
+"laggiù": "over there",
+"domanda": "question",
+"cosa (da sola)": "thing (alone)",
+"+ nome": "+ noun",
+"luogo": "place",
+"cortese": "polite",
+"Numero": "Number",
+"Lettura": "Reading"
+});
 const GENKI_REVIEW = [
   {
     title:'Lezione 1', sub:'Saluti e presentarsi · pp. 39-43',
@@ -2987,6 +3115,10 @@ const GENKI_REVIEW = [
 ];
 function renderRipasso(){
   const box = $('ripassoBox');
+  const tab = prefs.ripTab || 'g';
+  $('ripSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.rt===tab));
+  if(tab==='f'){ box.innerHTML = renderRipPhrases(); return; }
+  if(tab==='t'){ box.innerHTML = renderRipTables(); return; }
   box.innerHTML = GENKI_REVIEW.map(les => `
     <p class="label">${L(les.title)} · ${L(les.sub)}</p>
     ${les.points.map(p=>`
@@ -2998,6 +3130,450 @@ function renderRipasso(){
   `).join('');
 }
 $('ripassoBack').onclick=()=>{ window.history.back(); };
+/* ---------- ripasso: frasi pronte e tabelle ---------- */
+const RIP_PHRASES = [
+ {
+  "t": "Presentarsi",
+  "les": "Lezione 1",
+  "note": "Per conoscere qualcuno: nome, provenienza, studi, età.",
+  "rows": [
+   [
+    "A",
+    "はじめまして。 メアリーです。",
+    "Hajimemashite. Mearii desu.",
+    "Piacere. Sono Mary."
+   ],
+   [
+    "A",
+    "アメリカじんです。 よろしく おねがいします。",
+    "Amerikajin desu. Yoroshiku onegaishimasu.",
+    "Sono americana. Piacere di conoscerti."
+   ],
+   [
+    "B",
+    "せんこうは なんですか。",
+    "Senkoo wa nan desu ka.",
+    "Qual è la tua materia?"
+   ],
+   [
+    "A",
+    "にほんごです。",
+    "Nihongo desu.",
+    "Giapponese."
+   ],
+   [
+    "B",
+    "なんねんせいですか。",
+    "Nannensee desu ka.",
+    "Che anno frequenti?"
+   ],
+   [
+    "A",
+    "にねんせいです。",
+    "Ninensee desu.",
+    "Il secondo anno."
+   ],
+   [
+    "B",
+    "なんさいですか。",
+    "Nansai desu ka.",
+    "Quanti anni hai?"
+   ],
+   [
+    "A",
+    "じゅうきゅうさいです。",
+    "Juukyuu sai desu.",
+    "Ho diciannove anni."
+   ]
+  ]
+ },
+ {
+  "t": "Numero di telefono",
+  "les": "Lezione 1",
+  "note": "Si legge cifra per cifra; al posto del trattino si dice の (no). 0 = ゼロ / れい, 4 = よん, 7 = なな, 9 = きゅう.",
+  "rows": [
+   [
+    "A",
+    "でんわばんごうは なんですか。",
+    "Denwa bangoo wa nan desu ka.",
+    "Qual è il tuo numero di telefono?"
+   ],
+   [
+    "B",
+    "はちろくきゅうの ごにいちの さんいちよんいちです。",
+    "Hachi roku kyuu no go ni ichi no san ichi yon ichi desu.",
+    "È 869-521-3141."
+   ],
+   [
+    "A",
+    "たけしさんの でんわばんごうは なんですか。",
+    "Takeshi san no denwa bangoo wa nan desu ka.",
+    "Qual è il numero di Takeshi?"
+   ],
+   [
+    "B",
+    "ゼロきゅうゼロの いちにさんよんの ごろくななはちです。",
+    "Zero kyuu zero no ichi ni san yon no go roku nana hachi desu.",
+    "È 090-1234-5678."
+   ]
+  ]
+ },
+ {
+  "t": "Chiedere e dire l'ora",
+  "les": "Lezione 1",
+  "note": "なんじ = che ora. ～じ = le ore, ～じはん = e mezza, ごぜん = di mattina (AM), ごご = del pomeriggio (PM). Attenzione: よじ (4), しちじ (7), くじ (9).",
+  "rows": [
+   [
+    "A",
+    "いま なんじですか。",
+    "Ima nanji desu ka.",
+    "Che ore sono adesso?"
+   ],
+   [
+    "B",
+    "ごご にじです。",
+    "Gogo niji desu.",
+    "Sono le due del pomeriggio."
+   ],
+   [
+    "A",
+    "すみません、いま なんじですか。",
+    "Sumimasen, ima nanji desu ka.",
+    "Scusi, che ore sono?"
+   ],
+   [
+    "B",
+    "くじはんです。",
+    "Kuji han desu.",
+    "Sono le nove e mezza."
+   ],
+   [
+    "A",
+    "とうきょうは いま なんじですか。",
+    "Tookyoo wa ima nanji desu ka.",
+    "Che ore sono adesso a Tokyo?"
+   ],
+   [
+    "B",
+    "ごぜん よじです。",
+    "Gozen yoji desu.",
+    "Sono le quattro di mattina."
+   ],
+   [
+    "A",
+    "ローマは いま なんじですか。",
+    "Rooma wa ima nanji desu ka.",
+    "Che ore sono adesso a Roma?"
+   ],
+   [
+    "B",
+    "ごご しちじはんです。",
+    "Gogo shichiji han desu.",
+    "Sono le sette e mezza di sera."
+   ]
+  ]
+ },
+ {
+  "t": "Chiedere il prezzo",
+  "les": "Lezione 2",
+  "note": "いくら = quanto (costa). Si risponde con il numero + えん (yen). Vedi la tabella dei prezzi.",
+  "rows": [
+   [
+    "A",
+    "すみません。 これは いくらですか。",
+    "Sumimasen. Kore wa ikura desu ka.",
+    "Scusi, quanto costa questo?"
+   ],
+   [
+    "B",
+    "それは さんびゃくえんです。",
+    "Sore wa sanbyaku en desu.",
+    "Quello costa 300 yen."
+   ],
+   [
+    "A",
+    "この とけいは いくらですか。",
+    "Kono tokee wa ikura desu ka.",
+    "Quanto costa questo orologio?"
+   ],
+   [
+    "B",
+    "はっせんえんです。",
+    "Hassen en desu.",
+    "Costa 8000 yen."
+   ],
+   [
+    "A",
+    "たかいですね。 じゃあ、あの ぼうしは いくらですか。",
+    "Takai desu ne. Jaa, ano booshi wa ikura desu ka.",
+    "È caro, eh. Allora, quanto costa quel cappello?"
+   ],
+   [
+    "B",
+    "せんごひゃくえんです。",
+    "Sen gohyaku en desu.",
+    "Costa 1500 yen."
+   ],
+   [
+    "A",
+    "じゃあ、あの ぼうしを ください。",
+    "Jaa, ano booshi o kudasai.",
+    "Allora, mi dia quel cappello."
+   ]
+  ]
+ },
+ {
+  "t": "Al negozio e al ristorante",
+  "les": "Lezione 2",
+  "note": "Frasi pronte per entrare, ordinare e pagare.",
+  "rows": [
+   [
+    "B",
+    "いらっしゃいませ。",
+    "Irasshaimase.",
+    "Benvenuto!"
+   ],
+   [
+    "A",
+    "メニューを おねがいします。",
+    "Menyuu o onegaishimasu.",
+    "Il menù, per favore."
+   ],
+   [
+    "B",
+    "どうぞ。",
+    "Doozo.",
+    "Ecco a lei."
+   ],
+   [
+    "A",
+    "どうも。 とんかつを おねがいします。",
+    "Doomo. Tonkatsu o onegaishimasu.",
+    "Grazie. Una cotoletta di maiale, per favore."
+   ],
+   [
+    "A",
+    "みずも ください。",
+    "Mizu mo kudasai.",
+    "Anche dell'acqua, per favore."
+   ],
+   [
+    "A",
+    "ぜんぶで いくらですか。",
+    "Zenbude ikura desu ka.",
+    "Quanto è in tutto?"
+   ],
+   [
+    "B",
+    "ぜんぶで せんにひゃくえんです。",
+    "Zenbude sen nihyaku en desu.",
+    "In tutto sono 1200 yen."
+   ]
+  ]
+ },
+ {
+  "t": "Di chi è?",
+  "les": "Lezione 2",
+  "note": "だれの = di chi. Risposta: nome + の (+ cosa). Il nome della cosa si può togliere: わたしの = il mio.",
+  "rows": [
+   [
+    "A",
+    "これは だれの かさですか。",
+    "Kore wa dare no kasa desu ka.",
+    "Di chi è questo ombrello?"
+   ],
+   [
+    "B",
+    "メアリーさんの かさです。",
+    "Mearii san no kasa desu.",
+    "È l'ombrello di Mary."
+   ],
+   [
+    "A",
+    "それは だれの かばんですか。",
+    "Sore wa dare no kaban desu ka.",
+    "Di chi è quella borsa?"
+   ],
+   [
+    "B",
+    "わたしのです。",
+    "Watashi no desu.",
+    "È mia."
+   ],
+   [
+    "A",
+    "あの じてんしゃは たけしさんのですか。",
+    "Ano jitensha wa Takeshi san no desu ka.",
+    "Quella bici è di Takeshi?"
+   ],
+   [
+    "B",
+    "いいえ、たけしさんのじゃないです。 ロバートさんのです。",
+    "Iie, Takeshi san no ja nai desu. Robaato san no desu.",
+    "No, non è di Takeshi. È di Robert."
+   ]
+  ]
+ },
+ {
+  "t": "Frasi con じゃないです",
+  "les": "Lezione 2",
+  "note": "じゃないです (ja nai desu) = non è / non sono. Spesso si corregge subito dopo con la frase giusta.",
+  "rows": [
+   [
+    "",
+    "わたしは せんせいじゃないです。 がくせいです。",
+    "Watashi wa sensee ja nai desu. Gakusee desu.",
+    "Non sono un insegnante. Sono uno studente."
+   ],
+   [
+    "",
+    "これは わたしの かさじゃないです。",
+    "Kore wa watashi no kasa ja nai desu.",
+    "Questo non è il mio ombrello."
+   ],
+   [
+    "",
+    "それは にくじゃないです。 さかなです。",
+    "Sore wa niku ja nai desu. Sakana desu.",
+    "Quella non è carne. È pesce."
+   ],
+   [
+    "",
+    "ここは ぎんこうじゃないです。 ゆうびんきょくです。",
+    "Koko wa ginkoo ja nai desu. Yuubinkyoku desu.",
+    "Qui non è la banca. È l'ufficio postale."
+   ],
+   [
+    "A",
+    "たけしさんは りゅうがくせいですか。",
+    "Takeshi san wa ryuugakusee desu ka.",
+    "Takeshi è uno studente straniero?"
+   ],
+   [
+    "B",
+    "いいえ、りゅうがくせいじゃないです。 にほんじんです。",
+    "Iie, ryuugakusee ja nai desu. Nihonjin desu.",
+    "No, non è uno studente straniero. È giapponese."
+   ]
+  ]
+ },
+ {
+  "t": "Dov'è?",
+  "les": "Lezione 2",
+  "note": "どこ = dove. Risposta con ここ / そこ / あそこ.",
+  "rows": [
+   [
+    "A",
+    "すみません、トイレは どこですか。",
+    "Sumimasen, toire wa doko desu ka.",
+    "Scusi, dov'è il bagno?"
+   ],
+   [
+    "B",
+    "あそこです。",
+    "Asoko desu.",
+    "È laggiù."
+   ],
+   [
+    "A",
+    "ぎんこうは どこですか。",
+    "Ginkoo wa doko desu ka.",
+    "Dov'è la banca?"
+   ],
+   [
+    "B",
+    "そこですよ。",
+    "Soko desu yo.",
+    "È lì, guarda."
+   ],
+   [
+    "A",
+    "としょかんは どこですか。",
+    "Toshokan wa doko desu ka.",
+    "Dov'è la biblioteca?"
+   ],
+   [
+    "B",
+    "ここです。",
+    "Koko desu.",
+    "È qui."
+   ]
+  ]
+ },
+ {
+  "t": "Anche (も)",
+  "les": "Lezione 2",
+  "note": "も sostituisce は / を: «anche».",
+  "rows": [
+   [
+    "A",
+    "わたしは がくせいです。",
+    "Watashi wa gakusee desu.",
+    "Io sono uno studente."
+   ],
+   [
+    "B",
+    "わたしも がくせいです。",
+    "Watashi mo gakusee desu.",
+    "Anch'io sono uno studente."
+   ],
+   [
+    "",
+    "これも にほんごの ほんです。",
+    "Kore mo nihongo no hon desu.",
+    "Anche questo è un libro di giapponese."
+   ],
+   [
+    "",
+    "それも ください。",
+    "Sore mo kudasai.",
+    "Mi dia anche quello."
+   ]
+  ]
+ }
+];
+
+const RIP_HOURS = [['1','いちじ','ichiji'],['2','にじ','niji'],['3','さんじ','sanji'],['4','よじ','yoji',1],['5','ごじ','goji'],['6','ろくじ','rokuji'],
+  ['7','しちじ','shichiji',1],['8','はちじ','hachiji'],['9','くじ','kuji',1],['10','じゅうじ','juuji'],['11','じゅういちじ','juuichiji'],['12','じゅうにじ','juuniji']];
+const RIP_HUND = [['100','ひゃく','hyaku'],['200','にひゃく','nihyaku'],['300','さんびゃく','sanbyaku',1],['400','よんひゃく','yonhyaku'],['500','ごひゃく','gohyaku'],
+  ['600','ろっぴゃく','roppyaku',1],['700','ななひゃく','nanahyaku'],['800','はっぴゃく','happyaku',1],['900','きゅうひゃく','kyuuhyaku']];
+const RIP_THOU = [['1000','せん','sen'],['2000','にせん','nisen'],['3000','さんぜん','sanzen',1],['4000','よんせん','yonsen'],['5000','ごせん','gosen'],
+  ['6000','ろくせん','rokusen'],['7000','ななせん','nanasen'],['8000','はっせん','hassen',1],['9000','きゅうせん','kyuusen']];
+const RIP_TENS = [['10','じゅう','juu'],['20','にじゅう','nijuu'],['30','さんじゅう','sanjuu'],['40','よんじゅう','yonjuu'],['50','ごじゅう','gojuu'],
+  ['60','ろくじゅう','rokujuu'],['70','ななじゅう','nanajuu'],['80','はちじゅう','hachijuu'],['90','きゅうじゅう','kyuujuu']];
+const RIP_DIGITS = [['0','ゼロ / れい','zero / ree'],['1','いち','ichi'],['2','に','ni'],['3','さん','san'],['4','よん','yon'],['5','ご','go'],
+  ['6','ろく','roku'],['7','なな','nana'],['8','はち','hachi'],['9','きゅう','kyuu']];
+const RIP_DEMO = [['これ','それ','あれ','どれ','cosa (da sola)'],['この〜','その〜','あの〜','どの〜','+ nome'],['ここ','そこ','あそこ','どこ','luogo'],['こちら','そちら','あちら','どちら','cortese']];
+
+function ripCard(title, sub, note, body){
+  return `<div class="gp"><div class="gp-top"><span class="gp-pat" style="font-family:var(--display);font-size:19px">${esc(L(title))}</span>${sub?`<span class="gp-mean">${esc(L(sub))}</span>`:''}</div>${note?`<div class="gp-note">${esc(L(note))}</div>`:''}${body}</div>`;
+}
+function ripTable(head, rows){
+  return `<div class="rt-wrap"><table class="rt"><thead><tr>${head.map(h=>`<th>${esc(L(h))}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+}
+const ripCell = (r) => `<td class="w">${r[0]}</td><td><span class="jp">${r[1]}</span></td><td><span class="ro">${r[2]}</span></td>`;
+function renderRipPhrases(){
+  return RIP_PHRASES.map(g => ripCard(g.t, 'Lezione'===g.les.slice(0,7)?g.les:g.les, g.note,
+    g.rows.map(r=>`<div class="rp-row${r[0]==='B'?' b':''}">${r[0]?`<span class="rp-who">${r[0]}</span>`:''}<div class="rp-txt"><span class="gp-jp">${esc(r[1])}</span><span class="gp-ro">${esc(r[2])}</span><span class="gp-it">${esc(L(r[3]))}</span></div></div>`).join(''))).join('');
+}
+function renderRipTables(){
+  const hours = RIP_HOURS.map(r=>`<tr class="${r[3]?'irr':''}"><td class="w">${r[0]}:00</td><td><span class="jp">${r[1]}</span><br><span class="ro">${r[2]}</span></td><td><span class="jp" style="font-size:15px">${r[1]}はん</span><br><span class="ro">${r[2]} han</span></td></tr>`);
+  const money = RIP_HUND.map((h,i)=>{ const t=RIP_THOU[i]; return `<tr><td class="${h[3]?'irr':''}"><span class="w">${h[0]}</span><br><span class="jp">${h[1]}</span><br><span class="ro">${h[2]}</span></td><td class="${t[3]?'irr':''}"><span class="w">${t[0]}</span><br><span class="jp">${t[1]}</span><br><span class="ro">${t[2]}</span></td></tr>`; });
+  money.push(`<tr><td colspan="2"><span class="w">10.000</span> · <span class="jp">いちまん</span> · <span class="ro">ichiman</span></td></tr>`);
+  const tens = RIP_TENS.map(r=>`<tr>${ripCell(r)}</tr>`);
+  const digits = RIP_DIGITS.map(r=>`<tr>${ripCell(r)}</tr>`);
+  const demo = RIP_DEMO.map(r=>`<tr><td><span class="jp">${r[0]}</span></td><td><span class="jp">${r[1]}</span></td><td><span class="jp">${r[2]}</span></td><td><span class="jp">${r[3]}</span></td><td style="color:var(--muted);font-weight:700;font-size:12px">${esc(L(r[4]))}</td></tr>`);
+  return ripCard('Orari', "Le ore dall'1 alle 12", '～じ = le ore · ～じはん = e mezza · ごぜん = mattina (AM) · ごご = pomeriggio/sera (PM). In rosa le letture irregolari.',
+      ripTable(['Ora','Lettura','e mezza'], hours))
+    + ripCard('Prezzi', 'Centinaia e migliaia', 'Prezzo = numero + えん. 1000 è せん (non いっせん); 10.000 è いちまん. In rosa le letture irregolari.',
+      ripTable(['×100','×1000'], money))
+    + ripCard('Decine', '', 'Per prezzi come 680 = ろっぴゃく + はちじゅう.', ripTable(['Numero','Lettura','romaji'], tens))
+    + ripCard('Numeri di telefono', 'Cifre', 'Cifra per cifra; il trattino si legge の. Es. 090-1234 = ゼロきゅうゼロの いちにさんよん.', ripTable(['Numero','Lettura','romaji'], digits))
+    + ripCard('Dimostrativi', 'こ・そ・あ・ど', 'こ = vicino a me · そ = vicino a te · あ = lontano da tutti e due · ど = domanda.',
+      ripTable(['vicino a me','vicino a te','laggiù','domanda',''], demo).replace('class="rt"','class="rt demo"'));
+}
+$('ripSeg').addEventListener('click', e=>{ const b=e.target.closest('button[data-rt]'); if(!b) return; prefs.ripTab=b.dataset.rt; savePrefs(); renderRipasso(); });
+
 
 /* ---------- scrivi in hiragana (romaji -> tocca gli hiragana) ---------- */
 /* Solo parole/frasi scrivibili con gli hiragana sbloccati; il filtro usa il set attivo,
