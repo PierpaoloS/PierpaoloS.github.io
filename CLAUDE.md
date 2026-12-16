@@ -204,8 +204,10 @@ Content is authored as **raw template strings** parsed by `buildItems()`:
 - **"Dizionario"** (`#dict`, Parole hub): searches all ITEMS by it/jp/kana/romaji substring,
   with an on-screen **hiragana keyboard** (`buildDictKbd()`).
 - **"Ripasso GENKI"** (`#ripasso`, GENKI hub): a grammar "bignami" (`GENKI_REVIEW`),
-  Lezione 1 + Lezione 2 **through p.63/64** (all L2 grammar: demonstratives, …の/だれの, も,
-  じゃないです, ～ね/～よ, … を ください). GENKI deck ≈173 cards. Still standard-GENKI content
+  Lezione 1 + Lezione 2 **through p.65/66** (all L2 grammar: demonstratives, …の/だれの, も,
+  じゃないです, ～ね/～よ, … を ください, plus big numbers/prices ひゃく/せん/まん, を おねがいします,
+  どうぞ/どうも, いらっしゃいませ/ぜんぶで). GENKI deck = 211 cards (L2 also has Cibo, Altre cose,
+  Espressioni al negozio, Numeri grandi 100-10.000, Frasi al negozio). Still standard-GENKI content
   (no PDF on disk).
 - **Elenco** (`#list`) and **Le mie parole** (`#cards`); Export/Import JSON backup.
 - Home section buttons are tinted by section color: **Parole `#2B9FDA`**, **Kana `#FF6F9F`**,

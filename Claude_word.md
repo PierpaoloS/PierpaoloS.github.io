@@ -265,16 +265,22 @@ Il repo ha cambiato natura più volte. In ordine:
   → `D:\Kotoba-APK\Kotoba-1.0.2.apk` (si installa sopra la 1.0.1). Compilato e verificato (firma, manifest,
   risorse) ma **non provato su un telefono** (nessun dispositivo/emulatore collegato).
 
+- *(commit successivo, 2026-12-16)* — **GENKI fino a p.65/66**: mazzo GENKI da 173 a **211** card (Lezione 2:
+  Cibo おいしい/さかな/にく/とんかつ/やさい/メニュー, Altre cose ほん/くつ/スマホ/トイレ, Espressioni al negozio
+  いらっしゃいませ/～を おねがいします/どうぞ/どうも/～えん/ぜんぶで, Numeri grandi 100-10.000 con le letture
+  irregolari, Frasi al negozio). Ripasso L2 (pp. 58-66) +4 punti: numeri grandi e prezzi, を おねがいします,
+  どうぞ/どうも, いらっしゃいませ/ぜんぶで. Traduzioni EN complete. Sempre basato sul GENKI standard (PDF non su disco).
+
 ---
 
-## 6. Stato attuale (aggiornato 2026-12-15)
+## 6. Stato attuale (aggiornato 2026-12-16)
 
 - **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `882d446`).
 - **Root del dominio:** portfolio CV "Serrano Pierpaolo" (statico Bootstrap).
 - **`/sticker/`:** prototipo "Sticker Wall" dell'owner, pagina indipendente, adattata al telefono: formati fino a 3×3, scritte scontornate, pannelli scuri; flusso Aggiungi sticker → casella → creazione sul muro col pannello a schede → Paga.
 - **`/kotoba/`:** Kotoba Swipe, PWA monofile. Mazzi: **Parole** (`w`), **Kana** (`kk` → hiragana+
   katakana a gruppi, **solo gojūon+dakuten = 71+71**, yōon spostati fuori), **GENKI** (`g`, ~173
-  card: Lezione 1, Uso comune, Lezione 2 fino a p.63/64, Numeri e saluti).
+  card → ora 211: Lezione 1, Uso comune, Lezione 2 fino a p.65/66, Numeri e saluti).
 - **Home:** solo i **3 blocchi** (Parole/Kana/GENKI); ognuno apre un **hub** con le sue sottosezioni.
 - **Sezioni/schermi:** `home, hub, setup, study, done, list, cards, ripasso, build, draw, reading,
   stories, story, mixed, yoon, dict`.
@@ -284,7 +290,7 @@ Il repo ha cambiato natura più volte. In ordine:
   separati) e **Disegna**, **Leggere** (orari/prezzi), **Storie e fumetti** (lista con
   lette/da leggere: 4 fumetti a pagine, 10 storie lunghe hira+kata, 28 storie brevi; tap-parola
   con romaji/traduzione/entrambi), **Frasi miste** (hira+kata), **Pronunce (yōon)** (parole a swipe + ripasso),
-  **Dizionario** (con tastiera hiragana), **Ripasso GENKI** (Lezione 1 + 2 fino a p.63),
+  **Dizionario** (con tastiera hiragana), **Ripasso GENKI** (Lezione 1 + 2 fino a p.65/66),
   **Le mie parole**, Export/Import JSON, **toggle lingua IT/EN** completo, tema chiaro/scuro,
   ombre profonde per dare rilievo ai blocchi.
 - **APK Android (TWA):** v1.0.2 (versionCode 3), apre `/kotoba/`, aggiornamenti contenuto senza
