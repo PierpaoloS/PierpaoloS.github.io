@@ -277,7 +277,7 @@ Il repo ha cambiato natura più volte. In ordine:
   1-12 con はん, prezzi centinaia/migliaia, decine, cifre del telefono, こ・そ・あ・ど; letture irregolari in rosa.
   Traduzioni EN complete.
 
-- (2026-12-18) — **Watchface per Amazfit Bip 6** (cartella `kotoba-watchface/`, Zepp OS, Zeus CLI): ora a cifre
+- `d122950` (2026-12-18, pushato) — **Watchface per Amazfit Bip 6** (cartella `kotoba-watchface/`, Zepp OS, Zeus CLI): ora a cifre
   native (anche AOD), data in italiano, battiti, batteria e una **carta di studio** con un kana (hiragana/katakana)
   o una frase casuale a ogni accensione dello schermo; tocco = romaji/traduzione, secondo tocco = carta nuova.
   Dati da `kotoba/widget.json` (`tools/gen-data.js`), immagini da `tools/gen-assets.py`. Installata via
@@ -287,7 +287,7 @@ Il repo ha cambiato natura più volte. In ordine:
 
 ## 6. Stato attuale (aggiornato 2026-12-18)
 
-- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `b9d0733`).
+- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `d122950`).
 - **Root del dominio:** portfolio CV "Serrano Pierpaolo" (statico Bootstrap).
 - **`/sticker/`:** prototipo "Sticker Wall" dell'owner, pagina indipendente, adattata al telefono: formati fino a 3×3, scritte scontornate, pannelli scuri; flusso Aggiungi sticker → casella → creazione sul muro col pannello a schede → Paga.
 - **`/kotoba/`:** Kotoba Swipe, PWA monofile. Mazzi: **Parole** (`w`), **Kana** (`kk` → hiragana+
