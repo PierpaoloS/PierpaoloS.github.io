@@ -27,6 +27,7 @@ GitHub **PierpaoloS**). It is a **static site**, served at **https://pierpaolos.
 |-----|------|
 | `/` (domain root) | **"Serrano Pierpaolo Portfolio"** — the owner's personal/CV website (a classic multi-file static portfolio: `index.html` + `css/ js/ img/ fonts/ html/ vendor/`). |
 | `/kotoba/` | **Kotoba Swipe** — a single-file vanilla-JS Japanese-learning PWA. This is where ~all active development happens. |
+| `/kotoba-watchface/` | Source of the **Amazfit Bip 6 watchface** (Zepp OS project, not a web page) — see §12. |
 | `/sticker/` | **Sticker Wall** — a separate single-file prototype (`sticker/index.html` + `Muro.jpg`) written by the owner: a 3D wall where you create and place stickers (1 casella = 1 €, simulated). Fully independent of Kotoba (no links between them); not in the Kotoba TWA scope. Has a phone layout (`@media (max-width:560px)` wraps the bottom `#bar`). Formats up to 4 in a row + squares 2×2 / 3×3 (`FORMATS`); shape `none` = only the text/drawing, die-cut with a white rim (`cutoutLayers()`); Flow: **＋ Aggiungi sticker** → tap a free cell (`enterPlacing`/`tryPlace`) → camera zooms on it (`focusDesign`, zoom up to `Z_DESIGN`) and the **`#studio` panel** opens (right side on PC, bottom sheet ≤760px) with tabs Forma/Disegno/Testo/Usura/Posa; the sticker is drawn **directly on the wall** (live element `.sticker.live`, pointer mapped by `designPoint()`), and **Paga** (simulated) confirms the place and attaches it. Rotation (`design.r`) and size (`design.s` 0.3–1) are in the Posa tab, always inside the paid cells (`fitInCells`). The saved art is the format box + border (`artRegion()`, not trimmed), so what you see while creating is what gets attached. Dark panels, pill buttons, zoom only by wheel/pinch. |
 
 There is no build step, no framework, no bundler, no CI. You edit files and push; GitHub Pages
@@ -334,3 +335,19 @@ English value. If it's rendered dynamically (JS/innerHTML), also wrap it in `L(.
 needs no wrapping — just the TR entry. To verify coverage: load, and with `prefs.lang` left at its
 default walk `document.body` text nodes (excluding `<script>`/`<style>` and dynamic-id containers)
 for any whose trimmed text has no `TR[...]` entry — that lists exactly what's missing.
+
+## 12. Watchface Amazfit Bip 6 (`kotoba-watchface/`)
+
+A **Zepp OS** watchface (API v1 globals `hmUI`/`hmSensor`, config v3, target `bip6`, 390x450,
+deviceSource 9765120/9765121/10158337, appId 1565950). `watchface/index.js` = layout: native `IMG_TIME`
+digits (also in AOD), Italian date, heart rate, battery, and a study card that shows a random kana or
+phrase on every screen wake (`WIDGET_DELEGATE` `resume_call`); tap = romaji/translation, tap again = new
+card. `watchface/data.js` is generated from `kotoba/widget.json` by `node tools/gen-data.js`; digit
+images + preview by `python tools/gen-assets.py` (Bahnschrift / Yu Gothic). Japanese text uses the
+watch's system font (no custom TTF).
+- Tooling: `npm i -g @zeppos/zeus-cli`; on this PC call **`zeus.cmd`** (PowerShell blocks `zeus.ps1`).
+  The owner is already logged in (`zeus.cmd status`).
+- Build: `zeus.cmd build -t "Amazfit Bip 6"` (→ `dist/*.zab`, ignored by git).
+- Install: `zeus.cmd preview -t "Amazfit Bip 6"` prints a QR (valid 7 days) to scan in the Zepp app →
+  Profilo → dispositivo → Modalità sviluppatore → Scansiona. Bump `app.version` for a new release.
+- New phrases in `widget.json` reach the watch only after `gen-data.js` + a new preview/install.

@@ -277,9 +277,15 @@ Il repo ha cambiato natura più volte. In ordine:
   1-12 con はん, prezzi centinaia/migliaia, decine, cifre del telefono, こ・そ・あ・ど; letture irregolari in rosa.
   Traduzioni EN complete.
 
+- (2026-12-18) — **Watchface per Amazfit Bip 6** (cartella `kotoba-watchface/`, Zepp OS, Zeus CLI): ora a cifre
+  native (anche AOD), data in italiano, battiti, batteria e una **carta di studio** con un kana (hiragana/katakana)
+  o una frase casuale a ogni accensione dello schermo; tocco = romaji/traduzione, secondo tocco = carta nuova.
+  Dati da `kotoba/widget.json` (`tools/gen-data.js`), immagini da `tools/gen-assets.py`. Installata via
+  `zeus.cmd preview -t "Amazfit Bip 6"` (QR da scansionare con l'app Zepp in modalità sviluppatore).
+
 ---
 
-## 6. Stato attuale (aggiornato 2026-12-16)
+## 6. Stato attuale (aggiornato 2026-12-18)
 
 - **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `b9d0733`).
 - **Root del dominio:** portfolio CV "Serrano Pierpaolo" (statico Bootstrap).
@@ -302,6 +308,8 @@ Il repo ha cambiato natura più volte. In ordine:
 - **APK Android (TWA):** v1.0.2 (versionCode 3), apre `/kotoba/`, aggiornamenti contenuto senza
   rebuild; **2 widget** (Frase giapponese, Kana) con dati da `kotoba/widget.json`. Progetto + keystore
   fuori dal repo (`D:\Kotoba-APK`).
+- **Watchface Amazfit Bip 6:** `kotoba-watchface/` (Zepp OS) — ora, data, battiti, batteria + kana/frase
+  casuale a ogni sguardo; si installa con `zeus.cmd preview` + QR nell'app Zepp (vedi `CLAUDE.md` §12).
 - **Feature rimosse/dismesse:** Canzoni/karaoke, Frase del giorno (IA Gemini), pagina "conti"
   spese. Codice morto innocuo lasciato in `index.html`: `RAW_PHRASES`, `RAW_KANJI`, `LESSONS`.
 
