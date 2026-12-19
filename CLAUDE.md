@@ -340,14 +340,18 @@ for any whose trimmed text has no `TR[...]` entry — that lists exactly what's 
 
 A **Zepp OS** watchface (API v1 globals `hmUI`/`hmSensor`, config v3, target `bip6`, 390x450,
 deviceSource 9765120/9765121/10158337, appId 1565950). `watchface/index.js` = layout: native `IMG_TIME`
-digits (also in AOD), Italian date, heart rate, battery, and a study card that shows a random kana or
-phrase on every screen wake (`WIDGET_DELEGATE` `resume_call`); tap = romaji/translation, tap again = new
-card. `watchface/data.js` is generated from `kotoba/widget.json` by `node tools/gen-data.js`; digit
-images + preview by `python tools/gen-assets.py` (Bahnschrift / Yu Gothic). Japanese text uses the
+digits in **Fredoka** like the app titles (also in AOD), Italian date, heart (icon) + battery pulled in
+from the curved corners, and a study card with a random **hiragana/katakana only** (no phrases) on every
+screen wake (`WIDGET_DELEGATE` `resume_call`; kept if the screen was off <30 s and not revealed). Card:
+centre tap = romaji (again = next), left zone/‹ or swipe right = previous, right zone/› or swipe left =
+next; history of 30 (`hist`/`idx`). Swipe uses CLICK_DOWN/UP `info.x` and may be eaten by the system —
+the side zones always work. `watchface/data.js` (kana only) is generated from `kotoba/widget.json` by
+`node tools/gen-data.js`; digit/heart/chevron images + preview by `python tools/gen-assets.py`
+(`tools/fonts/Fredoka.ttf`, OFL). Japanese text uses the
 watch's system font (no custom TTF).
 - Tooling: `npm i -g @zeppos/zeus-cli`; on this PC call **`zeus.cmd`** (PowerShell blocks `zeus.ps1`).
   The owner is already logged in (`zeus.cmd status`).
 - Build: `zeus.cmd build -t "Amazfit Bip 6"` (→ `dist/*.zab`, ignored by git).
 - Install: `zeus.cmd preview -t "Amazfit Bip 6"` prints a QR (valid 7 days) to scan in the Zepp app →
   Profilo → dispositivo → Modalità sviluppatore → Scansiona. Bump `app.version` for a new release.
-- New phrases in `widget.json` reach the watch only after `gen-data.js` + a new preview/install.
+- Current version 1.1.0 (code 2). New kana data in `widget.json` reach the watch only after `gen-data.js` + a new preview/install.

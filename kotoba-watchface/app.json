@@ -5,12 +5,12 @@
     "appName": "Kotoba Watchface",
     "appType": "watchface",
     "version": {
-      "code": 1,
-      "name": "1.0.0"
+      "code": 2,
+      "name": "1.1.0"
     },
     "icon": "icon.png",
     "vender": "PierpaoloS",
-    "description": "Ora, data, battiti, batteria e un kana o una frase giapponese casuale a ogni sguardo"
+    "description": "Ora, data, battiti, batteria e un hiragana o katakana casuale a ogni sguardo"
   },
   "permissions": [
     "data:user.hd.heart_rate"
