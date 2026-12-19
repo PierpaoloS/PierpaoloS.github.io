@@ -283,7 +283,7 @@ Il repo ha cambiato natura più volte. In ordine:
   Dati da `kotoba/widget.json` (`tools/gen-data.js`), immagini da `tools/gen-assets.py`. Installata via
   `zeus.cmd preview -t "Amazfit Bip 6"` (QR da scansionare con l'app Zepp in modalità sviluppatore).
 
-- (2026-12-19) — **Watchface 1.1**: cifre dell'ora in Fredoka (come l'app), cuore + batteria più al centro
+- `a19c4c0` (2026-12-19, pushato) — **Watchface 1.1**: cifre dell'ora in Fredoka (come l'app), cuore + batteria più al centro
   (non tagliati dagli angoli curvi), solo hiragana/katakana (via le frasi), avanti/indietro tra i kana con
   le frecce ‹ › ai lati della carta o con lo swipe (cronologia di 30); se lo schermo resta spento meno di 30 s
   e il kana non è svelato, resta lo stesso.
@@ -292,7 +292,7 @@ Il repo ha cambiato natura più volte. In ordine:
 
 ## 6. Stato attuale (aggiornato 2026-12-18)
 
-- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `d122950`).
+- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `a19c4c0`).
 - **Root del dominio:** portfolio CV "Serrano Pierpaolo" (statico Bootstrap).
 - **`/sticker/`:** prototipo "Sticker Wall" dell'owner, pagina indipendente, adattata al telefono: formati fino a 3×3, scritte scontornate, pannelli scuri; flusso Aggiungi sticker → casella → creazione sul muro col pannello a schede → Paga.
 - **`/kotoba/`:** Kotoba Swipe, PWA monofile. Mazzi: **Parole** (`w`), **Kana** (`kk` → hiragana+
