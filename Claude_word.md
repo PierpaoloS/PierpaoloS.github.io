@@ -293,6 +293,11 @@ Il repo ha cambiato natura più volte. In ordine:
   mazzo GENKI 272. Ripasso «Lezione 3 · Fare programmi · pp. 84-88»: tre gruppi di verbi, ます/ません, で/を,
   に/へ, tempo con に/ごろ, 〜ませんか. Traduzioni EN complete. PDF non su disco → basato sul GENKI standard.
 
+- (2026-12-21) — **Lezione 3 verificata sul PDF** (ora in `kotoba/`, ignorato da git come `Kotoba-APK/`):
+  vocabolario pp. 84-85 + コーヒー e カフェ (mazzo 274); ripasso riscritto sulle pp. 86-88 (gruppi di verbi,
+  coniugazione ます/ません con かえる, come riconoscere i verbi in る, presente = abitudine/futuro, を); tolti
+  で, に/へ, tempo e 〜ませんか, che vengono nelle pagine dopo.
+
 ---
 
 ## 6. Stato attuale (aggiornato 2026-12-21)
@@ -302,7 +307,7 @@ Il repo ha cambiato natura più volte. In ordine:
 - **`/sticker/`:** prototipo "Sticker Wall" dell'owner, pagina indipendente, adattata al telefono: formati fino a 3×3, scritte scontornate, pannelli scuri; flusso Aggiungi sticker → casella → creazione sul muro col pannello a schede → Paga.
 - **`/kotoba/`:** Kotoba Swipe, PWA monofile. Mazzi: **Parole** (`w`), **Kana** (`kk` → hiragana+
   katakana a gruppi, **solo gojūon+dakuten = 71+71**, yōon spostati fuori), **GENKI** (`g`, ~173
-  card → ora 272: Lezione 1, Uso comune, Lezione 2 fino a p.65/66, Numeri e saluti, Lezione 3 pp. 84-88).
+  card → ora 274: Lezione 1, Uso comune, Lezione 2 fino a p.65/66, Numeri e saluti, Lezione 3 pp. 84-88).
 - **Home:** solo i **3 blocchi** (Parole/Kana/GENKI); ognuno apre un **hub** con le sue sottosezioni.
 - **Sezioni/schermi:** `home, hub, setup, study, done, list, cards, ripasso, build, draw, reading,
   stories, story, mixed, yoon, dict`.

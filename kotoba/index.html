@@ -1904,9 +1904,11 @@ Tシャツ||maglietta|tii shatsu
 あさごはん||colazione|asagohan
 ひるごはん||pranzo|hirugohan
 ばんごはん||cena|bangohan
+コーヒー||caffè|koohii
 #Lezione 3 · Luoghi
 いえ||casa (edificio)|ie
 がっこう||scuola|gakkoo
+カフェ||bar / caffetteria|kafe
 #Lezione 3 · Tempo
 あさ||mattina|asa
 あした||domani|ashita
@@ -1937,13 +1939,13 @@ Tシャツ||maglietta|tii shatsu
 べんきょうする||studiare (benkyoo shimasu)|benkyoo suru
 #Lezione 3 · Aggettivi e avverbi
 いい||buono / bello|ii
-はやい||presto / veloce|hayai
+はやい||presto (in anticipo)|hayai
 あまり + negativo||non molto|amari
 ぜんぜん + negativo||per niente|zenzen
 たいてい||di solito|taitee
 ちょっと||un po’|chotto
 ときどき||a volte|tokidoki
-よく||spesso / bene|yoku
+よく||spesso / molto|yoku
 #Lezione 3 · Espressioni
 でも||però / ma (a inizio frase)|demo
 どうですか||che ne dici? / com’è?|doo desu ka
@@ -3213,6 +3215,39 @@ Object.assign(TR, {
 "Sì, buona idea!": "Yes, sounds good!",
 "Stasera è un po’ difficile…": "Tonight is a little difficult…"
 });
+Object.assign(TR, {
+"caffè": "coffee",
+"bar / caffetteria": "cafe",
+"presto (in anticipo)": "early",
+"spesso / molto": "often / much",
+"Un appuntamento · pp. 84-88": "Making a date · pp. 84-88",
+"La forma del dizionario finisce sempre in -u. Verbi in -ru: base che finisce in -e o -i + る, quindi finiscono tutti in -eru / -iru (たべる, ねる, おきる, みる). Verbi in -u: base che finisce in consonante + u (のむ, よむ, はなす, きく, いく). かえる finisce in -eru ma è un verbo in -u: la r fa parte della base. Irregolari: solo する e くる (e i verbi fatti con nome + する, come べんきょうする).": "The dictionary form always ends in -u. Ru-verbs: a base ending in -e or -i + る, so they all end in -eru / -iru (たべる, ねる, おきる, みる). U-verbs: a base ending in a consonant + u (のむ, よむ, はなす, きく, いく). かえる ends in -eru but is a u-verb: the r belongs to the base. Irregular: only する and くる (plus noun + する verbs like べんきょうする).",
+"verbi in -ru": "ru-verbs",
+"verbi in -u": "u-verbs",
+"irregolari": "irregular",
+"presente cortese: come si forma": "polite present: how to form it",
+"Verbi in -ru: togli る e aggiungi ます (affermativo) o ません (negativo). Verbi in -u: la -u diventa -i, cioè sali nella stessa colonna di hiragana (む → み, す → し, く → き), poi ます / ません. かえる → かえります (la r resta). Irregolari: する → します, くる → きます. Consiglio: impara ogni verbo in coppia, dizionario + ます (いく — いきます).": "Ru-verbs: drop る and add ます (affirmative) or ません (negative). U-verbs: the -u becomes -i, moving within the same hiragana column (む → み, す → し, く → き), then ます / ません. かえる → かえります (the r stays). Irregular: する → します, くる → きます. Tip: learn each verb as a pair, dictionary form + ます (いく — いきます).",
+"mangiare (in -ru)": "to eat (ru-verb)",
+"bere ・ parlare (in -u)": "to drink ・ to speak (u-verbs)",
+"tornare (in -u, non in -ru!)": "to return (u-verb, not ru-verb!)",
+"Come riconoscere i verbi in る": "How to classify verbs ending in る",
+"regola pratica": "rule of thumb",
+"Se il verbo finisce in -aru o -oru è sicuramente un verbo in -u. Se finisce in -uru può essere irregolare (する, くる) o in -u. Se finisce in -iru o -eru di solito è in -ru, ma può essere in -u (come かえる): nel dubbio, controlla la forma in ます.": "If a verb ends in -aru or -oru it is definitely a u-verb. If it ends in -uru it is either irregular (する, くる) or a u-verb. If it ends in -iru or -eru it is usually a ru-verb, but it can be a u-verb (like かえる): when in doubt, check the ます form.",
+"-iru: qui è un verbo in -ru": "-iru: here a ru-verb",
+"-eru: qui è un verbo in -u": "-eru: here a u-verb",
+"Il \"presente\" dei verbi d’azione": "The \"present tense\" of action verbs",
+"abitudine o futuro": "habit or future",
+"cosa significa ます": "what ます means",
+"Con i verbi d’azione (mangiare, andare, guardare…) la forma ます indica (1) un’abitudine, una cosa che fai regolarmente, oppure (2) una cosa che farai o hai in programma. Non esiste un tempo futuro a parte: lo capisci da parole come あした o きょう.": "With action verbs (eat, go, watch…) the ます form means (1) a habit, something you do regularly, or (2) something you will do or plan to do. There is no separate future tense: words like あした or きょう tell you.",
+"Guardo spesso la TV. (abitudine)": "I often watch TV. (habit)",
+"Non faccio colazione. (abitudine)": "I don't eat breakfast. (habit)",
+"Domani vado a Kyoto. (futuro)": "I'll go to Kyoto tomorrow. (future)",
+"complemento oggetto": "direct object",
+"Dopo un nome, を indica l’oggetto diretto: la cosa che subisce l’azione (ciò che mangi, bevi, guardi, leggi, ascolti, studi). Si scrive を ma si pronuncia \"o\". Le particelle seguono il nome e dicono che ruolo ha nella frase.": "After a noun, を marks the direct object: the thing the action is done to (what you eat, drink, watch, read, listen to, study). It is written を but pronounced \"o\". Particles follow the noun and show its role in the sentence.",
+"Bevo caffè.": "I drink coffee.",
+"Studio giapponese.": "I study Japanese.",
+"Leggo una rivista.": "I read a magazine."
+});
 const GENKI_REVIEW = [
   {
     title:'Lezione 1', sub:'Saluti e presentarsi · pp. 39-43',
@@ -3289,35 +3324,33 @@ const GENKI_REVIEW = [
     ]
   },
   {
-    title:'Lezione 3', sub:'Fare programmi · pp. 84-88',
+    title:'Lezione 3', sub:'Un appuntamento · pp. 84-88',
     points:[
       { pat:'Tre gruppi di verbi', patRo:'ru-verbi · u-verbi · irregolari', mean:'come si classificano i verbi',
-        note:'Nel dizionario i verbi finiscono sempre in -u. Verbi in -ru (ichidan): finiscono in -iru/-eru e per coniugare si toglie る (たべる → たべ). Verbi in -u (godan): l’ultima sillaba cambia da -u a -i (のむ → のみ, よむ → よみ). Attenzione: かえる (tornare) sembra in -ru ma è un verbo in -u (かえります). Irregolari: solo する (fare) e くる (venire).',
-        ex:[ ['たべる → たべます','taberu → tabemasu','mangiare (verbo in -ru)'],
-             ['のむ → のみます','nomu → nomimasu','bere (verbo in -u)'],
+        note:'La forma del dizionario finisce sempre in -u. Verbi in -ru: base che finisce in -e o -i + る, quindi finiscono tutti in -eru / -iru (たべる, ねる, おきる, みる). Verbi in -u: base che finisce in consonante + u (のむ, よむ, はなす, きく, いく). かえる finisce in -eru ma è un verbo in -u: la r fa parte della base. Irregolari: solo する e くる (e i verbi fatti con nome + する, come べんきょうする).',
+        ex:[ ['たべる・ねる・おきる・みる','taberu・neru・okiru・miru','verbi in -ru'],
+             ['のむ・よむ・はなす・きく・いく・かえる','nomu・yomu・hanasu・kiku・iku・kaeru','verbi in -u'],
+             ['する・べんきょうする・くる','suru・benkyoo suru・kuru','irregolari'] ] },
+      { pat:'… ます / … ません', patRo:'… masu / … masen', mean:'presente cortese: come si forma',
+        note:'Verbi in -ru: togli る e aggiungi ます (affermativo) o ません (negativo). Verbi in -u: la -u diventa -i, cioè sali nella stessa colonna di hiragana (む → み, す → し, く → き), poi ます / ません. かえる → かえります (la r resta). Irregolari: する → します, くる → きます. Consiglio: impara ogni verbo in coppia, dizionario + ます (いく — いきます).',
+        ex:[ ['たべる → たべます / たべません','taberu → tabemasu / tabemasen','mangiare (in -ru)'],
+             ['のむ → のみます ・ はなす → はなします','nomu → nomimasu ・ hanasu → hanashimasu','bere ・ parlare (in -u)'],
+             ['かえる → かえります','kaeru → kaerimasu','tornare (in -u, non in -ru!)'],
              ['する → します ・ くる → きます','suru → shimasu ・ kuru → kimasu','fare ・ venire (irregolari)'] ] },
-      { pat:'… ます / … ません', patRo:'… masu / … masen', mean:'presente cortese (affermativo / negativo)',
-        note:'Base del verbo + ます = forma cortese affermativa; + ません = negativa. Il presente giapponese vale per le abitudini (ogni giorno, di solito) e per il futuro (domani, stasera): non esiste un futuro separato.',
-        ex:[ ['まいにち コーヒーを のみます。','Mainichi koohii o nomimasu.','Bevo caffè ogni giorno.'],
-             ['あした がっこうに いきません。','Ashita gakkoo ni ikimasen.','Domani non vado a scuola.'] ] },
-      { pat:'で / を', patRo:'de / o', mean:'dove si fa / che cosa si fa',
-        note:'を (si legge o) segna l’oggetto diretto: ciò che mangi, bevi, guardi, leggi, ascolti. で segna il luogo dove si svolge un’azione: としょかんで (in biblioteca), うちで (a casa).',
-        ex:[ ['ハンバーガーを たべます。','Hanbaagaa o tabemasu.','Mangio un hamburger.'],
-             ['うちで テレビを みます。','Uchi de terebi o mimasu.','Guardo la TV a casa.'] ] },
-      { pat:'に / へ', patRo:'ni / e', mean:'meta del movimento',
-        note:'Con いく, くる, かえる la destinazione si segna con に oppure con へ (si legge e): significano quasi lo stesso, へ mette l’accento sulla direzione. に si usa anche per l’ora o il giorno in cui succede qualcosa.',
-        ex:[ ['がっこうに いきます。','Gakkoo ni ikimasu.','Vado a scuola.'],
-             ['にほんへ かえります。','Nihon e kaerimasu.','Torno in Giappone.'] ] },
-      { pat:'Quando: ～に / ～ごろ', patRo:'… ni / … goro', mean:'espressioni di tempo',
-        note:'Ore e giorni della settimana vogliono に: くじに (alle nove), どようびに (sabato). Le parole di tempo relative NON vogliono に: きょう, あした, こんばん, まいにち, まいばん, いつ. ごろ (goro) = verso / circa, dopo l’orario: じゅういちじごろ = verso le undici. Di solito la parola di tempo va all’inizio della frase.',
-        ex:[ ['じゅういちじごろ ねます。','Juuichiji goro nemasu.','Vado a letto verso le undici.'],
-             ['にちようびに おんがくを ききます。','Nichiyoobi ni ongaku o kikimasu.','La domenica ascolto musica.'],
-             ['こんばん えいがを みます。','Konban eega o mimasu.','Stasera guardo un film.'] ] },
-      { pat:'… ませんか', patRo:'… masen ka', mean:'invito: perché non…?',
-        note:'Per invitare qualcuno si usa la forma negativa + か: «non vuoi…?» = «ti va di…?». Per accettare: ええ、いいですね (sì, buona idea). Per rifiutare con gentilezza: ちょっと… oppure でも… lasciando la frase sospesa.',
-        ex:[ ['いっしょに テニスを しませんか。','Issho ni tenisu o shimasen ka.','Perché non giochiamo a tennis insieme?'],
-             ['ええ、いいですね。','Ee, ii desu ne.','Sì, buona idea!'],
-             ['こんばんは ちょっと…。','Konban wa chotto….','Stasera è un po’ difficile…'] ] },
+      { pat:'Come riconoscere i verbi in る', patRo:'-aru / -oru / -uru / -iru / -eru', mean:'regola pratica',
+        note:'Se il verbo finisce in -aru o -oru è sicuramente un verbo in -u. Se finisce in -uru può essere irregolare (する, くる) o in -u. Se finisce in -iru o -eru di solito è in -ru, ma può essere in -u (come かえる): nel dubbio, controlla la forma in ます.',
+        ex:[ ['おきる → おきます','okiru → okimasu','-iru: qui è un verbo in -ru'],
+             ['かえる → かえります','kaeru → kaerimasu','-eru: qui è un verbo in -u'] ] },
+      { pat:'Il "presente" dei verbi d’azione', patRo:'abitudine o futuro', mean:'cosa significa ます',
+        note:'Con i verbi d’azione (mangiare, andare, guardare…) la forma ます indica (1) un’abitudine, una cosa che fai regolarmente, oppure (2) una cosa che farai o hai in programma. Non esiste un tempo futuro a parte: lo capisci da parole come あした o きょう.',
+        ex:[ ['わたしは よく テレビを みます。','Watashi wa yoku terebi o mimasu.','Guardo spesso la TV. (abitudine)'],
+             ['あさごはんを たべません。','Asagohan o tabemasen.','Non faccio colazione. (abitudine)'],
+             ['わたしは あした きょうとに いきます。','Watashi wa ashita Kyooto ni ikimasu.','Domani vado a Kyoto. (futuro)'] ] },
+      { pat:'… を', patRo:'… o', mean:'complemento oggetto',
+        note:'Dopo un nome, を indica l’oggetto diretto: la cosa che subisce l’azione (ciò che mangi, bevi, guardi, leggi, ascolti, studi). Si scrive を ma si pronuncia "o". Le particelle seguono il nome e dicono che ruolo ha nella frase.',
+        ex:[ ['コーヒーを のみます。','Koohii o nomimasu.','Bevo caffè.'],
+             ['にほんごを べんきょうします。','Nihongo o benkyoo shimasu.','Studio giapponese.'],
+             ['ざっしを よみます。','Zasshi o yomimasu.','Leggo una rivista.'] ] },
     ]
   }
 ];

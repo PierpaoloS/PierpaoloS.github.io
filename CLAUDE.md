@@ -102,10 +102,14 @@ Content is authored as **raw template strings** parsed by `buildItems()`:
   6 Trasporti e direzioni · 7 Orari · 8 Giorni/stagioni/meteo · 9 Casa/oggetti/colori ·
   10 Azioni quotidiane · 11 Descrivere · 12 Tempo libero e shopping · 13 Corpo/scuola/lavoro.
 - **`RAW_GENKI`** — the GENKI textbook deck (`d:'g'`), by `@chapter`. Chapters:
-  **Lezione 1**, **Uso comune**, **Lezione 2**, **Numeri e saluti**, **Lezione 3** (272 cards; Lezione 3 is
+  **Lezione 1**, **Uso comune**, **Lezione 2**, **Numeri e saluti**, **Lezione 3** (274 cards; Lezione 3 is
   appended LAST on purpose — chapter indices in `prefs.gch` are positional, so never insert a chapter in the middle). Same line
-  format. Page-specific vocab was built from *standard* GENKI content — **the PDF is not on
-  disk**; if the owner re-shares the GENKI PDF, verify/refine the exact per-page vocab.
+  format. **The GENKI PDF is now local** at `kotoba/GENKI - An Integrated Course in Elementary Japanese (A4).pdf`
+  (~100+ MB, **gitignored — never commit/push it**, it's copyrighted and the repo is public). PDF page = book
+  page + 9 (book p.84 = PDF p.93). It's too big for Read: render pages with PyMuPDF
+  (`fitz.open(pdf)[n-1].get_pixmap(dpi=110).save(png)`) into the scratchpad and Read the PNGs. When the owner
+  says "arrivato a pagina X", read those pages and add exactly that vocab/grammar (no more). Lessons 1-2 were
+  written from standard GENKI before the PDF was available.
 - **`KANA_ROWS`** — `const` array of **26 rows** as the book divides kana: 10 gojūon + 5
   dakuten/handakuten + 11 yōon. Each row `{id, lab, h:[hiragana], k:[katakana], r:[romaji]}`.
   The 11 **yōon rows are flagged `yoon:1`** (`KANA_ROWS.forEach(... r.yoon=1)`) and are **excluded
@@ -212,8 +216,10 @@ Content is authored as **raw template strings** parsed by `buildItems()`:
   (`RIP_HOURS/HUND/THOU/TENS/DIGITS/DEMO`, irregular readings in pink). Grammar (`GENKI_REVIEW`),
   Lezione 1 + Lezione 2 **through p.65/66** (all L2 grammar: demonstratives, …の/だれの, も,
   じゃないです, ～ね/～よ, … を ください, plus big numbers/prices ひゃく/せん/まん, を おねがいします,
-  どうぞ/どうも, いらっしゃいませ/ぜんぶで) + **Lezione 3 pp. 84-88** (verb groups, ます/ません, で/を, に/へ,
-  time with に/ごろ, 〜ませんか). GENKI deck = 272 cards (Lezione 3: 61 vocab + phrases) (L2 also has Cibo, Altre cose,
+  どうぞ/どうも, いらっしゃいませ/ぜんぶで) + **Lezione 3 pp. 84-88, checked on the PDF** (vocab pp. 84-85;
+  grammar pp. 86-88: three verb groups, ます/ません conjugation incl. かえる, how to classify る-verbs,
+  present = habit/future, を; the rest of the particles で/に/へ, time, 〜ませんか come on later pages).
+  GENKI deck = 274 cards (Lezione 3: 63 vocab + phrases) (L2 also has Cibo, Altre cose,
   Espressioni al negozio, Numeri grandi 100-10.000, Frasi al negozio). Still standard-GENKI content
   (no PDF on disk).
 - **Elenco** (`#list`) and **Le mie parole** (`#cards`); Export/Import JSON backup.
@@ -303,7 +309,9 @@ receivers + `INTERNET` permission in `AndroidManifest.xml`.
   Cam" app from a backup branch; the correct portfolio was found at commit `3af1b33` and restored.
 - GENKI card ids must be unique; a duplicate (`あの` in both "Uso comune" and "Lezione 2") was fixed
   by writing the Lezione-2 demonstratives as `この〜/その〜/あの〜/どの〜`.
-- Page-specific GENKI vocab is standard-GENKI-based; the PDF isn't on disk (see §4).
+- The GENKI PDF and the `Kotoba-APK/` copy (keystore + password!) sit inside the repo folder but are
+  **gitignored** (`.gitignore`): never `git add -A`/`-f` them. The GitHub site exists mainly so pushes update
+  the Android app installed on the owner's phone.
 
 ## 10. What does NOT come with a `git clone` (checklist for the new account)
 

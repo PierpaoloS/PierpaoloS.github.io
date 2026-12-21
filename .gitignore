@@ -1,2 +1,8 @@
 .claude/
 .DS_Store
+
+# Solo in locale, MAI su GitHub (repo pubblico)
+/Kotoba-APK/
+*.keystore
+KEYSTORE-SECRET.txt
+/kotoba/GENKI*.pdf
