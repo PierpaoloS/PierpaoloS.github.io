@@ -288,16 +288,16 @@ Il repo ha cambiato natura più volte. In ordine:
   le frecce ‹ › ai lati della carta o con lo swipe (cronologia di 30); se lo schermo resta spento meno di 30 s
   e il kana non è svelato, resta lo stesso.
 
-- (2026-12-21) — **GENKI Lezione 3 (grammatica pp. 84-88)**: nuovo capitolo «Lezione 3» in fondo al mazzo
+- `72e8471` (2026-12-21, pushato) — **GENKI Lezione 3 (grammatica pp. 84-88)**: nuovo capitolo «Lezione 3» in fondo al mazzo
   (61 card: svago, cibo e bevande, luoghi, tempo, verbi in -u/-ru/irregolari, avverbi, espressioni, frasi) →
   mazzo GENKI 272. Ripasso «Lezione 3 · Fare programmi · pp. 84-88»: tre gruppi di verbi, ます/ません, で/を,
   に/へ, tempo con に/ごろ, 〜ませんか. Traduzioni EN complete. PDF non su disco → basato sul GENKI standard.
 
 ---
 
-## 6. Stato attuale (aggiornato 2026-12-18)
+## 6. Stato attuale (aggiornato 2026-12-21)
 
-- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `a19c4c0`).
+- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `72e8471`).
 - **Root del dominio:** portfolio CV "Serrano Pierpaolo" (statico Bootstrap).
 - **`/sticker/`:** prototipo "Sticker Wall" dell'owner, pagina indipendente, adattata al telefono: formati fino a 3×3, scritte scontornate, pannelli scuri; flusso Aggiungi sticker → casella → creazione sul muro col pannello a schede → Paga.
 - **`/kotoba/`:** Kotoba Swipe, PWA monofile. Mazzi: **Parole** (`w`), **Kana** (`kk` → hiragana+
