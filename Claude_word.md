@@ -293,7 +293,7 @@ Il repo ha cambiato natura più volte. In ordine:
   mazzo GENKI 272. Ripasso «Lezione 3 · Fare programmi · pp. 84-88»: tre gruppi di verbi, ます/ません, で/を,
   に/へ, tempo con に/ごろ, 〜ませんか. Traduzioni EN complete. PDF non su disco → basato sul GENKI standard.
 
-- (2026-12-21) — **Lezione 3 verificata sul PDF** (ora in `kotoba/`, ignorato da git come `Kotoba-APK/`):
+- `2afe102` (2026-12-21, pushato) — **Lezione 3 verificata sul PDF** (ora in `kotoba/`, ignorato da git come `Kotoba-APK/`):
   vocabolario pp. 84-85 + コーヒー e カフェ (mazzo 274); ripasso riscritto sulle pp. 86-88 (gruppi di verbi,
   coniugazione ます/ません con かえる, come riconoscere i verbi in る, presente = abitudine/futuro, を); tolti
   で, に/へ, tempo e 〜ませんか, che vengono nelle pagine dopo.
@@ -302,7 +302,7 @@ Il repo ha cambiato natura più volte. In ordine:
 
 ## 6. Stato attuale (aggiornato 2026-12-21)
 
-- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `72e8471`).
+- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `2afe102`).
 - **Root del dominio:** portfolio CV "Serrano Pierpaolo" (statico Bootstrap).
 - **`/sticker/`:** prototipo "Sticker Wall" dell'owner, pagina indipendente, adattata al telefono: formati fino a 3×3, scritte scontornate, pannelli scuri; flusso Aggiungi sticker → casella → creazione sul muro col pannello a schede → Paga.
 - **`/kotoba/`:** Kotoba Swipe, PWA monofile. Mazzi: **Parole** (`w`), **Kana** (`kk` → hiragana+
