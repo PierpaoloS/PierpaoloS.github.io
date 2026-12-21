@@ -102,7 +102,8 @@ Content is authored as **raw template strings** parsed by `buildItems()`:
   6 Trasporti e direzioni · 7 Orari · 8 Giorni/stagioni/meteo · 9 Casa/oggetti/colori ·
   10 Azioni quotidiane · 11 Descrivere · 12 Tempo libero e shopping · 13 Corpo/scuola/lavoro.
 - **`RAW_GENKI`** — the GENKI textbook deck (`d:'g'`), by `@chapter`. Chapters:
-  **Lezione 1**, **Uso comune**, **Lezione 2**, **Numeri e saluti** (~166 cards). Same line
+  **Lezione 1**, **Uso comune**, **Lezione 2**, **Numeri e saluti**, **Lezione 3** (272 cards; Lezione 3 is
+  appended LAST on purpose — chapter indices in `prefs.gch` are positional, so never insert a chapter in the middle). Same line
   format. Page-specific vocab was built from *standard* GENKI content — **the PDF is not on
   disk**; if the owner re-shares the GENKI PDF, verify/refine the exact per-page vocab.
 - **`KANA_ROWS`** — `const` array of **26 rows** as the book divides kana: 10 gojūon + 5
@@ -211,7 +212,8 @@ Content is authored as **raw template strings** parsed by `buildItems()`:
   (`RIP_HOURS/HUND/THOU/TENS/DIGITS/DEMO`, irregular readings in pink). Grammar (`GENKI_REVIEW`),
   Lezione 1 + Lezione 2 **through p.65/66** (all L2 grammar: demonstratives, …の/だれの, も,
   じゃないです, ～ね/～よ, … を ください, plus big numbers/prices ひゃく/せん/まん, を おねがいします,
-  どうぞ/どうも, いらっしゃいませ/ぜんぶで). GENKI deck = 211 cards (L2 also has Cibo, Altre cose,
+  どうぞ/どうも, いらっしゃいませ/ぜんぶで) + **Lezione 3 pp. 84-88** (verb groups, ます/ません, で/を, に/へ,
+  time with に/ごろ, 〜ませんか). GENKI deck = 272 cards (Lezione 3: 61 vocab + phrases) (L2 also has Cibo, Altre cose,
   Espressioni al negozio, Numeri grandi 100-10.000, Frasi al negozio). Still standard-GENKI content
   (no PDF on disk).
 - **Elenco** (`#list`) and **Le mie parole** (`#cards`); Export/Import JSON backup.

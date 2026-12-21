@@ -288,6 +288,11 @@ Il repo ha cambiato natura più volte. In ordine:
   le frecce ‹ › ai lati della carta o con lo swipe (cronologia di 30); se lo schermo resta spento meno di 30 s
   e il kana non è svelato, resta lo stesso.
 
+- (2026-12-21) — **GENKI Lezione 3 (grammatica pp. 84-88)**: nuovo capitolo «Lezione 3» in fondo al mazzo
+  (61 card: svago, cibo e bevande, luoghi, tempo, verbi in -u/-ru/irregolari, avverbi, espressioni, frasi) →
+  mazzo GENKI 272. Ripasso «Lezione 3 · Fare programmi · pp. 84-88»: tre gruppi di verbi, ます/ません, で/を,
+  に/へ, tempo con に/ごろ, 〜ませんか. Traduzioni EN complete. PDF non su disco → basato sul GENKI standard.
+
 ---
 
 ## 6. Stato attuale (aggiornato 2026-12-18)
@@ -297,7 +302,7 @@ Il repo ha cambiato natura più volte. In ordine:
 - **`/sticker/`:** prototipo "Sticker Wall" dell'owner, pagina indipendente, adattata al telefono: formati fino a 3×3, scritte scontornate, pannelli scuri; flusso Aggiungi sticker → casella → creazione sul muro col pannello a schede → Paga.
 - **`/kotoba/`:** Kotoba Swipe, PWA monofile. Mazzi: **Parole** (`w`), **Kana** (`kk` → hiragana+
   katakana a gruppi, **solo gojūon+dakuten = 71+71**, yōon spostati fuori), **GENKI** (`g`, ~173
-  card → ora 211: Lezione 1, Uso comune, Lezione 2 fino a p.65/66, Numeri e saluti).
+  card → ora 272: Lezione 1, Uso comune, Lezione 2 fino a p.65/66, Numeri e saluti, Lezione 3 pp. 84-88).
 - **Home:** solo i **3 blocchi** (Parole/Kana/GENKI); ognuno apre un **hub** con le sue sottosezioni.
 - **Sezioni/schermi:** `home, hub, setup, study, done, list, cards, ripasso, build, draw, reading,
   stories, story, mixed, yoon, dict`.
@@ -307,7 +312,7 @@ Il repo ha cambiato natura più volte. In ordine:
   separati) e **Disegna**, **Leggere** (orari/prezzi), **Storie e fumetti** (lista con
   lette/da leggere: 4 fumetti a pagine, 10 storie lunghe hira+kata, 28 storie brevi; tap-parola
   con romaji/traduzione/entrambi), **Frasi miste** (hira+kata), **Pronunce (yōon)** (parole a swipe + ripasso),
-  **Dizionario** (con tastiera hiragana), **Ripasso GENKI** (schede Grammatica/Frasi/Tabelle, Lezione 1 + 2 fino a p.65/66),
+  **Dizionario** (con tastiera hiragana), **Ripasso GENKI** (schede Grammatica/Frasi/Tabelle, Lezione 1 + 2 fino a p.65/66 + Lezione 3 pp. 84-88),
   **Le mie parole**, Export/Import JSON, **toggle lingua IT/EN** completo, tema chiaro/scuro,
   ombre profonde per dare rilievo ai blocchi.
 - **APK Android (TWA):** v1.0.2 (versionCode 3), apre `/kotoba/`, aggiornamenti contenuto senza
