@@ -387,4 +387,7 @@ scroll timeline) and `assets/js/scene.js` (three.js). Concept: **outside the hea
 - `assets/model/quest3.glb` = original via `gltf-transform optimize --compress meshopt --simplify-ratio 0.35
   --texture-compress webp --texture-size 1024` (8.6 MB → 346 KB). `assets/js/three.bundle.js` = three 0.170 + GLTFLoader +
   MeshoptDecoder, tree-shaken with esbuild: a new three class must be added to the bundle's exports first.
+- **Icon/logo** (`assets/logo/`, `favicon.ico`): "PS" glass-lens monogram; `ps.svg` = flat one-colour version, `icon-512.png` =
+  full version. 16/32 px in the .ico use a simplified drawing.
+- Check phones at 320, 360, 390, 412 px **and in landscape** (844x390): special rules are at the end of `site.css`.
 - The Browser pane throttles `requestAnimationFrame`: measure fps in a real Chrome, not there.
