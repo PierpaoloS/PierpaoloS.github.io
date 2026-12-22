@@ -19,8 +19,8 @@ document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: da
 <link rel="icon" type="image/png" sizes="192x192" href="assets/logo/icon-192.png">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=4">
-<script type="module" src="assets/js/site.js?v=4"></script>
+<link rel="stylesheet" href="assets/css/site.css?v=5">
+<script type="module" src="assets/js/site.js?v=5"></script>
 </head>
 <body data-tone="light">
 <!-- Testi: inglese nell'HTML, italiano nell'attributo data-it (vedi setLang in assets/js/site.js) -->
@@ -72,12 +72,15 @@ document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: da
       <p data-it="Queste fotocamere vedono la tua stanza. Le mie app ci mettono dentro oggetti da afferrare, giochi, case intere.">These cameras see your room. My apps fill it with things to grab, games to play, whole houses to walk around.</p>
     </div>
     <div class="beat right" data-beat="2">
-      <h2 data-it="Realtà aumentata">Augmented reality</h2>
-      <p data-it="E quando il visore non c'è, basta il telefono: app AR per negozi, cinema, architettura.">And when there is no headset, a phone is enough: AR apps for shops, cinemas and architecture.</p>
-    </div>
-    <div class="beat low" data-beat="3">
       <h2 data-it="Realtà virtuale">Virtual reality</h2>
-      <p data-it="Oppure la stanza sparisce del tutto. Entra.">Or the room disappears completely. Come in.</p>
+      <p data-it="E quando la tua stanza non serve, ti immergi del tutto in mondi che costruiamo insieme, o che creo io per te.">And when you don't need your room, you can dive fully into worlds we build together, or that I build for you.</p>
+    </div>
+    <div class="beat left" data-beat="3">
+      <h2 data-it="Realtà aumentata">Augmented reality</h2>
+      <p data-it="Se il visore non c'è, basta il telefono: app AR per negozi, cinema, architettura.">No headset around? A phone is enough: AR apps for shops, cinemas and architecture.</p>
+    </div>
+    <div class="beat low works" data-beat="4">
+      <h2 data-it="E questi sono alcuni dei miei lavori">And here is some of my work</h2>
     </div>
 
     <article class="world" data-world>
@@ -135,7 +138,8 @@ document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: da
 <!-- ===== AR su telefono ===== -->
 <section class="phones" data-tone-section="light">
   <div class="wrap">
-    <h2 data-it="Fuori dal visore, sul telefono">Headset off, phone out</h2>
+    <h2 data-it="Realtà aumentata: via il visore, fuori il telefono">Augmented reality: headset off, phone out</h2>
+    <p class="big-p" data-it="App che aggiungono oggetti 3D al mondo che inquadri con la fotocamera.">Apps that add 3D objects to the world you see through your camera.</p>
     <ul class="phone-row">
       <li><div class="phone"><img src="assets/img/streetwear.webp" alt="" loading="lazy"></div><h3>StreetweAR</h3><p data-it="Capi da collezione nascosti nel mondo: li trovi sulla mappa e li indossi in AR.">Collectible clothes hidden around the world. Find them on the map, wear them in AR.</p><p class="meta">Xcode, Reality Composer</p></li>
       <li><div class="phone"><img src="assets/img/fck.webp" alt="" loading="lazy"></div><h3>FCK Football Club</h3><p data-it="Demo per lo store del club: inquadri la statua, si anima, e i giocatori entrano nella stanza.">Demo for the club store. Scan the statue, watch it come alive, then bring the players into the room.</p><p class="meta">Unity, Vuforia</p></li>
@@ -152,7 +156,7 @@ document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: da
 <section class="skills-open" id="skills" data-tone-section="light">
   <div class="wrap">
     <h2 data-it="Non solo realtà virtuale">Beyond virtual reality</h2>
-    <p class="big-p" data-it="La VR è il mio lavoro principale. Queste sono le altre cose che so fare, e che spesso ci finiscono dentro.">VR is my main work. These are the other things I can do, and they often end up inside it.</p>
+    <p class="big-p" data-it="Sono una persona versatile. Questi sono altri miei interessi, che ho approfondito nel tempo.">I'm versatile. These are other interests of mine that I've explored in depth over time.</p>
   </div>
 </section>
 
@@ -171,7 +175,7 @@ document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: da
   <div class="wrap print-grid">
     <div class="print-text">
       <h2 data-it="Dal file alla stampante 3D">From file to 3D printer</h2>
-      <p class="big-p" data-it="Oltre a modellare so usare la stampante 3D, e la uso per prototipi di ogni tipo.">Besides modeling, I know how to use a 3D printer, and I use it for all kinds of prototypes.</p>
+      <p class="big-p" data-it="Oltre alla modellazione, creo modelli 3D pronti per la stampa: prototipi, statuine e oggetti su misura.">Along with modeling, I create 3D models ready to be printed: prototypes, figurines and custom pieces.</p>
     </div>
     <div class="printer" data-p aria-hidden="true">
       <img src="assets/img/printer.webp" alt="" width="900" height="1087" loading="lazy">
@@ -183,7 +187,7 @@ document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: da
       <div class="spin" data-p data-spin tabindex="0" role="img" aria-label="Critical Fail, 3D model"></div>
       <div>
         <h3>Critical Fail</h3>
-        <p data-it="Una miniatura passata da Blender alla stampa. Trascinala per girarla.">A figurine that went from Blender to the printer. Drag it to turn it around.</p>
+        <p data-it="Una statuina che ho creato in Blender per un cliente privato, su richiesta e a partire da un disegno. Trascinala per girarla.">A figurine I created in Blender for a private client, on request and based on a drawing. Drag it to turn it around.</p>
       </div>
     </div>
   </div>
@@ -191,10 +195,10 @@ document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: da
 
 <section class="premiere" data-tone-section="light">
   <div class="wrap premiere-head">
-    <h2 data-it="Monto anche i video">I edit video, too</h2>
+    <h2 data-it="Editing video">Video editing</h2>
     <div class="premiere-text">
       <svg class="tool-logo" viewBox="0 0 240 234" role="img" aria-label="Adobe Premiere Pro"><path fill="#00005B" d="M42.5,0h155C221,0,240,19,240,42.5v149c0,23.5-19,42.5-42.5,42.5h-155C19,234,0,215,0,191.5v-149 C0,19,19,0,42.5,0z"/><path fill="#9999FF" d="m57 164v-103c0-0.7 0.3-1.1 1-1.1 1.7 0 3.3 0 5.6-0.1 2.4-0.1 4.9-0.1 7.6-0.2s5.6-0.1 8.7-0.2 6.1-0.1 9.1-0.1c8.2 0 15 1 20.6 3.1 5 1.7 9.6 4.5 13.4 8.2 3.2 3.2 5.7 7.1 7.3 11.4 1.5 4.2 2.3 8.5 2.3 13 0 8.6-2 15.7-6 21.3s-9.6 9.8-16.1 12.2c-6.8 2.5-14.3 3.4-22.5 3.4-2.4 0-4 0-5-0.1s-2.4-0.1-4.3-0.1v32.1c0.1 0.7-0.4 1.3-1.1 1.4h-0.4-19c-0.8 0-1.2-0.4-1.2-1.3zm21.8-84.7v33.6c1.4 0.1 2.7 0.2 3.9 0.2h5.3c3.9 0 7.8-0.6 11.5-1.8 3.2-0.9 6-2.8 8.2-5.3 2.1-2.5 3.1-5.9 3.1-10.3 0.1-3.1-0.7-6.2-2.3-8.9-1.7-2.6-4.1-4.6-7-5.7-3.7-1.5-7.7-2.1-11.8-2-2.6 0-4.9 0-6.8 0.1-2-0.1-3.4 0-4.1 0.1z"/><path fill="#9999FF" d="m147 85.2h17.5c1 0 1.8 0.7 2.1 1.6 0.3 0.8 0.5 1.6 0.6 2.5 0.2 1 0.4 2.1 0.5 3.1 0.1 1.1 0.2 2.3 0.2 3.6 3-3.5 6.6-6.4 10.7-8.6 4.6-2.6 9.9-3.9 15.2-3.9 0.7-0.1 1.3 0.4 1.4 1.1v0.4 19.5c0 0.8-0.5 1.1-1.6 1.1-3.6-0.1-7.3 0.2-10.8 1-2.9 0.6-5.7 1.5-8.4 2.7-1.9 0.9-3.7 2.1-5.1 3.7v51c0 1-0.4 1.4-1.3 1.4h-19.7c-0.8 0.1-1.5-0.4-1.6-1.2v-0.4-55.4c0-2.4 0-4.9-0.1-7.5s-0.1-5.2-0.2-7.8c0-2.3-0.2-4.5-0.4-6.8-0.1-0.5 0.2-1 0.7-1.1 0-0.1 0.2-0.1 0.3 0z"/></svg>
-      <p data-it="Uso Premiere Pro per il montaggio. Qui sto lavorando ai video di un viaggio in Giappone.">I use Premiere Pro for editing. Here I'm working on footage from a trip to Japan.</p>
+      <p data-it="Montare video è prima di tutto un piacere personale. Col tempo ho approfondito anche Premiere Pro.">I edit videos first of all because I enjoy it. Over time I have also deepened my knowledge of Premiere Pro.</p>
     </div>
   </div>
   <div class="desk" data-p aria-hidden="true">
@@ -207,7 +211,7 @@ document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: da
   <div class="wrap ai-grid">
     <div class="ai-text">
       <h2 data-it="Lavoro fianco a fianco con l'AI">I work side by side with AI</h2>
-      <p class="big-p" data-it="La qualità resta il punto di partenza. Con Claude alzo l'asticella: passo prima da un'idea a qualcosa che si può provare, e il tempo che guadagno lo spendo a rifinire.">Quality is where I start. With Claude I raise the bar: an idea becomes something you can try sooner, and the time I save goes into polish.</p>
+      <p class="big-p" data-it="La qualità resta il punto di partenza. Mi tengo aggiornato e uso strumenti come Claude come supporto, per stare al passo con le nuove tecnologie e puntare sempre al livello più alto.">Quality is where I start. I stay up to date and use tools like Claude as support, to keep pace with new technology and always aim for the highest standard.</p>
       <dl class="split">
         <div><dt data-it="Cosa faccio io">What I do</dt><dd data-it="L'idea, le scelte di design, le prove sul visore. E decido quando è abbastanza buono.">The idea, the design choices, the testing in the headset. And I decide when it's good enough.</dd></div>
         <div><dt data-it="Cosa accelera Claude">What Claude speeds up</dt><dd data-it="Codice, prototipi, ottimizzazione e controlli ripetitivi.">Code, prototypes, optimization and repetitive checks.</dd></div>
@@ -216,7 +220,7 @@ document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: da
     <div class="chat">
       <p class="chat-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><span data-it="Questo sito, fatto con Claude">This site, made with Claude</span></p>
       <p class="msg me" data-it="Mentre scendi il visore ruota. Poi si entra nella lente e dentro ci sono i progetti.">As you scroll, the headset rotates. Then you go through the lens, and the projects are inside.</p>
-      <p class="msg" data-it="Le lenti ora sono finestre: il primo progetto si vede già da fuori. Modello 3D da 8,6 a 0,35 MB, video da 480 a 12 MB.">The lenses are now windows, so you can see the first project from outside. 3D model down from 8.6 to 0.35 MB, videos from 480 to 12 MB.</p>
+      <p class="msg" data-it="Le lenti ora sono finestre: il primo progetto si vede già da fuori. Modello 3D da 8,6 a 0,35 MB, video da 480 a 34 MB.">The lenses are now windows, so you can see the first project from outside. 3D model down from 8.6 to 0.35 MB, videos from 480 to 34 MB.</p>
       <p class="msg me" data-it="Bello. Ora voglio il bordo della lente anche quando si passa da un progetto all'altro.">Nice. Now I want the edge of the lens between one project and the next, too.</p>
       <p class="msg" data-it="Fatto. Scorri di nuovo su e guarda.">Done. Scroll back up and look.</p>
     </div>
@@ -284,7 +288,7 @@ document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: da
     <h2 data-it="Hai un mondo in mente?">Have a world in mind?</h2>
     <p data-it="Raccontami cosa vorresti far vivere alle persone. Al resto ci penso io.">Tell me what you want people to experience. I'll take it from there.</p>
     <a class="btn" href="mailto:serrano.pierpaolo96@yahoo.it">serrano.pierpaolo96@yahoo.it</a>
-    <p class="links"><a href="https://www.fiverr.com/pierpaolos">Fiverr</a><a href="https://www.linkedin.com/in/pierpaolo-serrano-0ba9a9195/">LinkedIn</a><a href="https://youtu.be/c66MegoOWsQ" data-it="Video portfolio">Portfolio video</a><button class="motion" type="button" data-motion="off" hidden data-it="Ferma le animazioni">Stop animations</button></p>
+    <p class="links"><a href="https://www.fiverr.com/pierpaolos">Fiverr</a><a href="https://www.linkedin.com/in/pierpaolo-serrano-0ba9a9195/">LinkedIn</a><button class="motion" type="button" data-motion="off" hidden data-it="Ferma le animazioni">Stop animations</button></p>
   </div>
 </section>
 </main>

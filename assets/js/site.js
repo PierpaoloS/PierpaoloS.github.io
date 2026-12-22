@@ -157,15 +157,15 @@ function setTone(stageTone) {
 }
 
 /* ================================================ SCENA ================================ */
-const stage = $('#stage'), canvas = $('#scene');
+const stage = $('#stage'), stageCanvas = $('#scene');
 const worlds = $$('[data-world]').map(el => ({ el, video: $('video', el), card: $('.world-card', el) }));
 const beats = $$('[data-beat]');
 
 // Lunghezze in "schermi": il viaggio attorno al visore, poi ogni mondo (apertura + sosta).
-const TRIP = 5.2, OPEN = .8, HOLD = .75;
+const TRIP = 6.5, OPEN = .8, HOLD = .75;
 const LEN = TRIP + HOLD + (worlds.length - 1) * (OPEN + HOLD) + 1;
 // Finestra di visibilità di ogni testo lungo il viaggio (0..1): entra, piena, piena, esce.
-const BEATS = [[-1, -1, .05, .12], [.17, .23, .31, .36], [.40, .46, .53, .58], [.63, .69, .76, .81]];
+const BEATS = [[-1, -1, .04, .10], [.14, .19, .26, .30], [.33, .38, .45, .49], [.52, .57, .64, .68], [.70, .75, .81, .85]];
 
 const hasGL = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } };
 
@@ -195,23 +195,31 @@ function live() {
   const show = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); show.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
   $$('.head h2, .phones h2, .phone-row li, .skills-open .wrap > *, .blender-text > *, .print-text > *, .figure, .premiere-head > *, .ai-text, .chat, .msg, .intro > *, .now, .cv > *, .contact-card').forEach(el => { el.dataset.in = ''; show.observe(el); });
 
+  let canvas = stageCanvas;
   let scene3d = null, cur = -1, H = 1, px = 0, py = 0, sx = 0, sy = 0, running = false, last = 0;
   const measure = () => { H = $('#pin').offsetHeight; };
   const target = () => clamp(-stage.getBoundingClientRect().top / H, 0, LEN);
 
-  // Senza WebGL, o finché il modello non è arrivato, al posto del 3D si muove la foto del visore: lo scroll funziona comunque.
+  // Sui telefoni il visore gira come sequenza di fotogrammi: il 3D vero su alcuni non parte o arriva tardi.
+  // La stessa sequenza fa da riserva ovunque manchi WebGL.
+  const phone = touch && Math.min(innerWidth, innerHeight) < 600;
   const poster = $('.poster');
-  let sceneError = hasGL() ? '' : 'niente WebGL 2';
-  if (!sceneError) import('./scene.js').then(m => m.createScene(canvas, { touch, onRestore: () => wake() })).then(s => {
-    scene3d = s; s.setTheme(root.dataset.theme); s.resize(); cur = -1; root.classList.add('ready'); wake();
-  }).catch(err => {
-    sceneError = String(err); console.warn('Scena 3D non disponibile:', err);
-  });
+  let sceneError = '', kind = '';
+  const start = (s, k) => { kind = k; scene3d = s; s.setTheme(root.dataset.theme); s.resize(); cur = -1; root.classList.add('ready'); wake(); };
+  const frames = () => {
+    // un canvas già usato per WebGL non può passare al 2D: se ne mette uno nuovo
+    const c = canvas.cloneNode(); canvas.replaceWith(c); canvas = c;
+    return import('./seq.js').then(m => m.createSeq(c, { theme: root.dataset.theme })).then(s => start(s, 'fotogrammi'))
+      .catch(err => { sceneError += ' / ' + err; console.warn('Fotogrammi non disponibili:', err); });
+  };
+  if (phone || !hasGL()) frames();
+  else import('./scene.js').then(m => m.createScene(canvas, { touch, onRestore: () => wake() })).then(s => start(s, '3D'))
+    .catch(err => { sceneError = String(err); console.warn('Scena 3D non disponibile:', err); frames(); });
   // pagina#info mostra cosa vede il telefono, per capire i problemi a distanza
   if (location.hash === '#info') {
     const b = document.createElement('pre'); b.style.cssText = 'position:fixed;z-index:99;left:8px;right:8px;bottom:8px;margin:0;padding:12px;border-radius:14px;background:#000c;color:#fff;font:13px/1.45 monospace;white-space:pre-wrap;pointer-events:none';
     document.body.append(b);
-    setInterval(() => { b.textContent = `animazioni: ${calm ? 'disattivate nel dispositivo' : 'attive'}, scelta: ${motionPref}\n3D: ${scene3d ? 'ok' : sceneError || 'in caricamento'}\nscroll: ${cur.toFixed(2)} / ${LEN.toFixed(1)}, schermo ${innerWidth}x${innerHeight} (${H})\nvideo attivi: ${$$('video').filter(v => !v.paused).map(v => v.dataset.clip)}\n${navigator.userAgent}`; }, 300);
+    setInterval(() => { b.textContent = `animazioni: ${calm ? 'disattivate nel dispositivo' : 'attive'}, scelta: ${motionPref}\nvisore: ${kind || 'in caricamento'} ${sceneError}\nscroll: ${cur.toFixed(2)} / ${LEN.toFixed(1)}, schermo ${innerWidth}x${innerHeight} (${H})\nvideo attivi: ${$$('video').filter(v => !v.paused).map(v => v.dataset.clip)}\n${navigator.userAgent}`; }, 300);
   }
   onTheme = t => { scene3d?.setTheme(t); wake(); };
 
@@ -234,9 +242,9 @@ function live() {
       poster.style.transform = `translate(-50%,-50%) translate(${x.toFixed(2)}vw,${y.toFixed(2)}vh) perspective(1200px) rotateY(${(26 * k(.1, .24) - 52 * k(.34, .47) + 26 * k(.56, .69)).toFixed(2)}deg) scale(${z.toFixed(3)})`;
     }
     worlds.forEach((w, i) => {
-      const start = i ? TRIP + HOLD + (i - 1) * (OPEN + HOLD) : TRIP - .12 * TRIP;
+      const start = i ? TRIP + HOLD + (i - 1) * (OPEN + HOLD) : TRIP - .1 * TRIP;
       const lens = i || !d3; // si apre a cerchio (il primo solo se manca il 3D, altrimenti si entra nella lente)
-      const open = i ? ramp(s, start, start + OPEN) : d3 ? 1 : ramp(trip, .8, .98);
+      const open = i ? ramp(s, start, start + OPEN) : d3 ? 1 : ramp(trip, .84, .98);
       const nextStart = TRIP + HOLD + i * (OPEN + HOLD);
       const covered = i < worlds.length - 1 && s > nextStart + OPEN;
       if (!lens) w.rim.style.visibility = 'hidden';
@@ -250,14 +258,14 @@ function live() {
         w.rim.style.transform = `scale(${ease(open).toFixed(4)})`;
         w.video.style.transform = `scale(${lerp(1.35, 1, ease(open)).toFixed(4)})`;
       } else { w.el.style.clipPath = 'none'; w.el.style.opacity = 1; w.video.style.transform = ''; w.el.style.visibility = covered || trip < .5 ? 'hidden' : 'visible'; } // prima non deve trasparire dietro al titolo
-      const c = i ? ease(ramp(open, .72, 1)) : ease(ramp(trip, .91, .98));
+      const c = i ? ease(ramp(open, .72, 1)) : ease(ramp(trip, .93, .985));
       w.card.style.opacity = c;
       w.card.style.transform = `translateY(${((1 - c) * 50).toFixed(1)}px)`;
       const near = i ? open > 0 : trip > .5;
       play(w.video, inStage && near && !covered);
     });
     canvas.style.visibility = trip >= 1 ? 'hidden' : 'visible';
-    setTone(trip > .85 ? 'dark' : 'light');
+    setTone(trip > .885 ? 'dark' : 'light');
   }
 
   function frame(t) {

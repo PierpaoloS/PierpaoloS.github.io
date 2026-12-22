@@ -319,7 +319,10 @@ Il repo ha cambiato natura più volte. In ordine:
 - **Video rifatti dagli originali**: fino a 1080p su desktop, ritaglio verticale per i telefoni (`tools/encode-clips.py`). Pushato: `b90698b`.
 - **Animazioni sempre attive** su mobile (anche con "riduci animazioni" o senza WebGL), pulsante per fermarle, diagnosi con `/#info`.
 - Nuova parte **"Non solo realtà virtuale"**: Blender (mocap solo di sfondo), stampa 3D (miniatura "Critical Fail" che cresce sul piatto
-  e si gira col dito), Premiere (schermata a pannelli).
+  e si gira col dito), Premiere (schermata a pannelli). Pushato: `7904d28`.
+- **Visore che ruota anche su smartphone**: al posto del 3D una sequenza di 132 fotogrammi (`assets/js/seq.js`, `tools/make-seq.cjs`).
+- **Testi e ordine rivisti dall'owner**: realtà mista → virtuale → aumentata → "E questi sono alcuni dei miei lavori" → lente; nuovi testi per
+  AR, interessi, stampa 3D, Critical Fail (cliente privato, da un disegno), editing video, AI. Tolto il link al video portfolio.
 
 ---
 

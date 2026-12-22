@@ -375,6 +375,10 @@ scroll timeline) and `assets/js/scene.js` (three.js). Concept: **outside the hea
   project's `<video>` sits under it, so entering the lens is seamless. Other projects open with a circular `clip-path`.
   Those worlds carry a `.rim` (lens edge: blur, vignette, colour fringe, plastic ring; built in `site.js`, styled in
   `site.css`). While opening they need `opacity:.999`, or Chrome culls the world underneath and the corners go black.
+- **Phones do not use WebGL** (on the owner's phone the model never showed): `assets/js/seq.js` plays 132 pre-rendered frames with transparent
+  lenses, same interface as `scene.js`; it is also the fallback when WebGL fails. Packs `assets/model/quest-<theme>-<0|1>.bin` (~1.8 MB per theme).
+  **After any change to `KEYS`, the model or the scene lighting, rebuild them** (light and dark) with `tools/make-seq.cjs`.
+  Beats order: intro, mixed, virtual, augmented reality, "here is some of my work", then the dive into the lens.
 - **Theme**: `html[data-theme]` light/dark, follows the device until the nav button is used (`portfolio-theme`; same logic
   for the language). The inside of the lens and the shelf stay dark in both. `scene.setTheme()` swaps the 3D backdrop.
 - **`#ai`**: section about working with Claude (logo path from simple-icons), with a mock chat about this very site.
@@ -386,8 +390,8 @@ scroll timeline) and `assets/js/scene.js` (three.js). Concept: **outside the hea
   silent H.264, 6-11 s, ~1-7 MB, poster `assets/img/<clip>.webp`; loaded only when near. Made by `tools/encode-clips.py OUT_DIR`
   (cuts, crops, quality per clip) from the originals in `C:\Users\Pierre\Desktop\Videos` (480 MB, not in git, with the original GLB).
 - **Reduced motion**: animations run by default even when the device asks for less motion (owner's choice: battery savers turn it on); those
-  visitors get a "Stop animations" button (`.motion`, pref `portfolio-motion`=`off`, class `still` = static page). **No WebGL** or model
-  not loaded: `live()` runs anyway, moving `.poster` instead of the 3D. `/#info` shows a diagnostic box for remote phone debugging.
+  visitors get a "Stop animations" button (`.motion`, pref `portfolio-motion`=`off`, class `still` = static page). If neither
+  the 3D nor the frames load, `live()` runs anyway and moves `.poster`. `/#info` shows a diagnostic box for remote phone debugging.
   Blocked autoplay is retried on first touch; a lost WebGL context is rebuilt. Bump `?v=` of css/js in `index.html` when they change.
 - Phone tests: use real touch events (`Input.dispatchTouchEvent`); `synthesizeScrollGesture` with type `touch` does not scroll headless.
 - `assets/model/quest3.glb` = original via `gltf-transform optimize --compress meshopt --simplify-ratio 0.35

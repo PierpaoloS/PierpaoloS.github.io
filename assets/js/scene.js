@@ -13,14 +13,16 @@ const BACK = { light: ['#f3f3f5', '#fbfbfc', '#dcdce2'], dark: ['#101014', '#171
 // t, azimut°, elevazione°, distanza, bersaglio, spostamento a schermo [desktop x,y] [telefono x,y]
 const KEYS = [
   [0,    -30, 13, 7.6, [0, 0, 0],            [0, .15],   [0, .08]],
-  [.06,  -24, 11, 7.4, [0, 0, 0],            [0, .14],   [0, .08]],
-  [.23,   24, -3, 5.2, [0, 0, .5],           [.2, 0],    [0, -.12]],
-  [.31,   34, -1, 5.0, [0, 0, .5],           [.2, 0],    [0, -.12]],
-  [.46,   96,  5, 6.6, [0, 0, 0],            [-.22, 0],  [0, -.12]],
-  [.53,  108,  8, 6.5, [0, 0, 0],            [-.22, 0],  [0, -.12]],
-  [.69,  180, 24, 6.0, [0, -.05, 0],         [0, -.1],   [0, -.12]],
-  [.76,  180, 25, 5.4, [0, -.1, 0],          [0, -.1],   [0, -.12]],
-  [.88,  180, 21, 1.5, [LENS.x, LENS.y, LENS.z], [0, 0], [0, 0]],
+  [.05,  -24, 11, 7.4, [0, 0, 0],            [0, .14],   [0, .08]],
+  [.19,   24, -3, 5.2, [0, 0, .5],           [.2, 0],    [0, -.12]],
+  [.26,   34, -1, 5.0, [0, 0, .5],           [.2, 0],    [0, -.12]],
+  [.38,   90,  5, 6.6, [0, 0, 0],            [-.22, 0],  [0, -.12]],
+  [.45,  100,  8, 6.5, [0, 0, 0],            [-.22, 0],  [0, -.12]],
+  [.57,  142, 15, 6.4, [0, 0, 0],            [.2, 0],    [0, -.12]],
+  [.64,  150, 17, 6.3, [0, 0, 0],            [.2, 0],    [0, -.12]],
+  [.75,  180, 24, 6.0, [0, -.05, 0],         [0, -.1],   [0, -.12]],
+  [.81,  180, 25, 5.4, [0, -.1, 0],          [0, -.1],   [0, -.12]],
+  [.905, 180, 21, 1.5, [LENS.x, LENS.y, LENS.z], [0, 0], [0, 0]],
   [1,    180,  0, .06, [LENS.x, LENS.y, LENS.z], [0, 0], [0, 0]],
 ];
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -129,7 +131,7 @@ export async function createScene(canvas, { touch, onRestore }) {
     // nel tuffo finale niente soste: velocità continua fra gli ultimi due tratti
     const k = i === KEYS.length - 3 ? lin * lin : i === KEYS.length - 2 ? 1 - (1 - lin) * (1 - lin) : ease(lin);
     const az = lerp(a[1], b[1], k) * rad, el = lerp(a[2], b[2], k) * rad;
-    const dive = Math.min(1, Math.max(0, (p - .76) / .12));
+    const dive = Math.min(1, Math.max(0, (p - .81) / .095));
     const portrait = cam.aspect < 1;
     // in verticale serve più distanza perché il visore stia nella larghezza
     const fit = portrait ? lerp(Math.max(1, 1.02 / cam.aspect), 1, dive) : 1;
@@ -144,10 +146,10 @@ export async function createScene(canvas, { touch, onRestore }) {
     const free = 1 - dive;
     rig.rotation.set(my * .07 * free, mx * .16 * free, 0);
     rig.position.y = touch ? 0 : Math.sin(time * 1.1) * .035 * free;
-    shadow.material.opacity = free * (el > -.02 ? 1 : Math.max(0, 1 + el * 18));
+    shadow.material.opacity = free * Math.min(1, Math.max(0, (el - .015) * 9)) /* di taglio si vedrebbe una riga netta */;
 
-    hole.uniforms.open.value = ease(Math.min(1, Math.max(0, (p - .58) / .1)));
-    hole.uniforms.soft.value = 1 - Math.min(1, Math.max(0, (p - .9) / .08));
+    hole.uniforms.open.value = ease(Math.min(1, Math.max(0, (p - .67) / .08)));
+    hole.uniforms.soft.value = 1 - Math.min(1, Math.max(0, (p - .92) / .065));
     renderer.render(scene, cam);
   }
   return { render, resize, setTheme };
