@@ -375,8 +375,10 @@ scroll timeline) and `assets/js/scene.js` (three.js). Concept: **outside the hea
   project's `<video>` sits under it, so entering the lens is seamless. Other projects open with a circular `clip-path`.
   Those worlds carry a `.rim` (lens edge: blur, vignette, colour fringe, plastic ring; built in `site.js`, styled in
   `site.css`). While opening they need `opacity:.999`, or Chrome culls the world underneath and the corners go black.
-- **Phones do not use WebGL** (on the owner's phone the model never showed): `assets/js/seq.js` plays 132 pre-rendered frames with transparent
-  lenses, same interface as `scene.js`; it is also the fallback when WebGL fails. Packs `assets/model/quest-<theme>-<0|1>.bin` (~1.8 MB per theme).
+- **Phones do not use WebGL** (on the owner's phone the model never showed): `assets/js/seq.js` plays 200 pre-rendered frames with transparent
+  lenses (denser where the headset moves more, cropped, streamed coarse to fine) and blends neighbours, so every scroll step changes the image;
+  same interface as `scene.js`; also the fallback when WebGL fails. Pack: `assets/model/quest-<theme>.bin` (~3.2 MB per theme).
+  No `backdrop-filter` on the lens rim on phones, and styles are written only when they change: both caused stutter.
   **After any change to `KEYS`, the model or the scene lighting, rebuild them** (light and dark) with `tools/make-seq.cjs`.
   Beats order: intro, mixed, virtual, augmented reality, "here is some of my work", then the dive into the lens.
 - **Theme**: `html[data-theme]` light/dark, follows the device until the nav button is used (`portfolio-theme`; same logic
@@ -384,6 +386,8 @@ scroll timeline) and `assets/js/scene.js` (three.js). Concept: **outside the hea
 - **`#ai`**: section about working with Claude (logo path from simple-icons), with a mock chat about this very site.
 - **Fallback**: without WebGL, or with "reduce motion", the class `live` is not set and the page is a plain column
   (poster `assets/img/quest3.webp`). Keep both versions working.
+- **AR phone frames** (`.phone video`, `data-one` = one file for all screens): 540x1104 clips and posters made by `tools/encode-ar.py OUT_DIR`
+  from `C:\Users\Pierre\Desktop\Videos\AR`.
 - **Languages**: English in the HTML, Italian in `data-it` on the same element (text only, no inner markup).
   Pref in localStorage `portfolio-lang`, default = first of it/en in the browser languages, else English.
 - **Videos**: `assets/video/<clip>.mp4` + `<clip>-s.mp4` (phones, <800px: **portrait 3:4 crop at full height**, so it stays sharp),

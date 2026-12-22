@@ -69,7 +69,7 @@ function play(v, on) {
   if (reduced || v._on === on) return;
   v._on = v._want = on;
   if (on) {
-    if (!v.src) v.src = `assets/video/${v.dataset.clip}${small ? '-s' : ''}.mp4`;
+    if (!v.src) v.src = `assets/video/${v.dataset.clip}${small && !('one' in v.dataset) ? '-s' : ''}.mp4`;
     v.play().catch(() => { v._on = false; });
   } else v.pause();
 }
@@ -78,7 +78,7 @@ const freeVideos = new IntersectionObserver(es => es.forEach(e => play(e.target,
 addEventListener('touchend', () => $$('video').forEach(v => {
   if (v._want && v.paused) v.play().then(() => { v._on = true; }).catch(() => {});
 }), { passive: true });
-$$('.card video, .blender video, .contact video').forEach(v => freeVideos.observe(v));
+$$('.card video, .phone video, .blender video, .contact video').forEach(v => freeVideos.observe(v));
 
 /* ------------------------------------------------ vetro: riflesso sotto il puntatore */
 if (!touch) $$('.glass').forEach(g => {
@@ -144,9 +144,9 @@ $$('.arrows button').forEach(b => b.onclick = () =>
 /* ------------------------------------------------ tono della barra (chiaro/scuro) */
 const toned = $$('[data-tone-section]');
 let toneKey = '';
-function setTone(stageTone) {
-  let t = stageTone;
-  for (const s of toned) if (s.getBoundingClientRect().top < 44) t = s.dataset.toneSection;
+const toneNow = () => toned.reduce((t, s) => s.getBoundingClientRect().top < 44 ? s.dataset.toneSection : t, '');
+function setTone(stageTone, over = toneNow()) {
+  const t = over || stageTone;
   // nel tema scuro le sezioni "chiare" sono scure anche loro
   const dark = root.dataset.theme === 'dark', key = t + dark;
   if (toneKey !== key) {
@@ -209,7 +209,7 @@ function live() {
   const frames = () => {
     // un canvas già usato per WebGL non può passare al 2D: se ne mette uno nuovo
     const c = canvas.cloneNode(); canvas.replaceWith(c); canvas = c;
-    return import('./seq.js').then(m => m.createSeq(c, { theme: root.dataset.theme })).then(s => start(s, 'fotogrammi'))
+    return import('./seq.js?v=2').then(m => m.createSeq(c, { theme: root.dataset.theme })).then(s => start(s, 'fotogrammi'))
       .catch(err => { sceneError += ' / ' + err; console.warn('Fotogrammi non disponibili:', err); });
   };
   if (phone || !hasGL()) frames();
@@ -223,23 +223,26 @@ function live() {
   }
   onTheme = t => { scene3d?.setTheme(t); wake(); };
 
-  function layout(s) {
+  // scrive uno stile solo se è cambiato: a ogni fotogramma quasi tutto resta uguale
+  const css = (el, k, v) => { const c = el._css ||= {}; if (c[k] !== v) { c[k] = v; el.style[k] = v; } };
+
+  function layout(s, over) {
     const trip = clamp(s / TRIP);
     beats.forEach((b, i) => {
       const [a, c, d, e] = BEATS[i];
       const inn = i ? ease(ramp(trip, a, c)) : 1, out = ease(ramp(trip, d, e));
       const mid = b.matches('.left,.right') && innerWidth > 760 ? '-50%' : '0px';
-      b.style.opacity = inn * (1 - out);
-      b.style.visibility = inn * (1 - out) < .01 ? 'hidden' : 'visible';
-      b.style.transform = `translateY(calc(${mid} + ${(1 - inn) * 46 - out * 46}px))`;
+      css(b, 'opacity', inn * (1 - out));
+      css(b, 'visibility', inn * (1 - out) < .01 ? 'hidden' : 'visible');
+      css(b, 'transform', `translateY(calc(${mid} + ${(1 - inn) * 46 - out * 46}px))`);
     });
     const inStage = s < LEN - .02, d3 = !!scene3d;
     if (!d3) {
       const wide = innerWidth > 760, k = (a, b) => ease(ramp(trip, a, b));
       const x = wide ? 20 * k(.1, .24) - 40 * k(.34, .47) + 20 * k(.56, .69) : 0;
       const y = -(wide ? 8 : 18) * k(.05, .2), z = 1 + .22 * k(.05, .23) + 3.2 * ramp(trip, .76, .97) ** 2;
-      poster.style.opacity = 1 - ramp(trip, .86, .97);
-      poster.style.transform = `translate(-50%,-50%) translate(${x.toFixed(2)}vw,${y.toFixed(2)}vh) perspective(1200px) rotateY(${(26 * k(.1, .24) - 52 * k(.34, .47) + 26 * k(.56, .69)).toFixed(2)}deg) scale(${z.toFixed(3)})`;
+      css(poster, 'opacity', 1 - ramp(trip, .86, .97));
+      css(poster, 'transform', `translate(-50%,-50%) translate(${x.toFixed(2)}vw,${y.toFixed(2)}vh) perspective(1200px) rotateY(${(26 * k(.1, .24) - 52 * k(.34, .47) + 26 * k(.56, .69)).toFixed(2)}deg) scale(${z.toFixed(3)})`);
     }
     worlds.forEach((w, i) => {
       const start = i ? TRIP + HOLD + (i - 1) * (OPEN + HOLD) : TRIP - .1 * TRIP;
@@ -247,36 +250,36 @@ function live() {
       const open = i ? ramp(s, start, start + OPEN) : d3 ? 1 : ramp(trip, .84, .98);
       const nextStart = TRIP + HOLD + i * (OPEN + HOLD);
       const covered = i < worlds.length - 1 && s > nextStart + OPEN;
-      if (!lens) w.rim.style.visibility = 'hidden';
+      if (!lens) css(w.rim, 'visibility', 'hidden');
       if (lens) {
-        w.el.style.visibility = open > 0 && !covered ? 'visible' : 'hidden';
+        css(w.el, 'visibility', open > 0 && !covered ? 'visible' : 'hidden');
         // la lente si apre dal centro fino a coprire gli angoli
-        w.el.style.clipPath = open < 1 ? `circle(${(ease(open) * 80).toFixed(2)}vmax at 50% 50%)` : 'none';
+        css(w.el, 'clipPath', open < 1 ? `circle(${(ease(open) * 80).toFixed(2)}vmax at 50% 50%)` : 'none');
         // .999: senza, Chrome crede coperto il mondo sotto e lascia neri gli angoli
-        w.el.style.opacity = open < 1 ? .999 : 1;
-        w.rim.style.visibility = open < 1 ? 'inherit' : 'hidden';
-        w.rim.style.transform = `scale(${ease(open).toFixed(4)})`;
-        w.video.style.transform = `scale(${lerp(1.35, 1, ease(open)).toFixed(4)})`;
-      } else { w.el.style.clipPath = 'none'; w.el.style.opacity = 1; w.video.style.transform = ''; w.el.style.visibility = covered || trip < .5 ? 'hidden' : 'visible'; } // prima non deve trasparire dietro al titolo
+        css(w.el, 'opacity', open < 1 ? .999 : 1);
+        css(w.rim, 'visibility', open < 1 ? 'inherit' : 'hidden');
+        css(w.rim, 'transform', `scale(${ease(open).toFixed(4)})`);
+        css(w.video, 'transform', `scale(${lerp(1.35, 1, ease(open)).toFixed(4)})`);
+      } else { css(w.el, 'clipPath', 'none'); css(w.el, 'opacity', 1); css(w.video, 'transform', ''); css(w.el, 'visibility', covered || trip < .5 ? 'hidden' : 'visible'); } // prima non deve trasparire dietro al titolo
       const c = i ? ease(ramp(open, .72, 1)) : ease(ramp(trip, .93, .985));
-      w.card.style.opacity = c;
-      w.card.style.transform = `translateY(${((1 - c) * 50).toFixed(1)}px)`;
+      css(w.card, 'opacity', c);
+      css(w.card, 'transform', `translateY(${((1 - c) * 50).toFixed(1)}px)`);
       const near = i ? open > 0 : trip > .5;
       play(w.video, inStage && near && !covered);
     });
-    canvas.style.visibility = trip >= 1 ? 'hidden' : 'visible';
-    setTone(trip > .885 ? 'dark' : 'light');
+    css(canvas, 'visibility', trip >= 1 ? 'hidden' : 'visible');
+    setTone(trip > .885 ? 'dark' : 'light', over);
   }
 
   function frame(t) {
     const dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
     const k = v => 1 - Math.exp(-dt * v); // stessa morbidezza a 60 e a 120 Hz
-    const goal = target();
+    const goal = target(), over = toneNow(); // le misure tutte prima delle modifiche, così il browser non ricalcola la pagina due volte
     if (cur < 0) cur = goal;
     const d = goal - cur;
-    cur = Math.abs(d) < .0004 || Math.abs(d) > 2.5 ? goal : cur + d * k(9);
+    cur = Math.abs(d) < .0004 || Math.abs(d) > 2.5 ? goal : cur + d * k(touch ? 20 : 9); // il dito vuole una risposta quasi immediata
     sx += (px - sx) * k(4); sy += (py - sy) * k(4);
-    layout(cur);
+    layout(cur, over);
     const visible3d = cur < TRIP;
     if (scene3d && visible3d) scene3d.render(cur / TRIP, sx, sy, t / 1000);
     // il ciclo resta acceso solo se c'è qualcosa che si muove: su telefono a riposo si ferma

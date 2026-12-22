@@ -322,7 +322,9 @@ Il repo ha cambiato natura più volte. In ordine:
   e si gira col dito), Premiere (schermata a pannelli). Pushato: `7904d28`.
 - **Visore che ruota anche su smartphone**: al posto del 3D una sequenza di 132 fotogrammi (`assets/js/seq.js`, `tools/make-seq.cjs`).
 - **Testi e ordine rivisti dall'owner**: realtà mista → virtuale → aumentata → "E questi sono alcuni dei miei lavori" → lente; nuovi testi per
-  AR, interessi, stampa 3D, Critical Fail (cliente privato, da un disegno), editing video, AI. Tolti i link al video portfolio e a Fiverr.
+  AR, interessi, stampa 3D, Critical Fail (cliente privato, da un disegno), editing video, AI. Tolti i link al video portfolio e a Fiverr. Pushato: `589d0e0`.
+- **Rotazione fluida su smartphone**: 200 fotogrammi distribuiti sul movimento, fusi tra loro, caricamento progressivo; meno lavoro per ogni schermata.
+- **Clip vere nei 7 progetti AR** (`tools/encode-ar.py`) al posto delle immagini; Hotel Room Viewer descritto come app per immagini a 360°.
 
 ---
 
