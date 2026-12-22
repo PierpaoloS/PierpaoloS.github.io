@@ -313,7 +313,10 @@ Il repo ha cambiato natura più volte. In ordine:
   (italiano madrelingua, inglese B2, giapponese in studio per la prima certificazione). Pushato: `d51afd2`.
 - Icona "PS" a lente di vetro (`assets/logo/`), corretti schermi da 320 px e telefono in orizzontale (`3b9343b`).
 - Logo cambiato in **"SP"** ("PS" sembrava Photoshop): nel sito S piena vista attraverso una P di vetro spesso (render Cycles),
-  nell'icona lettere nere su vetro bianco. Nuova sezione **motion capture** con clip e logo Blender (livello base).
+  nell'icona lettere nere su vetro bianco. Nuova sezione **motion capture** con clip e logo Blender (livello base). Pushato: `d5f69ca`.
+- **Mobile**: con le animazioni disattivate nel telefono il sito restava fermo senza spiegazioni: ora c'è il pulsante "Attiva
+  animazioni e video"; ripresa della scena 3D dopo il cambio app, video ritentati al primo tocco, foto del visore durante l'attesa.
+- **Video rifatti dagli originali**: fino a 1080p su desktop, ritaglio verticale per i telefoni (`tools/encode-clips.py`).
 
 ---
 

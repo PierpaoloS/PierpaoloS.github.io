@@ -19,8 +19,8 @@ document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: da
 <link rel="icon" type="image/png" sizes="192x192" href="assets/logo/icon-192.png">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
-<script type="module" src="assets/js/site.js"></script>
+<link rel="stylesheet" href="assets/css/site.css?v=3">
+<script type="module" src="assets/js/site.js?v=3"></script>
 </head>
 <body data-tone="light">
 <!-- Testi: inglese nell'HTML, italiano nell'attributo data-it (vedi setLang in assets/js/site.js) -->
@@ -64,6 +64,7 @@ document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: da
     <div class="beat hero" data-beat="0">
       <h1>Pierpaolo Serrano</h1>
       <p class="lead" data-it="Creo esperienze in realtà virtuale, mista e aumentata.">I build virtual, mixed and augmented reality experiences.</p>
+      <button class="motion" type="button" data-motion="on" hidden data-it="Attiva animazioni e video">Turn on animations and videos</button>
     </div>
     <div class="beat left" data-beat="1">
       <h2 data-it="Realtà mista">Mixed reality</h2>
@@ -242,7 +243,7 @@ document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: da
     <h2 data-it="Hai un mondo in mente?">Have a world in mind?</h2>
     <p data-it="Raccontami cosa vorresti far vivere alle persone. Al resto ci penso io.">Tell me what you want people to experience. I'll take it from there.</p>
     <a class="btn" href="mailto:serrano.pierpaolo96@yahoo.it">serrano.pierpaolo96@yahoo.it</a>
-    <p class="links"><a href="https://www.fiverr.com/pierpaolos">Fiverr</a><a href="https://www.linkedin.com/in/pierpaolo-serrano-0ba9a9195/">LinkedIn</a><a href="https://youtu.be/c66MegoOWsQ" data-it="Video portfolio">Portfolio video</a></p>
+    <p class="links"><a href="https://www.fiverr.com/pierpaolos">Fiverr</a><a href="https://www.linkedin.com/in/pierpaolo-serrano-0ba9a9195/">LinkedIn</a><a href="https://youtu.be/c66MegoOWsQ" data-it="Video portfolio">Portfolio video</a><button class="motion" type="button" data-motion="off" hidden data-it="Ferma le animazioni">Stop animations</button></p>
   </div>
 </section>
 </main>

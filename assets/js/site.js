@@ -7,7 +7,18 @@ const ramp = (v, a, b) => clamp((v - a) / (b - a));
 const ease = t => t * t * (3 - 2 * t);
 const lerp = (a, b, t) => a + (b - a) * t;
 
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Chi ha le animazioni disattivate nel dispositivo vede la pagina ferma, ma può accenderle col pulsante .motion.
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let motionPref = null; try { motionPref = localStorage.getItem('portfolio-motion'); } catch {}
+const reduced = calm && motionPref !== 'on';
+root.classList.toggle('still', reduced);
+$$('.motion').forEach(b => {
+  b.hidden = !calm || (b.dataset.motion === 'on') !== reduced;
+  b.onclick = () => {
+    try { localStorage.setItem('portfolio-motion', b.dataset.motion); } catch {}
+    scrollTo(0, 0); location.reload();
+  };
+});
 const touch = matchMedia('(pointer: coarse)').matches;
 
 /* ------------------------------------------------ lingua (EN nell'HTML, IT in data-it) */
@@ -55,13 +66,17 @@ themeLabel();
 const small = innerWidth < 800 || navigator.connection?.saveData;
 function play(v, on) {
   if (reduced || v._on === on) return;
-  v._on = on;
+  v._on = v._want = on;
   if (on) {
     if (!v.src) v.src = `assets/video/${v.dataset.clip}${small ? '-s' : ''}.mp4`;
     v.play().catch(() => { v._on = false; });
   } else v.pause();
 }
 const freeVideos = new IntersectionObserver(es => es.forEach(e => play(e.target, e.isIntersecting)), { threshold: .25 });
+// risparmio energetico: se l'avvio automatico è bloccato, si riprova al primo tocco
+addEventListener('touchend', () => $$('video').forEach(v => {
+  if (v._want && v.paused) v.play().then(() => { v._on = true; }).catch(() => {});
+}), { passive: true });
 $$('.card video, .mocap video, .contact video').forEach(v => freeVideos.observe(v));
 
 /* ------------------------------------------------ vetro: riflesso sotto il puntatore */
@@ -138,7 +153,7 @@ function live() {
   const measure = () => { H = $('#pin').offsetHeight; };
   const target = () => clamp(-stage.getBoundingClientRect().top / H, 0, LEN);
 
-  import('./scene.js').then(m => m.createScene(canvas, { touch })).then(s => {
+  import('./scene.js').then(m => m.createScene(canvas, { touch, onRestore: () => wake() })).then(s => {
     scene3d = s; s.setTheme(root.dataset.theme); s.resize(); cur = -1; root.classList.add('ready'); wake();
   }).catch(err => {
     // niente 3D (rete o GPU): si torna alla pagina semplice

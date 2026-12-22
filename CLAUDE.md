@@ -382,8 +382,13 @@ scroll timeline) and `assets/js/scene.js` (three.js). Concept: **outside the hea
   (poster `assets/img/quest3.webp`). Keep both versions working.
 - **Languages**: English in the HTML, Italian in `data-it` on the same element (text only, no inner markup).
   Pref in localStorage `portfolio-lang`, default = first of it/en in the browser languages, else English.
-- **Videos**: `assets/video/<clip>.mp4` + `<clip>-s.mp4` (phones), silent H.264, ~6-11 s, poster `assets/img/<clip>.webp`;
-  loaded only when near. Originals (480 MB) and the original GLB are in `C:\Users\Pierre\Desktop\Videos` (not in git).
+- **Videos**: `assets/video/<clip>.mp4` + `<clip>-s.mp4` (phones, <800px: **portrait 3:4 crop at full height**, so it stays sharp),
+  silent H.264, 6-11 s, ~1-7 MB, poster `assets/img/<clip>.webp`; loaded only when near. Made by `tools/encode-clips.py OUT_DIR`
+  (cuts, crops, quality per clip) from the originals in `C:\Users\Pierre\Desktop\Videos` (480 MB, not in git, with the original GLB).
+- **Reduced motion**: device setting on = class `still` on `<html>`, static page, but a button in the hero turns everything on
+  (`.motion`, pref `portfolio-motion`); the opposite button is in the contact links. Blocked autoplay is retried on first touch;
+  a lost WebGL context (phone switching app) is rebuilt in `scene.js`. Bump `?v=` of css/js in `index.html` when they change.
+- Phone tests: use real touch events (`Input.dispatchTouchEvent`); `synthesizeScrollGesture` with type `touch` does not scroll headless.
 - `assets/model/quest3.glb` = original via `gltf-transform optimize --compress meshopt --simplify-ratio 0.35
   --texture-compress webp --texture-size 1024` (8.6 MB → 346 KB). `assets/js/three.bundle.js` = three 0.170 + GLTFLoader +
   MeshoptDecoder, tree-shaken with esbuild: a new three class must be added to the bundle's exports first.

@@ -54,7 +54,7 @@ function backdrop(theme) {
   const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; return t;
 }
 
-export async function createScene(canvas, { touch }) {
+export async function createScene(canvas, { touch, onRestore }) {
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
   renderer.toneMapping = NeutralToneMapping;
   renderer.toneMappingExposure = 1;
@@ -63,6 +63,8 @@ export async function createScene(canvas, { touch }) {
   scene.background = backs.light;
   scene.environment = studio(renderer);
   scene.environmentIntensity = .68;
+  // i telefoni buttano via la scena quando si cambia app: al ritorno si rifanno i riflessi e si ridisegna
+  canvas.addEventListener('webglcontextrestored', () => { scene.environment = studio(renderer); resize(); onRestore?.(); });
   const key = new DirectionalLight(0xffffff, 1.5); key.position.set(-3, 5, 4); scene.add(key);
   // luce che segue la camera: la faccia inquadrata resta sempre bianca
   const fill = new DirectionalLight(0xffffff, .75); scene.add(fill, fill.target);
@@ -130,7 +132,7 @@ export async function createScene(canvas, { touch }) {
     const dive = Math.min(1, Math.max(0, (p - .76) / .12));
     const portrait = cam.aspect < 1;
     // in verticale serve più distanza perché il visore stia nella larghezza
-    const fit = portrait ? lerp(Math.max(1, .92 / cam.aspect), 1, dive) : 1;
+    const fit = portrait ? lerp(Math.max(1, 1.02 / cam.aspect), 1, dive) : 1;
     const d = Math.exp(lerp(Math.log(a[3]), Math.log(b[3]), k)) * fit;
     tgt.set(lerp(a[4][0], b[4][0], k), lerp(a[4][1], b[4][1], k), lerp(a[4][2], b[4][2], k));
     cam.position.set(tgt.x + Math.sin(az) * Math.cos(el) * d, tgt.y + Math.sin(el) * d, tgt.z + Math.cos(az) * Math.cos(el) * d);
