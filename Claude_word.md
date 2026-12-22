@@ -308,6 +308,9 @@ Il repo ha cambiato natura più volte. In ordine:
 - Seconda passata: eliminati i vecchi file Bootstrap (`css js img fonts html vendor`); **tema chiaro/scuro** e **lingua**
   automatici dal dispositivo + pulsanti; **bordo a lente** nel passaggio tra progetti; tolto il promo GXR; rinominati
   "Repaint Reality" e "Custom 3D Interactions"; nuova sezione **"Lavoro fianco a fianco con l'AI"** (Claude).
+- Terza passata: riquadro **lavoro attuale** (dal 2023 in Accurate, R&D, sede di Cesena: XR/VR in Unity, avatar AI con
+  MetaHuman + Unreal Engine, video AI), loghi SVG inline, "The Room of Tech Innovations" chiuso nel 2023, sezione Lingue
+  (italiano madrelingua, inglese B2, giapponese in studio per la prima certificazione).
 
 ---
 
