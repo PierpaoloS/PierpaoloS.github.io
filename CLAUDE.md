@@ -63,14 +63,14 @@ serves them directly. `.nojekyll` is present so Pages serves files as-is.
   History API must always be called as **`window.history`**, never bare `history`.
   Current screens:
   ```
-  ['home','hub','setup','study','done','list','cards','ripasso','build','draw','reading','stories','story','mixed','yoon','dict']
+  ['home','hub','setup','study','done','list','cards','ripasso','build','draw','reading','stories','story','mixed','yoon','dict','calendar','quiz']
   ```
-  The home shows only the **3 section cards** (Parole/Kana/GENKI); tapping one opens the **`#hub`**
+  The home shows only the **4 section cards** (Parole/Kana/GENKI/Date, ore e prezzi); tapping one opens the **`#hub`**
   screen (`openSection`/`renderHub`/`hubAction`, config in `const SECTIONS`) with that section's
   sub-exercises as `row-btn`s. All back arrows call `window.history.back()` (step back one screen,
   i.e. to the hub they came from) — the popstate handler re-renders. `studyClose`/done still go home.
-- **Decks** (`prefs.deck`): `'w'` = Parole/words, `'kk'` = Kana, `'g'` = GENKI.
-  `activeDeck()` maps → `'w'` / `'kana'` / `'g'`. Kana items are tagged `d:'h'` (hiragana) or
+- **Decks** (`prefs.deck`): `'w'` = Parole/words, `'kk'` = Kana, `'g'` = GENKI, `'c'` = Date, ore e prezzi.
+  `activeDeck()` maps → `'w'` / `'kana'` / `'g'` / `'c'`. Kana items are tagged `d:'h'` (hiragana) or
   `d:'k'` (katakana).
 - **State & persistence** (localStorage keys):
   - `kotoba-swipe-v1` — study status per card (`state.s`): each card id → `'k'` (la so / known),
@@ -126,6 +126,17 @@ Content is authored as **raw template strings** parsed by `buildItems()`:
 
 ## 5. The Kotoba app — features (current)
 
+- **GENKI: words / phrases** — `#kindSeg` in the GENKI setup (pref `prefs.gkind` all/w/f). Each GENKI item has `fr`
+  (true = phrase), set by `gkPhrase()`: themes containing "Frasi" + the `GK_PHR` list. New phrases: put them under a
+  `#… Frasi` theme.
+- **"Date, ore e prezzi"** (4th home section, deck `'c'`, purple `.t-date`): 100 cards built by `pushCalItems()` in 5
+  categories `CAL_CATS` (wd weekdays, mo months, md days of month, hr = `ORARI`, yen), ids `c:<cat>:<kanji>`, chosen in
+  the setup (`prefs.cch`, empty = all). `n` = value (null for the question words, which the quiz skips), `irr` =
+  irregular, `trap` = typical wrong reading. "Leggere orari e prezzi" lives in this hub now.
+  - **`#calendar`**: *Guarda* = month grid in Japanese (`calFmt` kana/kanji, irregular in pink, tap a day = full date)
+    and *Trova la data* = game month → day → weekday (`find`, `prefs.findDir` j/i).
+  - **`#quiz`**: 4 options, categories `prefs.quizCats`, direction `prefs.quizDir` mix/j/i, look-alike distractors
+    `QZ_TWINS`, wrong ones come back after 3. Records in `prefs.calRec {find, quiz}`; no effect on the swipe status.
 - **Swipe study** (`#study`): flip cards; **swipe right = la so** (`decide('k')`), **swipe left =
   da ripassare** (`decide('l')`). Keyboard: →/← decide, Space/↑/↓ flip, `m` = mai vista, Backspace
   = undo. The X/✓ buttons were removed (swipe-only); the bottom action row is **Indietro · Gira ·
@@ -224,7 +235,7 @@ Content is authored as **raw template strings** parsed by `buildItems()`:
   (no PDF on disk).
 - **Elenco** (`#list`) and **Le mie parole** (`#cards`); Export/Import JSON backup.
 - Home section buttons are tinted by section color: **Parole `#2B9FDA`**, **Kana `#FF6F9F`**,
-  **GENKI `#4FA07A`** (`.t-parole` / `.t-kana` / `.t-genki`).
+  **GENKI `#4FA07A`**, **Date `#7461CF`** (`.t-parole` / `.t-kana` / `.t-genki` / `.t-date`).
 
 ## 6. Deploying changes
 

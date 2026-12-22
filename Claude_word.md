@@ -326,6 +326,12 @@ Il repo ha cambiato natura più volte. In ordine:
 - **Rotazione fluida su smartphone**: 200 fotogrammi distribuiti sul movimento, fusi tra loro, caricamento progressivo; meno lavoro per ogni schermata.
 - **Clip vere nei 7 progetti AR** (`tools/encode-ar.py`) al posto delle immagini; Hotel Room Viewer descritto come app per immagini a 360°.
 
+- *(commit successivo, 2026-12-22)* — **Nuova sezione «Date, ore e prezzi»** (4ª card nella home, mazzo `c`, 100 card):
+  giorni della settimana, mesi, giorni del mese 1-31, orari e prezzi, tutti insieme o per categoria. **Calendario** in
+  giapponese (かな/漢字, irregolari in rosa) con il gioco **Trova la data** (mese → giorno → giorno della settimana, due
+  versi) e **Quiz** a 4 risposte con trappole tipiche (さんひゃく, よんがつ…); serie e record separati. «Leggere orari e
+  prezzi» spostato qui da GENKI. **GENKI**: scelta Parole e frasi / Solo parole (219) / Solo frasi (55). EN completo.
+
 ---
 
 ## 6. Stato attuale (aggiornato 2026-12-22)
@@ -336,9 +342,9 @@ Il repo ha cambiato natura più volte. In ordine:
 - **`/kotoba/`:** Kotoba Swipe, PWA monofile. Mazzi: **Parole** (`w`), **Kana** (`kk` → hiragana+
   katakana a gruppi, **solo gojūon+dakuten = 71+71**, yōon spostati fuori), **GENKI** (`g`, ~173
   card → ora 274: Lezione 1, Uso comune, Lezione 2 fino a p.65/66, Numeri e saluti, Lezione 3 pp. 84-88).
-- **Home:** solo i **3 blocchi** (Parole/Kana/GENKI); ognuno apre un **hub** con le sue sottosezioni.
+- **Home:** solo i **4 blocchi** (Parole/Kana/GENKI/Date, ore e prezzi); ognuno apre un **hub** con le sue sottosezioni.
 - **Sezioni/schermi:** `home, hub, setup, study, done, list, cards, ripasso, build, draw, reading,
-  stories, story, mixed, yoon, dict`.
+  stories, story, mixed, yoon, dict, calendar, quiz`.
 - **Feature principali attive:** studio a swipe (una mano, toggle R romaji), setup/filtri con
   gruppi e %, esercizi **Scrivi** (bidirezionale, hiragana + katakana a/ka/sa/ta/na/ha/ma/ra/wa),
   **Miscuglio** (Scrivi con hiragana + katakana mischiati; Scrivi e Miscuglio hanno serie + record
@@ -346,6 +352,7 @@ Il repo ha cambiato natura più volte. In ordine:
   lette/da leggere: 4 fumetti a pagine, 10 storie lunghe hira+kata, 28 storie brevi; tap-parola
   con romaji/traduzione/entrambi), **Frasi miste** (hira+kata), **Pronunce (yōon)** (parole a swipe + ripasso),
   **Dizionario** (con tastiera hiragana), **Ripasso GENKI** (schede Grammatica/Frasi/Tabelle, Lezione 1 + 2 fino a p.65/66 + Lezione 3 pp. 84-88),
+  **Date, ore e prezzi** (card a categorie, Calendario + Trova la data, Quiz), filtro parole/frasi in GENKI,
   **Le mie parole**, Export/Import JSON, **toggle lingua IT/EN** completo, tema chiaro/scuro,
   ombre profonde per dare rilievo ai blocchi.
 - **APK Android (TWA):** v1.0.2 (versionCode 3), apre `/kotoba/`, aggiornamenti contenuto senza

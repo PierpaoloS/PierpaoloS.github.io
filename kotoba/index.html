@@ -88,10 +88,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
 .deck.words{background:#2B9FDA}
 .deck.kana{background:#FF6F9F}
 .deck.genki{background:#4FA07A}
+.deck.date{background:#7461CF}
 .deck .deco{position:absolute;border-radius:50%;pointer-events:none}
 .deck.words .deco{width:220px;height:220px;right:-70px;bottom:-110px;background:#52BDEB}
 .deck.kana .deco{width:220px;height:220px;right:-70px;bottom:-110px;background:#FF8FB5}
 .deck.genki .deco{width:220px;height:220px;right:-70px;bottom:-110px;background:#6FBE98}
+.deck.date .deco{width:220px;height:220px;right:-70px;bottom:-110px;background:#9384E0}
 .deck .head{position:relative;display:flex;align-items:center;gap:14px}
 .deck .head div{flex:1;min-width:0}
 .deck h2{font-family:var(--display);font-size:28px;font-weight:700;margin:0;line-height:1.1}
@@ -118,6 +120,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
 .row-btn.t-parole{background:#2B9FDA}
 .row-btn.t-kana{background:#FF6F9F}
 .row-btn.t-genki{background:#4FA07A}
+.row-btn.t-date{background:#7461CF}
+.row-btn.t-date b{color:#fff}
+.row-btn.t-date span{color:rgba(255,255,255,.88)}
+.row-btn.t-date .ic{background:rgba(255,255,255,.22);color:#fff}
 .row-btn.t-parole b,.row-btn.t-kana b,.row-btn.t-genki b{color:#fff}
 .row-btn.t-parole span,.row-btn.t-kana span,.row-btn.t-genki span{color:rgba(255,255,255,.85)}
 .row-btn.t-parole .ic,.row-btn.t-kana .ic,.row-btn.t-genki .ic{background:rgba(255,255,255,.22);color:#fff}
@@ -414,6 +420,54 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
 .rt .w{font-family:var(--display);font-weight:800;white-space:nowrap}
 .rt tr.irr .jp,.rt tr.irr .ro,.rt td.irr .jp,.rt td.irr .ro{color:var(--sakura)}
 .rt .tag{font-size:11px;font-weight:800;color:var(--sakura);margin-left:4px}
+/* calendario e quiz */
+.block.off{opacity:.45}
+.cal-card{background:var(--surface);border-radius:24px;box-shadow:var(--shadow);padding:14px 5px 8px}
+.cal-head{display:flex;align-items:center;gap:8px;padding:0 6px 10px}
+.cal-head .icon-btn{flex:none;box-shadow:none;background:var(--surface2)}
+.cal-title{flex:1;text-align:center;min-width:0}
+.cal-title b{display:block;font-family:var(--jp);font-size:24px;font-weight:800;line-height:1.2}
+.cal-title span{font-size:13px;font-weight:700;color:var(--muted)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.cal-wd{text-align:center;padding:4px 0 6px;font-weight:800;font-size:12px;color:var(--muted);line-height:1.25}
+.cal-wd .jp{display:block;font-size:16px;color:var(--ink)}
+.cal-wd.sun,.cal-wd.sun .jp{color:var(--learn)} .cal-wd.sat,.cal-wd.sat .jp{color:var(--ramune)}
+.cal-day{min-width:0;min-height:62px;border-radius:12px;background:var(--surface2);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;padding:5px 0;line-height:1.2;color:var(--ink)}
+.cal-day .num{font-family:var(--display);font-weight:700;font-size:13px;color:var(--muted)}
+.cal-day .kana{font-family:var(--jp);font-weight:700;font-size:min(2.7vw,13px);white-space:nowrap}
+.cal-day .kana i{display:block;font-style:normal}
+.cal-day .kan{font-family:var(--jp);font-weight:800;font-size:min(3.6vw,17px);white-space:nowrap;margin-top:3px}
+.cal-day.only{justify-content:center}
+.cal-day.only .num{font-size:19px;color:var(--ink)}
+.cal-day.irr .kana,.cal-day.irr .kan,.cal-mon.irr{color:var(--sakura)}
+.cal-day.today{box-shadow:inset 0 0 0 2px var(--yuzu)}
+.cal-day.sel{box-shadow:inset 0 0 0 2.5px var(--ramune);background:var(--ramune-soft)}
+.cal-day.bad,.cal-mon.bad,.qz-opt.bad{background:var(--learn-soft)!important;color:var(--learn)}
+.cal-day.good,.cal-mon.good,.qz-opt.good{background:var(--known-soft)!important;color:var(--known)}
+.cal-info{background:var(--surface);border-radius:22px;box-shadow:var(--shadow);padding:16px 18px;text-align:center}
+.cal-info .jp{display:block;font-family:var(--jp);font-weight:800;font-size:21px;line-height:1.45}
+.cal-info .kj{display:block;font-family:var(--jp);font-weight:700;font-size:16px;color:var(--muted)}
+.cal-info .ro{display:block;font-family:var(--display);font-weight:600;font-size:15px;color:var(--ramune);margin-top:3px}
+.cal-info .it{display:block;font-weight:700;font-size:14px;color:var(--muted);margin-top:3px}
+.cal-mons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cal-mons.wd{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cal-mon{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:12px 4px;font-weight:800;font-size:15px;text-align:center;min-width:0}
+.cal-mon.jp{font-family:var(--jp)}
+.cal-mon small{display:block;font-family:var(--body);font-size:12px;font-weight:700;color:var(--muted)}
+.cal-mon[aria-pressed="true"]{box-shadow:inset 0 0 0 2.5px var(--ramune);background:var(--ramune-soft)}
+.qz-ask{background:var(--surface);border-radius:28px;box-shadow:var(--shadow);padding:24px 16px;text-align:center;min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.qz-ask small{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.qz-ask b{font-family:var(--display);font-size:32px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.qz-ask b.jp{font-family:var(--jp)}
+.qz-ask .rv{font-weight:700;font-size:15px;color:var(--ramune)}
+.qz-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qz-opt{background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:18px 6px;min-height:68px;font-weight:800;font-size:17px;line-height:1.35;overflow-wrap:anywhere;color:var(--ink)}
+.qz-opt.jp{font-family:var(--jp)}
+.qz-msg{min-height:22px;text-align:center;font-weight:800;font-size:14px;color:var(--learn);margin:0}
+.qz-msg.ok{color:var(--known)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:var(--surface);box-shadow:var(--shadow);border-radius:999px;padding:9px 14px;font-weight:800;font-size:13px;color:var(--muted)}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .gp-note{font-size:13px;color:var(--muted);font-weight:600;background:var(--surface2);border-radius:12px;padding:9px 12px;line-height:1.5}
 .lvocab{display:flex;flex-direction:column;gap:7px;background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:13px 15px}
 .lvocab span{font-size:14px;font-weight:600;color:var(--muted)}
@@ -521,6 +575,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
       <div class="meter" id="genkiMeter"></div>
       <div class="legend" id="genkiLegend"></div>
     </button>
+    <button class="deck date" id="deckDate">
+      <span class="deco"></span>
+      <div class="head"><div><h2>Date, ore e prezzi</h2><p id="dateSub"></p></div><span class="badge"><span>月</span></span></div>
+      <div class="meter" id="dateMeter"></div>
+      <div class="legend" id="dateLegend"></div>
+    </button>
     <p class="note">Vocabolario diviso in blocchi che seguono l'ordine di studio (circa 2–3 unità per blocco). Durante lo swipe puoi segnare «Mai vista» le parole che non hai mai incontrato: finiscono in un gruppo a parte.</p>
   </section>
 
@@ -544,6 +604,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
       <button data-kk="h">Hiragana</button><button data-kk="k">Katakana</button>
     </div>
     <div class="summary" id="summary"></div>
+    <p class="label" id="kindLabel" hidden>Cosa studiare</p>
+    <div class="seg" id="kindSeg" hidden></div>
     <p class="label" id="blocksLabel">Blocchi</p>
     <div class="blocks" id="blocks"></div>
     <p class="label">Gruppo</p>
@@ -595,7 +657,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
       <h1>Elenco</h1>
     </div>
     <div class="seg" id="listSeg">
-      <button data-d="w">Parole</button><button data-d="kana">Hiragana</button><button data-d="g">GENKI</button>
+      <button data-d="w">Parole</button><button data-d="kana">Hiragana</button><button data-d="g">GENKI</button><button data-d="c">Date</button>
     </div>
     <input class="search" id="search" type="search" placeholder="Cerca in giapponese, romaji o italiano…" autocomplete="off">
     <p class="note">Tocca l'etichetta per cambiare gruppo: Nuova → Da imparare → La so → Mai vista. Le "Mai vista" restano in un gruppo a parte (fuori dagli altri, incluse solo nel Mix).</p>
@@ -731,6 +793,28 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
       <button class="tool" id="readNext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Avanti</button>
     </div>
     <p class="note">Le letture irregolari (4時 yoji, 9時 kuji; 300 さんびゃく, 600 ろっぴゃく, 1000 せん…) sono quelle che fanno inciampare: ripetile finché diventano automatiche.</p>
+  </section>
+
+  <!-- CALENDARIO -->
+  <section class="screen" id="calendar" hidden>
+    <div class="bar">
+      <button class="icon-btn" id="calBack" aria-label="Indietro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1>Calendario</h1>
+    </div>
+    <div class="seg" id="calSeg"><button data-cm="view">Guarda</button><button data-cm="find">Trova la data</button></div>
+    <div id="calBox" style="display:flex;flex-direction:column;gap:14px"></div>
+  </section>
+
+  <!-- QUIZ DATE, ORE, PREZZI -->
+  <section class="screen" id="quiz" hidden>
+    <div class="bar">
+      <button class="icon-btn" id="quizBack" aria-label="Indietro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1>Quiz</h1>
+      <span class="hb-count" id="quizScore"></span>
+    </div>
+    <div class="chips" id="quizCats"></div>
+    <div class="seg" id="quizDir"></div>
+    <div id="quizBox" style="display:flex;flex-direction:column;gap:14px"></div>
   </section>
 
   <!-- STORIE E FUMETTI: lista -->
@@ -1962,6 +2046,53 @@ Tシャツ||maglietta|tii shatsu
 ええ、いいですね。||sì, buona idea!|ee, ii desu ne
 `;
 
+// GENKI: frasi (x.fr) = argomenti "Frasi" + queste espressioni di Uso comune; tutto il resto = parole
+const GK_WORD_IN_PHR = new Set(['えいご','くじ']);
+const GK_PHR = new Set(['もっと ゆっくり','たべたいです','ぜんぶ おいしいです','すわりますか','どこで はらいますか','カードで はらえますか','なんかいですか','ごみばこは いっかいです',
+  'もう いいですか','すみません、とおります','いっしょに しゃしんを とっても いいですか','この ドレスは とても すてきです','あかが だいすきです']);
+const gkPhrase = (theme,jp) => GK_PHR.has(jp) || (theme.includes('Frasi') && !GK_WORD_IN_PHR.has(jp));
+
+/* ---------- date, ore e prezzi (mazzo 'c') ---------- */
+// n = valore, irr = lettura irregolare, trap = lettura sbagliata tipica (solo come trappola nel quiz)
+const CAL_CATS = [
+  {k:'wd', name:'Giorni della settimana'}, {k:'mo', name:'Mesi'}, {k:'md', name:'Giorni del mese'}, {k:'hr', name:'Orari'}, {k:'yen', name:'Prezzi'}];
+const KN = ['','一','二','三','四','五','六','七','八','九'];
+const kanjiNum = n => { let r=''; [[10000,'万'],[1000,'千'],[100,'百'],[10,'十']].forEach(([v,k])=>{ const d=Math.floor(n/v); n%=v; if(d) r+=((d>1||v===10000)?KN[d]:'')+k; }); return r+KN[n]; };
+// da lunedì a domenica
+const CAL_WD = [['月曜日','げつようび','lunedì'],['火曜日','かようび','martedì'],['水曜日','すいようび','mercoledì'],['木曜日','もくようび','giovedì'],['金曜日','きんようび','venerdì'],['土曜日','どようび','sabato'],['日曜日','にちようび','domenica']];
+const CAL_MO = [['いちがつ','gennaio'],['にがつ','febbraio'],['さんがつ','marzo'],['しがつ','aprile','よんがつ'],['ごがつ','maggio'],['ろくがつ','giugno'],['しちがつ','luglio',''],['はちがつ','agosto'],['くがつ','settembre','きゅうがつ'],['じゅうがつ','ottobre'],['じゅういちがつ','novembre'],['じゅうにがつ','dicembre']];
+// giorni del mese, già divisi in pezzi (così vanno a capo bene nelle caselle)
+const CAL_MD = (()=>{
+  const irr=['','ついたち','ふつか','みっか','よっか','いつか','むいか','なのか','ようか','ここのか','とおか'];
+  const u=['','いち','に','さん','よっか','ご','ろく','しち','はち','く'], out=[null];
+  for(let n=1;n<=31;n++){
+    if(n<=10){ out.push([irr[n]]); continue; }
+    if(n===20){ out.push(['はつか']); continue; }
+    const t=Math.floor(n/10), d=n%10, tens = t===1?['じゅう']:t===2?['にじゅう']:['さん','じゅう'];
+    out.push([...tens, d===4?'よっか':(u[d]+'にち')]);
+  }
+  return out;
+})();
+const MD_IRR = n => n<=10 || n===14 || n===20 || n===24;
+const MD_TRAP = {1:'いちにち',2:'ににち',3:'さんにち',4:'よんにち',5:'ごにち',6:'ろくにち',8:'はちにち',9:'きゅうにち',10:'じゅうにち',14:'じゅうよんにち',20:'にじゅうにち',24:'にじゅうよんにち'};
+const YEN = [[100,'ひゃく'],[200,'にひゃく'],[300,'さんびゃく','さんひゃく'],[400,'よんひゃく'],[500,'ごひゃく'],[600,'ろっぴゃく','ろくひゃく'],[700,'ななひゃく'],[800,'はっぴゃく','はちひゃく'],[900,'きゅうひゃく'],
+  [1000,'せん','いちせん'],[2000,'にせん'],[3000,'さんぜん','さんせん'],[4000,'よんせん'],[5000,'ごせん'],[6000,'ろくせん'],[7000,'ななせん'],[8000,'はっせん','はちせん'],[9000,'きゅうせん'],[10000,'いちまん','まん'],
+  [150,'ひゃくごじゅう'],[380,'さんびゃくはちじゅう'],[680,'ろっぴゃくはちじゅう'],[1200,'せんにひゃく'],[1500,'せんごひゃく'],[3800,'さんぜんはっぴゃく'],[8600,'はっせんろっぴゃく']];
+const mdIt = n => `il ${n}${n===1?'°':''} del mese`;
+function pushCalItems(){
+  const add=(c,jp,kana,it,o)=>ITEMS.push(Object.assign({id:'c:'+c+':'+jp, d:'c', c, theme:CAL_CATS.find(x=>x.k===c).name, jp, kana, ro:romaji(kana), it}, o||{}));
+  CAL_WD.forEach((w,i)=>add('wd',w[0],w[1],w[2],{n:i}));
+  add('wd','何曜日','なんようび','che giorno della settimana?');
+  CAL_MO.forEach((m,i)=>add('mo',kanjiNum(i+1)+'月',m[0],m[1],{n:i+1,irr:m.length>2,trap:m[2]}));
+  add('mo','何月','なんがつ','che mese?');
+  for(let n=1;n<=31;n++) add('md',kanjiNum(n)+'日',CAL_MD[n].join(''),mdIt(n),{n,irr:MD_IRR(n),trap:MD_TRAP[n]});
+  add('md','何日','なんにち','che giorno del mese?');
+  ORARI.forEach((o,i)=>add('hr',o.kanji,o.hira,o.west,{n:i,irr:/^(4|7|9):/.test(o.west),trap:o.west==='4:00'?'よんじ':o.west==='9:00'?'きゅうじ':''}));
+  add('hr','何時','なんじ','che ore sono?');
+  YEN.forEach(y=>add('yen',kanjiNum(y[0])+'円',y[1]+'えん',y[0].toLocaleString('de-DE')+' yen',{n:y[0],irr:!!y[2],trap:y[2]?y[2]+'えん':'',ro:romaji(y[1])+' en'}));
+  add('yen','いくら','いくら','quanto costa?');
+}
+
 const ITEMS = [], BLOCKS = [], GENKI_CHAPTERS = [];
 let WORD_MEAN=null;
 let WORDS = [], BUILTIN_BLOCKS = [];
@@ -2043,8 +2174,9 @@ function buildItems(){
     if(line[0]==='#'){ gt=line.slice(1).trim(); return; }
     let gci=GENKI_CHAPTERS.indexOf(gch); if(gci<0) gci=GENKI_CHAPTERS.push(gch)-1;
     const f=line.split('|'), jp=f[0], kana=f[1]||f[0];
-    ITEMS.push({id:'g:'+jp, d:'g', theme:gt, gc:gci, jp, kana, ro:f[3]||romaji(kana), it:f[2]});
+    ITEMS.push({id:'g:'+jp, d:'g', theme:gt, gc:gci, jp, kana, ro:f[3]||romaji(kana), it:f[2], fr:gkPhrase(gt,jp)});
   });
+  pushCalItems();
   WORDS = ITEMS.filter(x=>x.d==='w');
   ITEMS.filter(x=>x.d==='j').forEach(k=>{ k.ex = WORDS.filter(w=>w.jp.includes(k.jp)).sort((a,b)=>a.jp.length-b.jp.length).slice(0,4); });
 }
@@ -2066,6 +2198,12 @@ if(!Array.isArray(prefs.kgroups.h)) prefs.kgroups.h=KG_DEFAULT.slice();
 if(!Array.isArray(prefs.kgroups.k)) prefs.kgroups.k=[];
 if(!prefs.hExtV2){ ['ma','ya','ra','wa'].forEach(id=>{ if(!prefs.kgroups.h.includes(id)) prefs.kgroups.h.push(id); }); prefs.hExtV2=1; }
 if(prefs.readFmt==null) prefs.readFmt='all';
+if(!['all','w','f'].includes(prefs.gkind)) prefs.gkind='all';      // GENKI: parole e frasi / solo parole / solo frasi
+if(!Array.isArray(prefs.cch)) prefs.cch=[];                        // categorie scelte per le card (vuoto = tutte)
+if(!Array.isArray(prefs.quizCats)) prefs.quizCats=[];              // idem per il quiz
+if(!['mix','j','i'].includes(prefs.quizDir)) prefs.quizDir='mix';
+if(!['kana','kanji'].includes(prefs.calFmt)) prefs.calFmt='kana';
+if(!['j','i'].includes(prefs.findDir)) prefs.findDir='j';
 if(prefs.writeScript!=='h' && prefs.writeScript!=='k') prefs.writeScript='h';
 if(prefs.lang!=='it' && prefs.lang!=='en') prefs.lang='it';
 if(!prefs.kkStartV1){ if(!prefs.kgroups.k.length) prefs.kgroups.k=['a','ka','sa','ta']; prefs.kkStartV1=1; }
@@ -2269,7 +2407,7 @@ $('langBtn').onclick=()=>{
 };
 
 /* ================= NAV ================= */
-const screens=['home','hub','setup','study','done','list','cards','ripasso','build','draw','reading','stories','story','mixed','yoon','dict'];
+const screens=['home','hub','setup','study','done','list','cards','ripasso','build','draw','reading','stories','story','mixed','yoon','dict','calendar','quiz'];
 let current='home', navDepth=0;
 function _show(name){ screens.forEach(s=>$(s).hidden = s!==name); current=name; window.scrollTo(0,0); hideWtip(); }
 function renderFor(name){
@@ -2287,6 +2425,8 @@ function renderFor(name){
   else if(name==='stories') renderStoriesList();
   else if(name==='story') renderStory();
   else if(name==='mixed') renderMixed();
+  else if(name==='calendar') renderCal();
+  else if(name==='quiz'){ if(quiz) renderQuiz(); }
 }
 // Tasto "Indietro" (Android/browser): naviga tra le schermate invece di uscire dall'app.
 function show(name){
@@ -2313,6 +2453,9 @@ function renderHome(){
   $('kanaSub').textContent = `${ITEMS.filter(x=>x.d==='h').length} hiragana · ${ITEMS.filter(x=>x.d==='k').length} katakana`;
   $('genkiSub').textContent = `${cg.t} ${L('card')}`;
   meter($('wordsMeter'),$('wordsLegend'),cw); meter($('kanaMeter'),$('kanaLegend'),ck); meter($('genkiMeter'),$('genkiLegend'),cg);
+  const cc=counts(ITEMS.filter(x=>x.d==='c'));
+  $('dateSub').textContent = `${cc.t} ${L('card')} · ${L('calendario e quiz')}`;
+  meter($('dateMeter'),$('dateLegend'),cc);
 }
 /* ---------- hub di sezione (home → 3 sezioni → sottosezioni) ---------- */
 const SVG_ = (inner,sw)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw||2.3}" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
@@ -2327,6 +2470,8 @@ const HUB_IC = {
   yoon:'<path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/>',
   ripasso:'<path d="M4 19.5V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h8M8 11h8M8 15h5"/>',
   reading:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5l3.2 2"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/>',
+  quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.4 9.3a2.7 2.7 0 0 1 5.2.9c0 1.8-2.6 2.2-2.6 3.8M12 17h.01"/>',
   mixed:'<rect x="3" y="4" width="18" height="13" rx="3"/><path d="M7 9h10M7 12.5h6"/><path d="M8 17l-2 3"/>',
 };
 const SECTIONS = {
@@ -2345,9 +2490,14 @@ const SECTIONS = {
     {b:'Disegna i kana', s:'Hiragana o katakana: scrivi col dito', act:'draw'},
     {b:'Pronunce', s:'yōon きゃ・しゃ e doppie っ: parole e ripasso', act:'yoon'},
   ]},
-  g:   { title:'GENKI', tint:'t-genki', sub:'Il libro GENKI: card, grammatica e letture.', items:[
-    {b:'Studia con le carte', s:'Swipe: la so / da ripassare', act:'study'},
-    {b:'Ripasso GENKI', s:'Regole di grammatica ed esempi', act:'ripasso'},
+  g:   { title:'GENKI', tint:'t-genki', sub:'Il libro GENKI: card, grammatica e frasi.', items:[
+    {b:'Studia con le carte', s:'Parole e frasi insieme, solo parole o solo frasi', act:'study'},
+    {b:'Ripasso GENKI', s:'Grammatica, frasi pronte e tabelle', act:'ripasso'},
+  ]},
+  c:   { title:'Date, ore e prezzi', tint:'t-date', sub:'Giorni, mesi, numeri del mese, orari e prezzi.', items:[
+    {b:'Studia con le carte', s:'Tutto insieme o solo le categorie che scegli', act:'study'},
+    {b:'Calendario', s:'Il mese scritto in giapponese e il gioco «Trova la data»', act:'calendar'},
+    {b:'Quiz', s:'Quattro risposte, una giusta: batti il tuo record', act:'quiz'},
     {b:'Leggere orari e prezzi', s:'Allena la lettura di 時 e 円', act:'reading'},
   ]},
 };
@@ -2372,6 +2522,8 @@ function hubAction(act){
     case 'mix': startBuild(true); show('build'); break;
     case 'draw': show('draw'); startDraw(); break;
     case 'yoon': show('yoon'); renderYoonChart(); break;
+    case 'calendar': renderCal(); show('calendar'); break;
+    case 'quiz': startQuiz(); show('quiz'); break;
     case 'ripasso': renderRipasso(); show('ripasso'); break;
     case 'reading': show('reading'); startReading(reading?reading.mode:'orari'); break;
   }
@@ -2381,9 +2533,10 @@ $('hubBack').onclick=()=>{ renderHome(); show('home'); };
 $('deckWords').onclick=()=>openSection('w');
 $('deckKana').onclick=()=>openSection('kana');
 $('deckGenki').onclick=()=>openSection('g');
+$('deckDate').onclick=()=>openSection('c');
 
 /* ================= SETUP ================= */
-const activeDeck = () => prefs.deck==='w' ? 'w' : (prefs.deck==='g' ? 'g' : 'kana');
+const activeDeck = () => prefs.deck==='w' ? 'w' : ((prefs.deck==='g'||prefs.deck==='c') ? prefs.deck : 'kana');
 const GROUPS = [
   {k:'l', cls:'g-l', name:'Da imparare', sub:'Quelle scartate a sinistra'},
   {k:'n', cls:'g-n', name:'Nuove', sub:'Mai studiate qui'},
@@ -2391,8 +2544,11 @@ const GROUPS = [
   {k:'h', cls:'g-x', name:'Mai viste', sub:'Segnate: mai viste'},
   {k:'m', cls:'g-m', name:'Mix', sub:'Tutto, incluse le mai viste'}
 ];
+// card GENKI del tipo scelto: tutte, solo parole ('w') o solo frasi ('f')
+const genkiKind = () => ITEMS.filter(x=>x.d==='g' && (prefs.gkind==='all' || (prefs.gkind==='f')===!!x.fr));
 function selection(deck){
-  if(deck==='g'){ const gc=prefs.gch.filter(i=>i<GENKI_CHAPTERS.length); return ITEMS.filter(x=>x.d==='g' && (!gc.length || gc.includes(x.gc))); }
+  if(deck==='g'){ const gc=prefs.gch.filter(i=>i<GENKI_CHAPTERS.length); return genkiKind().filter(x=>!gc.length || gc.includes(x.gc)); }
+  if(deck==='c') return ITEMS.filter(x=>x.d==='c' && (!prefs.cch.length || prefs.cch.includes(x.c)));
   if(deck==='kana'){ const eh=prefs.kgroups.h||[], ek=prefs.kgroups.k||[]; return ITEMS.filter(x=> (x.d==='h' && eh.includes(x.grp)) || (x.d==='k' && ek.includes(x.grp)) ); }
   const bl = prefs.blocks.filter(b=>b<BLOCKS.length);
   return ITEMS.filter(x=>inDeck(x,deck) && (deck!=='w' || !bl.length || bl.includes(x.b)));
@@ -2406,12 +2562,13 @@ function poolFor(deck, group){
 const DIRS = {
   w:   [['f','Giapponese'],['r','Italiano']],
   g:   [['f','Giapponese'],['r','Italiano']],
+  c:   [['f','Giapponese'],['r','Italiano']],
   kana:[['f','Simbolo'],['r','Romaji']],
   j:   [['f','Kanji'],['r','Significato']]
 };
 function renderSetup(){
   const deck=activeDeck(), isW = deck==='w', isKana = deck==='kana';
-  $('setupTitle').textContent = isW ? L('Parole') : (deck==='g' ? 'GENKI' : (isKana ? (prefs.kkScript==='h'?'Hiragana':'Katakana') : 'Hiragana'));
+  $('setupTitle').textContent = isW ? L('Parole') : (deck==='g' ? 'GENKI' : deck==='c' ? L('Date, ore e prezzi') : (isKana ? (prefs.kkScript==='h'?'Hiragana':'Katakana') : 'Hiragana'));
   $('kkSeg').hidden = !isKana;
   if(isKana){ $('kkSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.kk===prefs.kkScript)); }
 
@@ -2419,13 +2576,16 @@ function renderSetup(){
   const sel = counts(selection(deck));
   const label = isW ? (prefs.blocks.length ? (prefs.blocks.length===1 ? `${L('Blocco')} ${prefs.blocks[0]+1}` : `${prefs.blocks.length} ${L('blocchi scelti')}`) : L('Tutte le parole'))
     : deck==='g' ? (prefs.gch.length ? (prefs.gch.length===1 ? L(GENKI_CHAPTERS[prefs.gch[0]]) : `${prefs.gch.length} ${L('lezioni scelte')}`) : L('Tutte le lezioni'))
+    : deck==='c' ? (prefs.cch.length ? (prefs.cch.length===1 ? L(CAL_CATS.find(c=>c.k===prefs.cch[0]).name) : `${prefs.cch.length} ${L('categorie scelte')}`) : L('Tutte le categorie'))
     : isKana ? (`${(prefs.kgroups.h||[]).length} ${L('gruppi hiragana')} + ${(prefs.kgroups.k||[]).length} katakana`) : 'Hiragana';
   $('summary').innerHTML = `${ring(sel.pct,64)}<div class="txt"><b>${esc(label)}: ${sel.pct}% ${L('appreso')}</b><span>${sel.k} ${L('la so')} · ${sel.l} ${L('da imparare')} · ${sel.n} ${L('nuove')}</span></div>`;
 
   // blocchi (parole) / lezioni (GENKI) / gruppi (kana)
-  const showBlocks = isW || deck==='g' || isKana;
+  const showBlocks = true;
+  $('kindLabel').hidden = $('kindSeg').hidden = deck!=='g';
+  if(deck==='g') $('kindSeg').innerHTML = [['all','Parole e frasi'],['w','Solo parole'],['f','Solo frasi']].map(([k,l])=>`<button data-kind="${k}" aria-pressed="${prefs.gkind===k}">${L(l)}</button>`).join('');
   $('blocksLabel').hidden = !showBlocks; $('blocks').hidden = !showBlocks;
-  $('blocksLabel').textContent = deck==='g' ? L('Lezioni') : (isKana ? L('Gruppi') : L('Blocchi'));
+  $('blocksLabel').textContent = deck==='g' ? L('Lezioni') : deck==='c' ? L('Categorie') : (isKana ? L('Gruppi') : L('Blocchi'));
   const checkSvg = '<span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
   if(isW){
     const all = counts(WORDS);
@@ -2436,11 +2596,19 @@ function renderSetup(){
     });
     $('blocks').innerHTML = html;
   } else if(deck==='g'){
-    const allG = counts(ITEMS.filter(x=>x.d==='g'));
+    const gk = genkiKind(), allG = counts(gk);
     let html = `<button class="block" data-b="all" aria-pressed="${!prefs.gch.length}">${ring(allG.pct,46)}<span class="txt"><small>${L('Tutte')}</small><b>${L('Tutte le lezioni')}</b><span class="sub">${allG.k} / ${allG.vis} · ${allG.l} ${L('da imparare')}</span></span>${checkSvg}</button>`;
     GENKI_CHAPTERS.forEach((name,i)=>{
-      const c = counts(ITEMS.filter(x=>x.d==='g' && x.gc===i));
-      html += `<button class="block" data-b="${i}" aria-pressed="${prefs.gch.includes(i)}">${ring(c.pct,46)}<span class="txt"><small>${L('Lezione')}</small><b>${esc(L(name))}</b><span class="sub">${c.k} / ${c.vis} · ${c.l} ${L('da imparare')}</span></span>${checkSvg}</button>`;
+      const c = counts(gk.filter(x=>x.gc===i));
+      html += `<button class="block${c.t?'':' off'}" data-b="${i}" aria-pressed="${prefs.gch.includes(i)}">${ring(c.pct,46)}<span class="txt"><small>${L('Lezione')}</small><b>${esc(L(name))}</b><span class="sub">${c.k} / ${c.vis} · ${c.l} ${L('da imparare')}</span></span>${checkSvg}</button>`;
+    });
+    $('blocks').innerHTML = html;
+  } else if(deck==='c'){
+    const all = counts(ITEMS.filter(x=>x.d==='c'));
+    let html = `<button class="block" data-b="all" aria-pressed="${!prefs.cch.length}">${ring(all.pct,46)}<span class="txt"><small>${L('Tutte')}</small><b>${L('Tutte le categorie')}</b><span class="sub">${all.k} / ${all.vis} · ${all.l} ${L('da imparare')}</span></span>${checkSvg}</button>`;
+    CAL_CATS.forEach(C=>{
+      const its=ITEMS.filter(x=>x.d==='c' && x.c===C.k), c=counts(its);
+      html += `<button class="block" data-b="${C.k}" aria-pressed="${prefs.cch.includes(C.k)}">${ring(c.pct,46)}<span class="txt"><small>${its.slice(0,3).map(x=>esc(x.kana)).join('・')}…</small><b>${L(C.name)}</b><span class="sub">${c.k} / ${c.vis} · ${c.l} ${L('da imparare')}</span></span>${checkSvg}</button>`;
     });
     $('blocks').innerHTML = html;
   } else if(isKana){
@@ -2483,11 +2651,18 @@ $('blocks').addEventListener('click',e=>{
     prefs.kgroups = Object.assign({}, prefs.kgroups, {[sc]:en});
     savePrefs(); renderSetup(); return;
   }
+  if(deck==='c'){
+    const k=b.dataset.b;
+    prefs.cch = k==='all' ? [] : prefs.cch.includes(k) ? prefs.cch.filter(x=>x!==k) : [...prefs.cch,k];
+    if(prefs.cch.length===CAL_CATS.length) prefs.cch=[];
+    savePrefs(); renderSetup(); return;
+  }
   const key = deck==='g' ? 'gch' : 'blocks';
   if(b.dataset.b==='all') prefs[key]=[];
   else { const i=+b.dataset.b; prefs[key] = prefs[key].includes(i) ? prefs[key].filter(x=>x!==i) : [...prefs[key],i].sort((a,b)=>a-b); }
   savePrefs(); renderSetup();
 });
+$('kindSeg').addEventListener('click',e=>{ const b=e.target.closest('button[data-kind]'); if(!b) return; prefs.gkind=b.dataset.kind; savePrefs(); renderSetup(); });
 $('groups').addEventListener('click',e=>{ const b=e.target.closest('button[data-g]'); if(!b) return; prefs.group=b.dataset.g; savePrefs(); renderSetup(); });
 $('dirSeg').addEventListener('click',e=>{ const b=e.target.closest('button[data-dir]'); if(!b) return; prefs.dir=b.dataset.dir; savePrefs(); renderSetup(); });
 $('lenSeg').addEventListener('click',e=>{ const b=e.target.closest('button[data-len]'); if(!b) return; prefs.len=+b.dataset.len; savePrefs(); renderSetup(); });
@@ -2505,7 +2680,7 @@ let queue=[], idx=0, history=[], results={}, yoonSession=false;
 function shuffle(a){ a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
 function startSession(items){ queue=items; idx=0; history=[]; results={}; show('study'); applyRo(); renderCard(); }
 
-const DECK_TINT = {w:['var(--ramune-soft)','var(--yuzu-soft)'], h:['var(--sakura-soft)','var(--yuzu-soft)'], k:['var(--yuzu-soft)','var(--ramune-soft)'], j:['var(--known-soft)','var(--sakura-soft)'], g:['var(--known-soft)','var(--ramune-soft)']};
+const DECK_TINT = {c:['var(--ramune-soft)','var(--sakura-soft)'], w:['var(--ramune-soft)','var(--yuzu-soft)'], h:['var(--sakura-soft)','var(--yuzu-soft)'], k:['var(--yuzu-soft)','var(--ramune-soft)'], j:['var(--known-soft)','var(--sakura-soft)'], g:['var(--known-soft)','var(--ramune-soft)']};
 const ST_NAME = {n:'Nuova', l:'Da imparare', k:'La so', h:'Mai vista'};
 const jpSize = s => { const n=[...s].length; return n<=1?150 : n<=2?110 : n<=3?84 : n<=5?64 : n<=8?46 : 36; };
 const itSize = s => s.length<=10?40 : s.length<=20?32 : 26;
@@ -2518,7 +2693,7 @@ function faces(x){
   const top = `<div class="top"><span class="tag">${esc(tagTxt)}</span><span class="status-tag st-${st(x.id)}">${L(ST_NAME[st(x.id)])}</span></div>`;
   const jpBig = `<div class="big" style="font-size:${jpSize(x.jp)}px">${esc(x.jp)}</div>`;
   let front, back;
-  if(x.d==='w'||x.d==='g'){
+  if(x.d==='w'||x.d==='g'||x.d==='c'){
     const itBig = `<div class="big it" style="font-size:${itSize(L(x.it))}px">${esc(L(x.it))}</div>`;
     if(yoonSession){
       // yōon: davanti la parola (leggila), girando romaji + significato
@@ -2629,7 +2804,7 @@ function renderList(){
   const rows=ITEMS.filter(x=>inDeck(x,listDeck) && (!q || [x.jp,x.kana,x.ro,x.it,L(x.it),x.alt,x.on,x.kun].some(v=>v && v.toLowerCase().includes(q))));
   if(!rows.length){ $('listBox').innerHTML=`<div class="empty">${L('Nessun risultato')}</div>`; return; }
   $('listBox').innerHTML = rows.map(x=>{
-    const sub = x.d==='w' ? `B${x.b+1} · ${x.kana!==x.jp?x.kana+' · ':''}${x.ro} — ${L(x.it)}` : x.d==='j' ? `${L(x.it)} · ${x.on||''}${x.kun?' · '+x.kun:''}` : x.d==='g' ? `${L(x.theme)} · ${x.ro}${x.it?' — '+L(x.it):''}` : `${L(x.theme)} · ${x.ro}`;
+    const sub = x.d==='w' ? `B${x.b+1} · ${x.kana!==x.jp?x.kana+' · ':''}${x.ro} — ${L(x.it)}` : x.d==='j' ? `${L(x.it)} · ${x.on||''}${x.kun?' · '+x.kun:''}` : (x.d==='g'||x.d==='c') ? `${L(x.theme)} · ${x.d==='c'&&x.kana!==x.jp?x.kana+' · ':''}${x.ro}${x.it?' — '+L(x.it):''}` : `${L(x.theme)} · ${x.ro}`;
     return `<div class="item"><div class="w"><span class="jp">${esc(x.jp)}</span><small>${esc(sub)}</small></div><button class="status-tag st-${st(x.id)}" data-id="${esc(x.id)}">${L(ST_NAME[st(x.id)])}</button></div>`;
   }).join('');
 }
@@ -3247,6 +3422,95 @@ Object.assign(TR, {
 "Bevo caffè.": "I drink coffee.",
 "Studio giapponese.": "I study Japanese.",
 "Leggo una rivista.": "I read a magazine."
+});
+Object.assign(TR, {
+"Date, ore e prezzi": "Dates, times and prices",
+"calendario e quiz": "calendar and quiz",
+"Date": "Dates",
+"Cosa studiare": "What to study",
+"Parole e frasi": "Words and phrases",
+"Solo parole": "Words only",
+"Solo frasi": "Phrases only",
+"Categorie": "Categories",
+"Tutte le categorie": "All categories",
+"categorie scelte": "categories selected",
+"Giorni della settimana": "Days of the week",
+"Mesi": "Months",
+"Giorni del mese": "Days of the month",
+"Il libro GENKI: card, grammatica e frasi.": "The GENKI book: cards, grammar and phrases.",
+"Parole e frasi insieme, solo parole o solo frasi": "Words and phrases together, words only or phrases only",
+"Grammatica, frasi pronte e tabelle": "Grammar, ready-made phrases and tables",
+"Giorni, mesi, numeri del mese, orari e prezzi.": "Days, months, dates, times and prices.",
+"Tutto insieme o solo le categorie che scegli": "Everything together or only the categories you pick",
+"Calendario": "Calendar",
+"Il mese scritto in giapponese e il gioco «Trova la data»": "The month written in Japanese and the \"Find the date\" game",
+"Quiz": "Quiz",
+"Quattro risposte, una giusta: batti il tuo record": "Four answers, one right: beat your record",
+"Guarda": "View",
+"Trova la data": "Find the date",
+"Mese prima": "Previous month",
+"Mese dopo": "Next month",
+"Tocca un giorno per leggere la data completa. In rosa le letture irregolari: sono quelle da imparare a memoria.": "Tap a day to read the full date. Irregular readings are in pink: those are the ones to memorise.",
+"1 · Tocca il mese": "1 · Tap the month",
+"2 · Tocca il giorno": "2 · Tap the day",
+"3 · Che giorno della settimana è?": "3 · What day of the week is it?",
+"Data trovata!": "Date found!",
+"Prossima data": "Next date",
+"Leggo il giapponese": "Read Japanese",
+"Cerco in giapponese": "Search in Japanese",
+"Tutto giusto al primo colpo!": "All correct first time!",
+"Trovata! Riprova senza errori per la serie.": "Found! Try again with no mistakes to build a streak.",
+"Misto": "Mixed",
+"Che cosa vuol dire?": "What does it mean?",
+"Come si dice?": "How do you say it?",
+"Giusto!": "Correct!",
+"Sbagliato: la risposta giusta è in verde. Tornerà tra poco.": "Wrong: the right answer is in green. It will come back soon.",
+"che mese?": "what month?",
+"che giorno del mese?": "what day of the month?",
+"che ore sono?": "what time is it?",
+"gennaio": "January",
+"febbraio": "February",
+"marzo": "March",
+"aprile": "April",
+"maggio": "May",
+"giugno": "June",
+"luglio": "July",
+"agosto": "August",
+"settembre": "September",
+"ottobre": "October",
+"novembre": "November",
+"dicembre": "December",
+"il 1° del mese": "the 1st",
+"il 2 del mese": "the 2nd",
+"il 3 del mese": "the 3rd",
+"il 4 del mese": "the 4th",
+"il 5 del mese": "the 5th",
+"il 6 del mese": "the 6th",
+"il 7 del mese": "the 7th",
+"il 8 del mese": "the 8th",
+"il 9 del mese": "the 9th",
+"il 10 del mese": "the 10th",
+"il 11 del mese": "the 11th",
+"il 12 del mese": "the 12th",
+"il 13 del mese": "the 13th",
+"il 14 del mese": "the 14th",
+"il 15 del mese": "the 15th",
+"il 16 del mese": "the 16th",
+"il 17 del mese": "the 17th",
+"il 18 del mese": "the 18th",
+"il 19 del mese": "the 19th",
+"il 20 del mese": "the 20th",
+"il 21 del mese": "the 21st",
+"il 22 del mese": "the 22nd",
+"il 23 del mese": "the 23rd",
+"il 24 del mese": "the 24th",
+"il 25 del mese": "the 25th",
+"il 26 del mese": "the 26th",
+"il 27 del mese": "the 27th",
+"il 28 del mese": "the 28th",
+"il 29 del mese": "the 29th",
+"il 30 del mese": "the 30th",
+"il 31 del mese": "the 31st"
 });
 const GENKI_REVIEW = [
   {
@@ -5128,13 +5392,160 @@ function renderYoonChart(){
 $('yoonStudy').onclick=()=>startYoon();
 $('yoonBack').onclick=()=>{ window.history.back(); };
 
+/* ---------- calendario: guarda + trova la data ---------- */
+const calItem = (c,n) => ITEMS.find(x=>x.d==='c' && x.c===c && x.n===n);
+const calWdOf = d => (d.getDay()+6)%7;                 // 0 = lunedì
+const pickOne = a => a[Math.floor(Math.random()*a.length)];
+let cal=null, find=null; const recSaid={};
+function calRecHit(key, streak){                        // record separati: prefs.calRec {find, quiz}
+  if(streak===1) recSaid[key]=false;                    // «Nuovo record!» una volta sola per serie
+  const r=Object.assign({find:0,quiz:0}, prefs.calRec||{});
+  if(streak<=r[key]) return false;
+  const first=!r[key]; r[key]=streak; prefs.calRec=r; savePrefs();
+  if(first || recSaid[key]) return false; recSaid[key]=true; return true;
+}
+const recBar = (key, streak) => `<div class="hb-rec"><span>${L('Serie')}<b>${streak}</b></span><span class="rec">🏆 ${L('Record')}<b>${(prefs.calRec||{})[key]||0}</b></span></div>`;
+// griglia di un mese; o.head = 'jp'|'it', o.cell(n) = contenuto, o.cls(n) = classi
+function calGrid(y,m,o){
+  const off=calWdOf(new Date(y,m,1)), days=new Date(y,m+1,0).getDate();
+  const head=CAL_WD.map((w,i)=>`<div class="cal-wd${i===5?' sat':i===6?' sun':''}">${o.head==='jp'?`<span class="jp">${w[0][0]}</span>${w[1].replace('ようび','')}`:esc(L(w[2]).slice(0,3))}</div>`).join('');
+  let cells=''; for(let i=0;i<off;i++) cells+='<span></span>';
+  for(let n=1;n<=days;n++) cells+=`<button class="cal-day ${o.cls(n)}" data-day="${n}">${o.cell(n)}</button>`;
+  return `<div class="cal-grid">${head}${cells}</div>`;
+}
+const kanaCell = n => `<span class="kana">${CAL_MD[n].map(p=>`<i>${p}</i>`).join('')}</span>`;
+function dateInfo(d){
+  const M=calItem('mo',d.getMonth()+1), D=calItem('md',d.getDate()), W=calItem('wd',calWdOf(d));
+  const west = prefs.lang==='en' ? `${L(W.it)}, ${L(M.it)} ${d.getDate()}` : `${W.it} ${d.getDate()}${d.getDate()===1?'°':''} ${M.it}`;
+  return `<div class="cal-info"><span class="jp">${M.kana} ${D.kana} ${W.kana}</span><span class="kj">${M.jp}${D.jp} ${W.jp}</span><span class="ro">${M.ro} ${D.ro} ${W.ro}</span><span class="it">${esc(west)}</span></div>`;
+}
+function renderCal(){
+  if(!cal){ const t=new Date(); cal={mode:'view', y:t.getFullYear(), m:t.getMonth(), d:t.getDate()}; }
+  $('calSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.cm===cal.mode));
+  if(cal.mode==='find'){ if(!find) newFind(0); renderFind(); return; }
+  const M=calItem('mo',cal.m+1), t=new Date(), isNow=t.getFullYear()===cal.y && t.getMonth()===cal.m;
+  const grid=calGrid(cal.y,cal.m,{head:'jp',
+    cls:n=>(MD_IRR(n)?'irr ':'')+(n===cal.d?'sel ':'')+(isNow&&n===t.getDate()?'today':''),
+    cell:n=>`<span class="num">${n}</span>`+(prefs.calFmt==='kanji'?`<span class="kan">${kanjiNum(n)}日</span>`:kanaCell(n))});
+  $('calBox').innerHTML = `<div class="seg"><button data-cf="kana" aria-pressed="${prefs.calFmt==='kana'}">かな</button><button data-cf="kanji" aria-pressed="${prefs.calFmt==='kanji'}">漢字</button></div>
+    <div class="cal-card"><div class="cal-head"><button class="icon-btn" data-go="-1" aria-label="${L('Mese prima')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="cal-title"><b>${prefs.calFmt==='kanji'?M.jp:M.kana}</b><span>${M.ro} · ${esc(L(M.it))} ${cal.y}</span></div>
+      <button class="icon-btn" data-go="1" aria-label="${L('Mese dopo')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>${grid}</div>
+    ${dateInfo(new Date(cal.y,cal.m,cal.d))}
+    <p class="note">${L('Tocca un giorno per leggere la data completa. In rosa le letture irregolari: sono quelle da imparare a memoria.')}</p>
+    <p class="label">${L('Mesi')}</p>
+    <div class="cal-mons">${CAL_MO.map((m,i)=>`<button class="cal-mon jp${m.length>2?' irr':''}" data-mon="${i}" aria-pressed="${i===cal.m}">${prefs.calFmt==='kanji'?kanjiNum(i+1)+'月':m[0]}<small>${esc(L(m[1]))}</small></button>`).join('')}</div>`;
+}
+// Trova la data: 0 = mese, 1 = giorno, 2 = giorno della settimana, 3 = finita
+function newFind(streak){
+  const y=new Date().getFullYear(), m=Math.floor(Math.random()*12), last=new Date(y,m+1,0).getDate();
+  // una volta su due un giorno irregolare: sono quelli da allenare
+  const n = Math.random()<.5 ? pickOne([1,2,3,4,5,6,7,8,9,10,14,20,24]) : 1+Math.floor(Math.random()*last);
+  find={d:new Date(y,m,n), step:0, err:0, bad:[], msg:'', streak};
+}
+function renderFind(){
+  const f=find, d=f.d, jp=prefs.findDir==='j', M=calItem('mo',d.getMonth()+1), D=calItem('md',d.getDate());
+  const title = jp ? `${M.kana} ${D.kana}` : (prefs.lang==='en' ? `${L(M.it)} ${d.getDate()}` : `${d.getDate()}${d.getDate()===1?'°':''} ${M.it}`);
+  const ask = ['1 · Tocca il mese','2 · Tocca il giorno','3 · Che giorno della settimana è?','Data trovata!'][f.step];
+  let body='';
+  if(f.step===0) body=`<div class="cal-mons">${CAL_MO.map((m,i)=>`<button class="cal-mon${jp?'':' jp'}${f.bad.includes(i)?' bad':''}" data-f="${i}">${jp?esc(L(m[1])):m[0]}</button>`).join('')}</div>`;
+  else {
+    if(f.step===2) body=`<div class="cal-mons wd">${CAL_WD.map((w,i)=>`<button class="cal-mon jp${f.bad.includes(i)?' bad':''}" data-f="${i}">${w[1]}</button>`).join('')}</div>`;
+    if(f.step===3) body=`${dateInfo(d)}<button class="start" data-next="1">${L('Prossima data')}</button>`;
+    body+=`<div class="cal-card">${calGrid(d.getFullYear(),d.getMonth(),{head:'it',
+      cls:n=>'only '+(f.step>1&&n===d.getDate()?'good':f.step===1&&f.bad.includes(n)?'bad':''),
+      cell:n=>jp?`<span class="num">${n}</span>`:kanaCell(n)})}</div>`;
+  }
+  $('calBox').innerHTML = `<div class="seg"><button data-fd="j" aria-pressed="${jp}">${L('Leggo il giapponese')}</button><button data-fd="i" aria-pressed="${!jp}">${L('Cerco in giapponese')}</button></div>
+    ${recBar('find',f.streak)}
+    <div class="qz-ask"><small>${L(ask)}</small><b class="${jp?'jp':''}">${esc(title)}</b></div>
+    <p class="qz-msg${f.step===3?' ok':''}">${esc(f.msg)}</p>${body}`;
+}
+function findTap(v){
+  const f=find, c=['mo','md','wd'][f.step], x=calItem(c, f.step===0?v+1:v);
+  const right=[f.d.getMonth(), f.d.getDate(), calWdOf(f.d)][f.step];
+  if(v!==right){ if(!f.bad.includes(v)) f.bad.push(v); f.err++; f.streak=0; f.msg=`✗ ${x.kana} (${x.ro}) = ${L(x.it)}`; renderFind(); return; }
+  f.step++; f.bad=[]; f.msg='';
+  if(f.step===3){
+    if(!f.err){ f.streak++; if(calRecHit('find',f.streak)) toast('Nuovo record!'); f.msg=L('Tutto giusto al primo colpo!'); }
+    else f.msg=L('Trovata! Riprova senza errori per la serie.');
+  }
+  renderFind();
+}
+$('calSeg').addEventListener('click',e=>{ const b=e.target.closest('button[data-cm]'); if(!b) return; cal.mode=b.dataset.cm; renderCal(); });
+$('calBox').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return; const D=b.dataset;
+  if(cal.mode==='view'){
+    if(D.cf){ prefs.calFmt=D.cf; savePrefs(); }
+    else if(D.day) cal.d=+D.day;
+    else if(D.go!=null || D.mon!=null){
+      const t=new Date(cal.y, D.go!=null ? cal.m+(+D.go) : +D.mon, 1);
+      cal.y=t.getFullYear(); cal.m=t.getMonth(); cal.d=Math.min(cal.d, new Date(cal.y,cal.m+1,0).getDate());
+    }
+    renderCal(); return;
+  }
+  if(D.fd){ if(D.fd!==prefs.findDir){ prefs.findDir=D.fd; savePrefs(); newFind(find.streak); renderFind(); } }
+  else if(D.next){ newFind(find.streak); renderFind(); }
+  else if(D.f!=null) findTap(+D.f);
+  else if(D.day && find.step===1) findTap(+D.day);
+});
+$('calBack').onclick=()=>{ window.history.back(); };
+
+/* ---------- quiz a scelta multipla ---------- */
+let quiz=null, quizTimer=null;
+// letture che si confondono facilmente: preferite come risposte sbagliate
+const QZ_TWINS = {md:{4:[8,14],8:[4,20],20:[8,2],5:[3,9],3:[6,5],6:[3,7],7:[6,9],9:[5,10],10:[20,9],2:[20,1],1:[2,11],14:[4,24],24:[14,4]}, mo:{4:[7,8],7:[1,4],1:[7,8],9:[6,10],6:[9,5]}, wd:{0:[3,4],1:[2,5],2:[1,3],3:[0,4]}, yen:{300:[800,3000],3000:[300,8000],600:[800,300],800:[600,300],8000:[3000,800]}};
+const quizPool = () => ITEMS.filter(x=>x.d==='c' && x.n!=null && (!prefs.quizCats.length || prefs.quizCats.includes(x.c)));
+const bare = x => x.kana.replace(/^(ごぜん|ごご) /,'');   // 3:00 e 3:00 PM non vanno mai proposti insieme
+function startQuiz(){ clearTimeout(quizTimer); quiz={queue:shuffle(quizPool()), ok:0, tot:0, streak:quiz?quiz.streak:0}; nextQuiz(); }
+function nextQuiz(){
+  clearTimeout(quizTimer);
+  if(!quiz.queue.length) quiz.queue=shuffle(quizPool());
+  const x=quiz.queue.shift(), jp = prefs.quizDir==='mix' ? Math.random()<.5 : prefs.quizDir==='j';
+  const same=ITEMS.filter(y=>y.d==='c' && y.c===x.c && y.n!=null && y.id!==x.id && bare(y)!==bare(x));
+  const tw=((QZ_TWINS[x.c]||{})[x.n]||[]).map(n=>calItem(x.c,n)).filter(Boolean);
+  const wrong=[...new Set([...tw, ...shuffle(same)])].slice(0,3).map(y=>({t:jp?y.it:y.kana}));
+  if(!jp && x.trap) wrong[2]={t:x.trap};
+  quiz.x=x; quiz.jp=jp; quiz.pick=null; quiz.opts=shuffle([{t:jp?x.it:x.kana, ok:1}, ...wrong]);
+  renderQuiz();
+}
+function renderQuiz(){
+  const q=quiz, x=q.x, done=q.pick!=null;
+  $('quizCats').innerHTML=`<button data-qc="all" aria-pressed="${!prefs.quizCats.length}">${L('Tutte')}</button>`+CAL_CATS.map(c=>`<button data-qc="${c.k}" aria-pressed="${prefs.quizCats.includes(c.k)}">${L(c.name)}</button>`).join('');
+  $('quizDir').innerHTML=[['mix','Misto'],['j','Giapponese'],['i','Italiano']].map(([k,l])=>`<button data-qd="${k}" aria-pressed="${prefs.quizDir===k}">${L(l)}</button>`).join('');
+  $('quizScore').textContent=q.tot?`${q.ok} / ${q.tot}`:'';
+  const right=done && q.opts[q.pick].ok;
+  $('quizBox').innerHTML = recBar('quiz',q.streak)+
+    `<div class="qz-ask"><small>${L(q.jp?'Che cosa vuol dire?':'Come si dice?')}</small><b class="${q.jp?'jp':''}">${esc(q.jp?x.kana:L(x.it))}</b>${done?`<span class="rv">${esc(x.jp)} · ${q.jp?'':esc(x.kana)+' · '}${esc(x.ro)}</span>`:''}</div>
+    <div class="qz-opts">${q.opts.map((o,i)=>`<button class="qz-opt${q.jp?'':' jp'}${done?(o.ok?' good':i===q.pick?' bad':''):''}" data-q="${i}"${done?' disabled':''}>${esc(q.jp?L(o.t):o.t)}</button>`).join('')}</div>
+    <p class="qz-msg${right?' ok':''}">${done?L(right?'Giusto!':'Sbagliato: la risposta giusta è in verde. Tornerà tra poco.'):''}</p>
+    ${done?`<button class="start" data-next="1">${L('Avanti')}</button>`:''}`;
+}
+function quizTap(i){
+  const q=quiz; if(q.pick!=null) return;
+  q.pick=i; q.tot++;
+  if(q.opts[i].ok){
+    q.ok++; q.streak++; if(calRecHit('quiz',q.streak)) toast('Nuovo record!');
+    quizTimer=setTimeout(()=>{ if(current==='quiz') nextQuiz(); }, 1300);
+  } else { q.streak=0; q.queue.splice(Math.min(3,q.queue.length),0,q.x); }
+  renderQuiz();
+}
+$('quizCats').addEventListener('click',e=>{ const b=e.target.closest('button[data-qc]'); if(!b) return; const k=b.dataset.qc;
+  prefs.quizCats = k==='all' ? [] : prefs.quizCats.includes(k) ? prefs.quizCats.filter(x=>x!==k) : [...prefs.quizCats,k];
+  if(prefs.quizCats.length===CAL_CATS.length) prefs.quizCats=[];
+  savePrefs(); startQuiz(); });
+$('quizDir').addEventListener('click',e=>{ const b=e.target.closest('button[data-qd]'); if(!b) return; prefs.quizDir=b.dataset.qd; savePrefs(); startQuiz(); });
+$('quizBox').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; if(b.dataset.next) nextQuiz(); else if(b.dataset.q!=null) quizTap(+b.dataset.q); });
+$('quizBack').onclick=()=>{ clearTimeout(quizTimer); window.history.back(); };
+
 /* ---------- dizionario (ricerca significato) ---------- */
-function dictSrc(x){ return x.custom?L('Le mie parole'): x.d==='w'?L('Parole'): x.d==='g'?'GENKI': x.d==='h'?'Hiragana': x.d==='k'?'Katakana':''; }
+function dictSrc(x){ return x.custom?L('Le mie parole'): x.d==='w'?L('Parole'): x.d==='g'?'GENKI': x.d==='c'?L('Date, ore e prezzi'): x.d==='h'?'Hiragana': x.d==='k'?'Katakana':''; }
 function renderDict(){
   const box=$('dictResults'); if(!box) return;
   const q=$('dictInput').value.trim().toLowerCase();
   if(!q){ box.innerHTML=`<div class="empty">${L('Scrivi una parola per cercarne il significato.')}</div>`; return; }
-  const rows=ITEMS.filter(x=>[x.jp,x.kana,x.ro,x.it,L(x.it)].some(v=>v && String(v).toLowerCase().includes(q))).slice(0,80);
+  const rows=ITEMS.filter(x=>[x.jp,x.kana,x.ro,x.it,L(x.it)].some(v=>v && String(v).toLowerCase().includes(q)))
+    .filter((x,i,a)=>x.d!=='c' || !a.some(y=>y.d!=='c' && y.kana===x.kana)).slice(0,80); // niente doppioni con Parole/GENKI
   if(!rows.length){ box.innerHTML=`<div class="empty">${L('Nessun risultato')}</div>`; return; }
   box.innerHTML=rows.map(x=>{
     const reading=[(x.kana&&x.kana!==x.jp)?x.kana:'', x.ro].filter(Boolean).join(' · ');
