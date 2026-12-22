@@ -326,7 +326,7 @@ Il repo ha cambiato natura più volte. In ordine:
 - **Rotazione fluida su smartphone**: 200 fotogrammi distribuiti sul movimento, fusi tra loro, caricamento progressivo; meno lavoro per ogni schermata.
 - **Clip vere nei 7 progetti AR** (`tools/encode-ar.py`) al posto delle immagini; Hotel Room Viewer descritto come app per immagini a 360°.
 
-- *(commit successivo, 2026-12-22)* — **Nuova sezione «Date, ore e prezzi»** (4ª card nella home, mazzo `c`, 100 card):
+- `5943543` (2026-12-22, pushato) — **Nuova sezione «Date, ore e prezzi»** (4ª card nella home, mazzo `c`, 100 card):
   giorni della settimana, mesi, giorni del mese 1-31, orari e prezzi, tutti insieme o per categoria. **Calendario** in
   giapponese (かな/漢字, irregolari in rosa) con il gioco **Trova la data** (mese → giorno → giorno della settimana, due
   versi) e **Quiz** a 4 risposte con trappole tipiche (さんひゃく, よんがつ…); serie e record separati. «Leggere orari e
@@ -336,7 +336,7 @@ Il repo ha cambiato natura più volte. In ordine:
 
 ## 6. Stato attuale (aggiornato 2026-12-22)
 
-- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `2afe102`).
+- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `5943543`).
 - **Root del dominio:** portfolio nuovo (scena 3D del Quest 3 guidata dallo scroll, `assets/`), EN/IT.
 - **`/sticker/`:** prototipo "Sticker Wall" dell'owner, pagina indipendente, adattata al telefono: formati fino a 3×3, scritte scontornate, pannelli scuri; flusso Aggiungi sticker → casella → creazione sul muro col pannello a schede → Paga.
 - **`/kotoba/`:** Kotoba Swipe, PWA monofile. Mazzi: **Parole** (`w`), **Kana** (`kk` → hiragana+
