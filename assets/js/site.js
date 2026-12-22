@@ -7,10 +7,11 @@ const ramp = (v, a, b) => clamp((v - a) / (b - a));
 const ease = t => t * t * (3 - 2 * t);
 const lerp = (a, b, t) => a + (b - a) * t;
 
-// Chi ha le animazioni disattivate nel dispositivo vede la pagina ferma, ma può accenderle col pulsante .motion.
+// Le animazioni partono sempre: molti telefoni le segnalano come "disattivate" solo per il risparmio energetico.
+// A chi le ha disattivate mostriamo però il pulsante .motion per fermarle (e poi per riaccenderle).
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let motionPref = null; try { motionPref = localStorage.getItem('portfolio-motion'); } catch {}
-const reduced = calm && motionPref !== 'on';
+const reduced = calm && motionPref === 'off';
 root.classList.toggle('still', reduced);
 $$('.motion').forEach(b => {
   b.hidden = !calm || (b.dataset.motion === 'on') !== reduced;
@@ -77,7 +78,7 @@ const freeVideos = new IntersectionObserver(es => es.forEach(e => play(e.target,
 addEventListener('touchend', () => $$('video').forEach(v => {
   if (v._want && v.paused) v.play().then(() => { v._on = true; }).catch(() => {});
 }), { passive: true });
-$$('.card video, .mocap video, .contact video').forEach(v => freeVideos.observe(v));
+$$('.card video, .blender video, .contact video').forEach(v => freeVideos.observe(v));
 
 /* ------------------------------------------------ vetro: riflesso sotto il puntatore */
 if (!touch) $$('.glass').forEach(g => {
@@ -89,6 +90,51 @@ if (!touch) $$('.glass').forEach(g => {
   });
   g.addEventListener('pointerleave', () => g.style.setProperty('--shine', 0));
 });
+
+if (small) $$('video[data-poster-s]').forEach(v => { v.poster = v.dataset.posterS; });
+
+/* ------------------------------------------------ sezioni che avanzano con lo scroll: --p da 0 a 1 */
+{
+  const parts = $$('[data-p]').map(el => ({ el, spin: 'spin' in el.dataset, p: -1, seen: false, drag: 0 }));
+  let on = false, last = 0;
+  const goal = el => {
+    if (reduced) return 1;
+    const r = el.getBoundingClientRect();
+    return ramp(innerHeight - (r.top + r.height / 2), 0, innerHeight * .47);
+  };
+  const paint = o => {
+    if (!o.spin) return o.el.style.setProperty('--p', o.p.toFixed(4));
+    const f = ((Math.round(o.p * 26 - 13 + o.drag) % 36) + 36) % 36; // 36 fotogrammi, griglia 6x6; dritto quando è al centro
+    o.el.style.backgroundPosition = `${f % 6 * 20}% ${Math.floor(f / 6) * 20}%`;
+  };
+  const tick = t => {
+    const dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
+    let busy = false;
+    parts.forEach(o => {
+      if (!o.seen) return;
+      const g = o.spin && !reduced ? ramp(innerHeight - o.el.getBoundingClientRect().top, 0, innerHeight + o.el.offsetHeight) : o.spin ? .5 : goal(o.el);
+      if (o.p < 0 || Math.abs(g - o.p) < .001) o.p = g; else { o.p += (g - o.p) * (1 - Math.exp(-dt * 8)); busy = true; }
+      paint(o);
+    });
+    if (busy) requestAnimationFrame(tick); else on = false;
+  };
+  const go = () => { if (!on) { on = true; requestAnimationFrame(tick); } };
+  const io = new IntersectionObserver(es => { es.forEach(e => {
+    const o = parts.find(x => x.el === e.target); o.seen = e.isIntersecting;
+    if (o.seen) o.el.classList.add('near');
+  }); go(); }, { rootMargin: '30% 0px' });
+  parts.forEach(o => {
+    io.observe(o.el);
+    if (!o.spin) return;
+    let x = null;
+    o.el.addEventListener('pointerdown', e => { x = e.clientX; o.el.setPointerCapture(e.pointerId); });
+    o.el.addEventListener('pointermove', e => { if (x === null) return; o.drag -= (e.clientX - x) / 11; x = e.clientX; paint(o); });
+    ['pointerup', 'pointercancel'].forEach(n => o.el.addEventListener(n, () => { x = null; }));
+    o.el.addEventListener('keydown', e => { const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (d) { o.drag += d; paint(o); e.preventDefault(); } });
+  });
+  addEventListener('scroll', go, { passive: true });
+  addEventListener('resize', go);
+}
 
 /* ------------------------------------------------ frecce dello scaffale */
 const shelf = $('#shelf');
@@ -123,7 +169,7 @@ const BEATS = [[-1, -1, .05, .12], [.17, .23, .31, .36], [.40, .46, .53, .58], [
 
 const hasGL = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } };
 
-if (!reduced && hasGL()) live(); else simple();
+if (!reduced) live(); else simple();
 
 function simple() {
   const o = new IntersectionObserver(es => es.forEach(e => play(e.target, e.isIntersecting)), { threshold: .3 });
@@ -140,28 +186,33 @@ function live() {
   $('#work').style.top = `calc(var(--vh) * ${TRIP + .15})`;
 
   // il bordo della lente per i mondi che si aprono a cerchio
-  worlds.slice(1).forEach(w => {
+  worlds.forEach(w => {
     w.rim = document.createElement('div'); w.rim.className = 'rim'; w.rim.innerHTML = '<i></i>';
     w.video.after(w.rim);
   });
 
   // comparsa morbida delle sezioni sotto la scena
   const show = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); show.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
-  $$('.head h2, .phones h2, .phone-row li, .mocap-head > *, .mocap video, .ai-text, .chat, .msg, .intro > *, .now, .cv > *, .contact-card').forEach(el => { el.dataset.in = ''; show.observe(el); });
+  $$('.head h2, .phones h2, .phone-row li, .skills-open .wrap > *, .blender-text > *, .print-text > *, .figure, .premiere-head > *, .ai-text, .chat, .msg, .intro > *, .now, .cv > *, .contact-card').forEach(el => { el.dataset.in = ''; show.observe(el); });
 
   let scene3d = null, cur = -1, H = 1, px = 0, py = 0, sx = 0, sy = 0, running = false, last = 0;
   const measure = () => { H = $('#pin').offsetHeight; };
   const target = () => clamp(-stage.getBoundingClientRect().top / H, 0, LEN);
 
-  import('./scene.js').then(m => m.createScene(canvas, { touch, onRestore: () => wake() })).then(s => {
+  // Senza WebGL, o finché il modello non è arrivato, al posto del 3D si muove la foto del visore: lo scroll funziona comunque.
+  const poster = $('.poster');
+  let sceneError = hasGL() ? '' : 'niente WebGL 2';
+  if (!sceneError) import('./scene.js').then(m => m.createScene(canvas, { touch, onRestore: () => wake() })).then(s => {
     scene3d = s; s.setTheme(root.dataset.theme); s.resize(); cur = -1; root.classList.add('ready'); wake();
   }).catch(err => {
-    // niente 3D (rete o GPU): si torna alla pagina semplice
-    console.warn('Scena 3D non disponibile:', err);
-    dead = true; root.classList.remove('live'); worlds.forEach(w => { w.el.style.cssText = w.card.style.cssText = w.video.style.cssText = ''; });
-    beats.forEach(b => { b.style.cssText = ''; }); simple();
+    sceneError = String(err); console.warn('Scena 3D non disponibile:', err);
   });
-  let dead = false;
+  // pagina#info mostra cosa vede il telefono, per capire i problemi a distanza
+  if (location.hash === '#info') {
+    const b = document.createElement('pre'); b.style.cssText = 'position:fixed;z-index:99;left:8px;right:8px;bottom:8px;margin:0;padding:12px;border-radius:14px;background:#000c;color:#fff;font:13px/1.45 monospace;white-space:pre-wrap;pointer-events:none';
+    document.body.append(b);
+    setInterval(() => { b.textContent = `animazioni: ${calm ? 'disattivate nel dispositivo' : 'attive'}, scelta: ${motionPref}\n3D: ${scene3d ? 'ok' : sceneError || 'in caricamento'}\nscroll: ${cur.toFixed(2)} / ${LEN.toFixed(1)}, schermo ${innerWidth}x${innerHeight} (${H})\nvideo attivi: ${$$('video').filter(v => !v.paused).map(v => v.dataset.clip)}\n${navigator.userAgent}`; }, 300);
+  }
   onTheme = t => { scene3d?.setTheme(t); wake(); };
 
   function layout(s) {
@@ -174,13 +225,22 @@ function live() {
       b.style.visibility = inn * (1 - out) < .01 ? 'hidden' : 'visible';
       b.style.transform = `translateY(calc(${mid} + ${(1 - inn) * 46 - out * 46}px))`;
     });
-    const inStage = s < LEN - .02;
+    const inStage = s < LEN - .02, d3 = !!scene3d;
+    if (!d3) {
+      const wide = innerWidth > 760, k = (a, b) => ease(ramp(trip, a, b));
+      const x = wide ? 20 * k(.1, .24) - 40 * k(.34, .47) + 20 * k(.56, .69) : 0;
+      const y = -(wide ? 8 : 18) * k(.05, .2), z = 1 + .22 * k(.05, .23) + 3.2 * ramp(trip, .76, .97) ** 2;
+      poster.style.opacity = 1 - ramp(trip, .86, .97);
+      poster.style.transform = `translate(-50%,-50%) translate(${x.toFixed(2)}vw,${y.toFixed(2)}vh) perspective(1200px) rotateY(${(26 * k(.1, .24) - 52 * k(.34, .47) + 26 * k(.56, .69)).toFixed(2)}deg) scale(${z.toFixed(3)})`;
+    }
     worlds.forEach((w, i) => {
       const start = i ? TRIP + HOLD + (i - 1) * (OPEN + HOLD) : TRIP - .12 * TRIP;
-      const open = i ? ramp(s, start, start + OPEN) : 1;
+      const lens = i || !d3; // si apre a cerchio (il primo solo se manca il 3D, altrimenti si entra nella lente)
+      const open = i ? ramp(s, start, start + OPEN) : d3 ? 1 : ramp(trip, .8, .98);
       const nextStart = TRIP + HOLD + i * (OPEN + HOLD);
       const covered = i < worlds.length - 1 && s > nextStart + OPEN;
-      if (i) {
+      if (!lens) w.rim.style.visibility = 'hidden';
+      if (lens) {
         w.el.style.visibility = open > 0 && !covered ? 'visible' : 'hidden';
         // la lente si apre dal centro fino a coprire gli angoli
         w.el.style.clipPath = open < 1 ? `circle(${(ease(open) * 80).toFixed(2)}vmax at 50% 50%)` : 'none';
@@ -189,7 +249,7 @@ function live() {
         w.rim.style.visibility = open < 1 ? 'inherit' : 'hidden';
         w.rim.style.transform = `scale(${ease(open).toFixed(4)})`;
         w.video.style.transform = `scale(${lerp(1.35, 1, ease(open)).toFixed(4)})`;
-      } else w.el.style.visibility = covered || trip < .5 ? 'hidden' : 'visible'; // prima non deve trasparire dietro al titolo
+      } else { w.el.style.clipPath = 'none'; w.el.style.opacity = 1; w.video.style.transform = ''; w.el.style.visibility = covered || trip < .5 ? 'hidden' : 'visible'; } // prima non deve trasparire dietro al titolo
       const c = i ? ease(ramp(open, .72, 1)) : ease(ramp(trip, .91, .98));
       w.card.style.opacity = c;
       w.card.style.transform = `translateY(${((1 - c) * 50).toFixed(1)}px)`;
@@ -201,7 +261,6 @@ function live() {
   }
 
   function frame(t) {
-    if (dead) return;
     const dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
     const k = v => 1 - Math.exp(-dt * v); // stessa morbidezza a 60 e a 120 Hz
     const goal = target();
@@ -216,7 +275,7 @@ function live() {
     const busy = cur !== goal || (visible3d && !touch && scene3d && !document.hidden);
     if (busy) requestAnimationFrame(frame); else running = false;
   }
-  function wake() { if (!running && !dead) { running = true; requestAnimationFrame(frame); } }
+  function wake() { if (!running) { running = true; requestAnimationFrame(frame); } }
 
   measure(); wake();
   addEventListener('scroll', wake, { passive: true });

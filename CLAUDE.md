@@ -385,9 +385,10 @@ scroll timeline) and `assets/js/scene.js` (three.js). Concept: **outside the hea
 - **Videos**: `assets/video/<clip>.mp4` + `<clip>-s.mp4` (phones, <800px: **portrait 3:4 crop at full height**, so it stays sharp),
   silent H.264, 6-11 s, ~1-7 MB, poster `assets/img/<clip>.webp`; loaded only when near. Made by `tools/encode-clips.py OUT_DIR`
   (cuts, crops, quality per clip) from the originals in `C:\Users\Pierre\Desktop\Videos` (480 MB, not in git, with the original GLB).
-- **Reduced motion**: device setting on = class `still` on `<html>`, static page, but a button in the hero turns everything on
-  (`.motion`, pref `portfolio-motion`); the opposite button is in the contact links. Blocked autoplay is retried on first touch;
-  a lost WebGL context (phone switching app) is rebuilt in `scene.js`. Bump `?v=` of css/js in `index.html` when they change.
+- **Reduced motion**: animations run by default even when the device asks for less motion (owner's choice: battery savers turn it on); those
+  visitors get a "Stop animations" button (`.motion`, pref `portfolio-motion`=`off`, class `still` = static page). **No WebGL** or model
+  not loaded: `live()` runs anyway, moving `.poster` instead of the 3D. `/#info` shows a diagnostic box for remote phone debugging.
+  Blocked autoplay is retried on first touch; a lost WebGL context is rebuilt. Bump `?v=` of css/js in `index.html` when they change.
 - Phone tests: use real touch events (`Input.dispatchTouchEvent`); `synthesizeScrollGesture` with type `touch` does not scroll headless.
 - `assets/model/quest3.glb` = original via `gltf-transform optimize --compress meshopt --simplify-ratio 0.35
   --texture-compress webp --texture-size 1024` (8.6 MB → 346 KB). `assets/js/three.bundle.js` = three 0.170 + GLTFLoader +
@@ -396,6 +397,9 @@ scroll timeline) and `assets/js/scene.js` (three.js). Concept: **outside the hea
   through a thick glass P: `sp-mark-light|dark.webp` (nav, swapped by `data-tone`), `sp-glass-light|dark.webp` (large; dark one
   above the contacts). *Icon* = flat black letters on a white satin tile (`icon-*.png`, `apple-touch-icon.png`, `favicon.ico`);
   `sp.svg` = flat one-colour version. The glass one is a Cycles render: `python`-in-Blender script `tools/logo-sp.py` (usage inside).
-- **`#mocap`**: motion capture clip (tracked body left, Blender character right) + Blender logo; Blender is stated as basic level.
+- **Skills part** (`#skills`, after the phone apps): Blender (mocap clip as background only, never described; phones use a stacked version of
+  it, robot on top), 3D printing (`.printer`: the figurine grows on the bed), `.spin` (36-frame sprite `critical-fail-360.webp`, drag or scroll),
+  Premiere (`.desk`: one screenshot split in CSS 3D layers). `[data-p]` elements get `--p` 0..1 from the scroll. Sources in
+  `C:\Users\Pierre\Desktop\Videos\NewStuff`; figurine renders: `tools/figurine-extract.py` then `tools/figurine-render.py`.
 - Check phones at 320, 360, 390, 412 px **and in landscape** (844x390): special rules are at the end of `site.css`.
 - The Browser pane throttles `requestAnimationFrame`: measure fps in a real Chrome, not there.

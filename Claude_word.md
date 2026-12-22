@@ -316,7 +316,10 @@ Il repo ha cambiato natura più volte. In ordine:
   nell'icona lettere nere su vetro bianco. Nuova sezione **motion capture** con clip e logo Blender (livello base). Pushato: `d5f69ca`.
 - **Mobile**: con le animazioni disattivate nel telefono il sito restava fermo senza spiegazioni: ora c'è il pulsante "Attiva
   animazioni e video"; ripresa della scena 3D dopo il cambio app, video ritentati al primo tocco, foto del visore durante l'attesa.
-- **Video rifatti dagli originali**: fino a 1080p su desktop, ritaglio verticale per i telefoni (`tools/encode-clips.py`).
+- **Video rifatti dagli originali**: fino a 1080p su desktop, ritaglio verticale per i telefoni (`tools/encode-clips.py`). Pushato: `b90698b`.
+- **Animazioni sempre attive** su mobile (anche con "riduci animazioni" o senza WebGL), pulsante per fermarle, diagnosi con `/#info`.
+- Nuova parte **"Non solo realtà virtuale"**: Blender (mocap solo di sfondo), stampa 3D (miniatura "Critical Fail" che cresce sul piatto
+  e si gira col dito), Premiere (schermata a pannelli).
 
 ---
 
