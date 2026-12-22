@@ -1,494 +1,184 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  
-  <meta name="copyright" content="MACode ID, https://www.macodeid.com/">
-  
-  <title>Serrano Pierpaolo Portfolio</title>
-
-  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-  
-  <link rel="stylesheet" type="text/css" href="themify-icons.css">
-  
-  <link rel="stylesheet" type="text/css" href="css/bootstrap.css">
-
-  <link rel="stylesheet" type="text/css" href="vendor/animate/animate.css">
-  
-  <link rel="stylesheet" type="text/css" href="vendor/owl-carousel/owl.carousel.css">
-  
-  <link rel="stylesheet" type="text/css" href="vendor/perfect-scrollbar/css/perfect-scrollbar.css">
-  
-  <link rel="stylesheet" type="text/css" href="vendor/nice-select/css/nice-select.css">
-  
-  <link rel="stylesheet" type="text/css" href="vendor/fancybox/css/jquery.fancybox.min.css">
-  
-  <link rel="stylesheet" type="text/css" href="css/virtual.css">
-  
-  <link rel="stylesheet" type="text/css" href="css/topbar.virtual.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pierpaolo Serrano, VR, MR and AR developer</title>
+<meta name="description" content="Pierpaolo Serrano builds virtual, mixed and augmented reality experiences with Unity. Based in Padua, Italy.">
+<meta name="theme-color" content="#f3f3f5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pierpaolo Serrano, VR, MR and AR developer">
+<meta property="og:description" content="Virtual, mixed and augmented reality experiences, built with Unity.">
+<meta property="og:url" content="https://pierpaolos.github.io/">
+<meta property="og:image" content="https://pierpaolos.github.io/assets/img/og.jpg">
+<link rel="icon" href="favicon.ico">
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="module" src="assets/js/site.js"></script>
 </head>
-<body class="theme-red">
-  
-  <!-- Back to top button -->
-  <div class="btn-back_to_top">
-    <span class="ti-arrow-up"></span>
-  </div>
-  
+<body data-tone="light">
+<!-- Testi: inglese nell'HTML, italiano nell'attributo data-it (vedi setLang in assets/js/site.js) -->
+<a class="skip" href="#more" data-it="Vai ai progetti">Skip to projects</a>
 
-  
-  <div class="vg-page page-home" id="home" style="background-image: url(img/bg_image_1.png)"> <!-- background Image header -->
-    <!-- Navbar -->
-    <div class="navbar navbar-expand-lg navbar-dark sticky" data-offset="500">
-      <div class="container">
-        <a href="" class="navbar-brand">Online Portfolio</a>
-        <button class="navbar-toggler" data-toggle="collapse" data-target="#main-navbar" aria-expanded="true">
-          <span class="ti-menu"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="main-navbar">
-          <ul class="navbar-nav ml-auto">
-            <li class="nav-item active">
-              <a href="#home" class="nav-link" data-animate="scrolling">Home</a>
-            </li>
-            <li class="nav-item">
-              <a href="#about" class="nav-link" data-animate="scrolling">About</a>
-            </li>
-            <li class="nav-item">
-              <a href="#portfolio" class="nav-link" data-animate="scrolling">Portfolio</a>
-            </li>
-            <li class="nav-item">
-              <a href="#contact" class="nav-link" data-animate="scrolling">Contact</a>
-            </li>
-          </ul>
-          <ul class="nav ml-auto">
-            <li class="nav-item">
-              <button class="btn btn-fab btn-theme no-shadow">En</button>
-            </li>
-          </ul>
-        </div>
+<header class="nav glass">
+  <a class="nav-name" href="#top">Pierpaolo Serrano</a>
+  <nav aria-label="Main">
+    <a href="#work" data-it="Progetti">Work</a>
+    <a href="#about" data-it="Chi sono">About</a>
+    <a href="#contact" data-it="Contatti">Contact</a>
+  </nav>
+  <button class="lang" id="lang" type="button" aria-label="Passa all'italiano">IT</button>
+</header>
+
+<main id="top">
+
+<!-- ===== Visore + mondi: un'unica scena agganciata allo scroll ===== -->
+<section class="stage" id="stage">
+  <i class="anchor" id="work"></i>
+  <div class="pin" id="pin">
+
+    <article class="world" data-world>
+      <video muted loop playsinline preload="none" poster="assets/img/sote.webp" data-clip="sote" aria-hidden="true"></video>
+      <div class="world-card glass">
+        <h2>Signs of the Elements</h2>
+        <p data-it="Un gioco VR per Meta Quest 2: disegni un segno nell'aria con la mano e lanci fuoco, ghiaccio, terra o aria. Progettato e sviluppato in due.">A VR game for Meta Quest 2. Draw a sign in the air with your hand and cast fire, ice, earth or air. Planned and built by a team of two.</p>
+        <p class="meta" data-it="Realtà virtuale. Progetto universitario, 2022">Virtual reality. University project, 2022</p>
       </div>
-    </div> <!-- End Navbar -->
-    <!-- Caption header -->
-    <div class="caption-header text-center wow zoomInDown">
-      <h5 class="fw-normal">Welcome</h5>
-      <h1 class="fw-light mb-4">I'm <b class="fg-theme">Pierpaolo</b> Serrano</h1>
-      <div class="badge">Innovative 3D Interactive Experiences Developer</div>
-    </div> <!-- End Caption header -->
-    <div class="floating-button"><span class="ti-mouse"></span></div>
+    </article>
+
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <img class="poster" src="assets/img/quest3.webp" alt="" width="1200" height="900">
+
+    <div class="beat hero" data-beat="0">
+      <h1>Pierpaolo Serrano</h1>
+      <p class="lead" data-it="Creo esperienze in realtà virtuale, mista e aumentata.">I build virtual, mixed and augmented reality experiences.</p>
+    </div>
+    <div class="beat left" data-beat="1">
+      <h2 data-it="Realtà mista">Mixed reality</h2>
+      <p data-it="Queste fotocamere vedono la tua stanza. Le mie app ci mettono dentro oggetti da afferrare, giochi, case intere.">These cameras see your room. My apps fill it with things to grab, games to play, whole houses to walk around.</p>
+    </div>
+    <div class="beat right" data-beat="2">
+      <h2 data-it="Realtà aumentata">Augmented reality</h2>
+      <p data-it="E quando il visore non c'è, basta il telefono: app AR per negozi, cinema, architettura.">And when there is no headset, a phone is enough: AR apps for shops, cinemas and architecture.</p>
+    </div>
+    <div class="beat low" data-beat="3">
+      <h2 data-it="Realtà virtuale">Virtual reality</h2>
+      <p data-it="Oppure la stanza sparisce del tutto. Entra.">Or the room disappears completely. Come in.</p>
+    </div>
+
+    <article class="world" data-world>
+      <video muted loop playsinline preload="none" poster="assets/img/garden.webp" data-clip="garden" aria-hidden="true"></video>
+      <div class="world-card glass">
+        <h2>VR Garden</h2>
+        <p data-it="Un giardino visto ad altezza di formica. Ti muovi tra l'erba con le mani e incontri api, formiche e una mantide più grande di te.">A garden seen from ant height. Move through the grass with your own hands and meet bees, ants and a mantis bigger than you.</p>
+        <p class="meta" data-it="Realtà virtuale. Unity, Meta Quest">Virtual reality. Unity, Meta Quest</p>
+      </div>
+    </article>
+
+    <article class="world" data-world>
+      <video muted loop playsinline preload="none" poster="assets/img/house.webp" data-clip="house" aria-hidden="true"></video>
+      <div class="world-card glass">
+        <h2>House Spawner</h2>
+        <p data-it="Una casa a grandezza naturale in un giardino vero. Scegli il punto, la fai comparire e sali sul portico.">A full-scale house in a real garden. Pick the spot, spawn it, then walk up onto the porch.</p>
+        <p class="meta" data-it="Realtà mista. Unity, Meta Quest 3">Mixed reality. Unity, Meta Quest 3</p>
+      </div>
+    </article>
+
+    <article class="world" data-world>
+      <video muted loop playsinline preload="none" poster="assets/img/hotel.webp" data-clip="hotel" aria-hidden="true"></video>
+      <div class="world-card glass">
+        <h2>Hotel Room Viewer</h2>
+        <p data-it="Le camere di un hotel da visitare prima di prenotare. Ti guardi intorno e tocchi foto e pannelli per saperne di più.">Visit a hotel's rooms before you book. Look around, then reach for photos and panels to find out more.</p>
+        <p class="meta" data-it="Realtà virtuale. Lavoro su commissione, 2023">Virtual reality. Commissioned work, 2023</p>
+      </div>
+    </article>
   </div>
-  
-  <div class="vg-page page-about" id="about">
-    <div class="container py-5">
-      <div class="row">
-        <div class="col-lg-4 py-3">
-          <div class="img-place wow fadeInUp">
-            <img src="img/person.jpg" alt=""> <!-- Foto mia -->
-          </div>
-        </div>
-        <div class="col-lg-6 offset-lg-1 wow fadeInRight">
-          <h1 class="fw-light">Pierpaolo Serrano</h1>
-          <h5 class="fg-theme mb-3">Innovative 3D Interactive Experiences Developer</h5>
-          <p class="text-muted">Hello! I'm a 3D developer, and in recent years, I've honed my expertise in crafting immersive applications, 3D programming, as well as video and photo editing! My passion for video games, photography, and the entire realm of creativity has driven me to broaden my skill set in areas such as photography, video production, video game development, and 3D modeling. I'm enthusiastic about creating content that aligns with branding and everything related to crafting captivating experiences.</p>
-          <ul class="theme-list">
-            <li><b>From:</b> Santiago, Chile</li>
-            <li><b>Lives In:</b> Padua, Italy</li>
-            <li><b>Age:</b> 27</li>
-            <li><b>Gender:</b> Male</li>
-          </ul>
-        </div>
+</section>
+
+<!-- ===== Altri progetti per visore ===== -->
+<section class="more" id="more" data-tone-section="dark">
+  <div class="head wrap">
+    <h2 data-it="Altro, sempre dentro il visore">More from inside the headset</h2>
+    <div class="arrows">
+      <button type="button" class="glass" data-dir="-1" aria-label="Previous projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="glass" data-dir="1" aria-label="Next projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <ul class="shelf" id="shelf" tabindex="0" aria-label="Headset projects">
+    <li class="card"><video muted loop playsinline preload="none" poster="assets/img/cans.webp" data-clip="cans" aria-hidden="true"></video>
+      <div class="cap glass"><h3>Ultimate Cans Collector</h3><p data-it="Le lattine cadono in salotto, quello vero. Raccoglile prima che scada il tempo.">Cans drop into your real living room. Bin as many as you can before time runs out.</p></div></li>
+    <li class="card"><video muted loop playsinline preload="none" poster="assets/img/hands.webp" data-clip="hands" aria-hidden="true"></video>
+      <div class="cap glass"><h3 data-it="Oggetti in mano">Hands on objects</h3><p data-it="Hand tracking: afferri un'ascia virtuale senza controller.">Hand tracking: pick up a virtual axe with no controllers.</p></div></li>
+    <li class="card"><video muted loop playsinline preload="none" poster="assets/img/wall.webp" data-clip="wall" aria-hidden="true"></video>
+      <div class="cap glass"><h3 data-it="Cambia colore alle pareti">Wall color changer</h3><p data-it="Scegli un colore dalla tavolozza e dipingi una parete vera in mixed reality.">Pick a color from the palette and paint a real wall in mixed reality.</p></div></li>
+    <li class="card"><img src="assets/img/room.webp" alt="" loading="lazy">
+      <div class="cap glass"><h3>The Room of Tech Innovations</h3><p data-it="Una stanza virtuale in cui muoversi fisicamente e provare attività interattive. Lavoro su commissione.">A virtual room to walk around in, full of interactive activities. Commissioned work.</p></div></li>
+    <li class="card"><video muted loop playsinline preload="none" poster="assets/img/v360.webp" data-clip="v360" aria-hidden="true"></video>
+      <div class="cap glass"><h3 data-it="Player video 360°">360° video player</h3><p data-it="Scegli un video dalla galleria e ti ritrovi dentro.">Choose a clip from the gallery and find yourself inside it.</p></div></li>
+    <li class="card"><video muted loop playsinline preload="none" poster="assets/img/gxr.webp" data-clip="gxr" aria-hidden="true"></video>
+      <div class="cap glass"><h3>GXR Labs</h3><p data-it="Video promozionale per i servizi VR e mixed reality su Fiverr.">Promo video for VR and mixed reality services on Fiverr.</p></div></li>
+  </ul>
+</section>
+
+<!-- ===== AR su telefono ===== -->
+<section class="phones" data-tone-section="light">
+  <div class="wrap">
+    <h2 data-it="Fuori dal visore, sul telefono">Headset off, phone out</h2>
+    <ul class="phone-row">
+      <li><div class="phone"><img src="assets/img/streetwear.webp" alt="" loading="lazy"></div><h3>StreetweAR</h3><p data-it="Capi da collezione nascosti nel mondo: li trovi sulla mappa e li indossi in AR.">Collectible clothes hidden around the world. Find them on the map, wear them in AR.</p><p class="meta">Xcode, Reality Composer</p></li>
+      <li><div class="phone"><img src="assets/img/fck.webp" alt="" loading="lazy"></div><h3>FCK Football Club</h3><p data-it="Demo per lo store del club: inquadri la statua, si anima, e i giocatori entrano nella stanza.">Demo for the club store. Scan the statue, watch it come alive, then bring the players into the room.</p><p class="meta">Unity, Vuforia</p></li>
+      <li><div class="phone"><img src="assets/img/building.webp" alt="" loading="lazy"></div><h3>Building Internals</h3><p data-it="Un edificio in 3D sul pavimento, con piante interne e risultato finale.">A building in 3D on your floor, with its plans and the finished result.</p><p class="meta">Unity, Vuforia</p></li>
+      <li><div class="phone"><img src="assets/img/cinema.webp" alt="" loading="lazy"></div><h3>Cinema Card AR</h3><p data-it="Inquadri la tessera e appare la sala, con il link al sito del cinema.">Point the phone at the card and the theater appears, with a link to its website.</p><p class="meta">Unity, Vuforia</p></li>
+      <li><div class="phone"><img src="assets/img/portal.webp" alt="" loading="lazy"></div><h3>Rick's Portal Gun</h3><p data-it="Nato come filtro Instagram, poi rifatto in mixed reality per il visore.">Started as an Instagram filter, then rebuilt in mixed reality for the headset.</p><p class="meta">Spark AR, Unity</p></li>
+      <li><div class="phone"><img src="assets/img/puzzle.webp" alt="" loading="lazy"></div><h3>AR Puzzle</h3><p data-it="Metti le immagini nell'ordine giusto e compare un'astronave.">Put the pictures in the right order and a spaceship appears.</p><p class="meta">Unity, Vuforia</p></li>
+      <li><div class="phone"><img src="assets/img/drunk.webp" alt="" loading="lazy"></div><h3>Drunk Walk</h3><p data-it="Un endless runner che si guida inclinando il telefono.">An endless runner you steer by tilting the phone.</p><p class="meta" data-it="Gioco Android">Android game</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== Chi sono ===== -->
+<section class="about" id="about" data-tone-section="light">
+  <div class="wrap">
+    <div class="intro">
+      <img src="assets/img/pierpaolo.webp" alt="Pierpaolo Serrano" width="300" height="375" loading="lazy">
+      <div>
+        <p class="big" data-it="Sono uno sviluppatore 3D. Vengo da Santiago del Cile e vivo a Padova.">I'm a 3D developer, born in Santiago, Chile and based in Padua, Italy.</p>
+        <p data-it="Ho una laurea magistrale in informatica e una passione per videogiochi e fotografia. Lavoro soprattutto in Unity su app immersive, monto video in Premiere Pro e modello in Blender. Mi piace seguire un progetto intero, dall'idea alla build che gira sul visore.">I have a master's degree in computer science and a soft spot for video games and photography. Most of my work is immersive apps in Unity. I also edit video in Premiere Pro and model in Blender. I like taking a project all the way, from the first idea to the build running on the headset.</p>
       </div>
     </div>
-    
-    
-    <div class="container pt-5">
-      <div class="row">
-        <div class="col-md-6 wow fadeInRight">
-          <h2 class="fw-normal">Education</h2>
-          <ul class="timeline mt-4 pr-md-5">
-            <li>
-              <div class="title">2023</div>
-              <div class="details">
-                <h5>Master's Degree in Computer Science</h5>
-                <small class="fg-theme">University of Milan, Milan</small>
-                <p>Courses taken: Artificial Intelligence, Computer Vision, Virtual Reality, 3D Video Games, Organization and Digitalization of Multimedia Libraries, Game & Level Design, Online Game Design.</p>
-              </div>
-            </li>
-            <li>
-              <div class="title">2019</div>
-              <div class="details">
-                <h5>Bachelor's Degree in Multimedia Science & Technologies</h5>
-                <small class="fg-theme">University of Udine, Udine</small>
-                <p>Courses taken: Mathematics: Video Editing, Creative Computing, Augmented Reality, Mobile Videogames Development.</p>
-              </div>
-            </li>
-            <li>
-              <div class="title">2015</div>
-              <div class="details">
-                <h5>Diploma in Computer Science</h5>
-                <small class="fg-theme">"F. Severi" Institute, Padua.</small>
-                <p>Courses taken: Mathematics, Computer and Telecommunication Systems Technologies and Design, Telecommunications, Systems and Networks, Chemistry, and Physics.</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-        <div class="col-md-6 wow fadeInRight" data-wow-delay="200ms">
-          <h2 class="fw-normal">Experience</h2>
-          <ul class="timeline mt-4 pr-md-5">
-            <li>
-              <div class="title">2023 - Current</div>
-              <div class="details">
-                <h5>The Room of Tech Innovations</h5>
-                <small class="fg-theme">Commisioned Work</small>
-                <p>Creation of a virtual reality experience that involves the creation of a virtual room. Inside this room, the user has the freedom to move physically and engage in various interactive activities.</p>
-              </div>
-            </li>
-            <li>
-              <div class="title">2023</div>
-              <div class="details">
-                <h5>Hotel Room Viewer</h5>
-                <small class="fg-theme">Commisioned Work</small>
-                <p>The task involved creating a virtual reality (VR) experience where a user could firsthand explore the various room offerings provided by a hotel.</p>
-              </div>
-            </li>
-            <li>
-              <div class="title">2022</div>
-              <div class="details">
-                <h5>Signs of the Elements</h5>
-                <small class="fg-theme">University Project</small>
-                <p>Group work (2 participants). The project involved the creation of a virtual reality video game for the Meta Quest 2 headset. This included the planning phase, asset creation, and game development.</p>
-              </div>
-            </li>
-            <li>
-              <div class="title">2019</div>
-              <div class="details">
-                <h5>Thron S.p.A.</h5>
-                <small class="fg-theme">Training internship</small>
-                <p>Training internship at the marketing department. Creating content to promote the company's brand, video editing, and photo editing.</p>
-              </div>
-            </li>
-            <li>
-              <div class="title">2017 - 2023</div>
-              <div class="details">
-                <h5>Restaurant "Tirovino"</h5>
-                <small class="fg-theme">Waiter</small>
-                <p>Welcoming customers and providing professional, friendly, and competent service. Monitoring and managing the dining room, responding to and handling guest requests.</p>
-              </div>
-            </li>
-            <li>
-              <div class="title">2013 - 2015</div>
-              <div class="details">
-                <h5>Resort “Planibel”</h5>
-                <small class="fg-theme">Head of the dining room.</small>
-                <p>Welcoming customers and providing professional, friendly, and competent service. Monitoring and managing the dining room, responding to and handling guest requests.</p>
-              </div>
-            </li>
-          </ul>
-        </div>
+    <div class="cv">
+      <div>
+        <h3 data-it="Esperienza">Experience</h3>
+        <dl>
+          <div><dt data-it="2023, in corso">2023, ongoing</dt><dd><b>The Room of Tech Innovations</b><span data-it="Esperienza VR su commissione">Commissioned VR experience</span></dd></div>
+          <div><dt>2023</dt><dd><b>Hotel Room Viewer</b><span data-it="Esperienza VR su commissione">Commissioned VR experience</span></dd></div>
+          <div><dt>2022</dt><dd><b>Signs of the Elements</b><span data-it="Gioco VR, progetto universitario">VR game, university project</span></dd></div>
+          <div><dt>2019</dt><dd><b>Thron S.p.A.</b><span data-it="Tirocinio nel marketing: montaggio video e fotoritocco">Marketing internship: video and photo editing</span></dd></div>
+          <div><dt>2013 – 2023</dt><dd><b data-it="Ristorazione">Hospitality</b><span data-it="Responsabile di sala al resort Planibel, poi cameriere al ristorante Tirovino">Head of the dining room at Resort Planibel, then waiter at Restaurant Tirovino</span></dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3 data-it="Formazione">Education</h3>
+        <dl>
+          <div><dt>2023</dt><dd><b data-it="Laurea magistrale in Informatica">Master's degree in Computer Science</b><span data-it="Università di Milano. Realtà virtuale, computer vision, intelligenza artificiale, game design">University of Milan. Virtual reality, computer vision, artificial intelligence, game design</span></dd></div>
+          <div><dt>2019</dt><dd><b data-it="Laurea in Scienze e Tecnologie Multimediali">Bachelor's degree in Multimedia Science &amp; Technologies</b><span data-it="Università di Udine. Montaggio video, realtà aumentata, giochi mobile">University of Udine. Video editing, augmented reality, mobile games</span></dd></div>
+          <div><dt>2015</dt><dd><b data-it="Diploma in Informatica">Diploma in Computer Science</b><span data-it="Istituto F. Severi, Padova">F. Severi Institute, Padua</span></dd></div>
+        </dl>
       </div>
     </div>
   </div>
- 
- 
-  <!-- Cosa posso fare?? -->
-  <div class="vg-page page-service">
-    <div class="container">
-      <div class="text-center wow fadeInUp">
-        <div class="badge badge-subhead">Service</div>
-      </div>
-      <h1 class="fw-normal text-center wow fadeInUp">What can i do?</h1>
-      <div class="row mt-5">
-        <div class="col-md-6 col-lg-4 col-xl-3">
-          <div class="card card-service wow fadeInUp">
-            <div class="icon">
-              <img src="img/Premierelogo.png" width="100" 
-              height="100" alt=""> 
-            </div>
-            <div class="caption">
-              <h4 class="fg-theme">Video Editing</h4>
-              <p>In the core of my passion for videos lies their editing. Over the years, I've become deeply interested in this field and expanded my knowledge, reaching a good understanding of Premiere Pro.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4 col-xl-3">
-          <div class="card card-service wow fadeInUp">
-            <div class="icon">
-              <img src="img/Unitylogo.png" width="100" 
-              height="100" alt=""> 
-            </div>
-            <div class="caption">
-              <h4 class="fg-theme">3D Application Development</h4>
-              <p>In recent years, I have specialized in programming AR, VR, and XR applications to provide various types of immersive experiences.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4 col-xl-3">
-          <div class="card card-service wow fadeInUp">
-            <div class="icon">
-              <img src="img/Blenderlogo.png" width="100" 
-              height="100" alt=""> 
-            </div>
-            <div class="caption">
-              <h4 class="fg-theme">3D Modeling</h4>
-              <p>Currently, I am delving into 3D modeling. While my knowledge in this field is at a basic level for now, I aim to expand my expertise in this area.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4 col-xl-3">
-          <div class="card card-service wow fadeInUp">
-            <div class="icon">
-              <img src="img/CreativeLogo.png" width="100" 
-              height="100" alt=""> 
-            </div>
-            <div class="caption">
-              <h4 class="fg-theme">Creating Contents</h4>
-              <p>I have always considered myself a highly creative individual. From photography and photo editing to video production and even 3D programming, content creation in line with branding or similar themes has consistently been a strong point of interest for me that I am learning to nurture and enhance over time.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+</section>
+
+<!-- ===== Contatti ===== -->
+<section class="contact" id="contact" data-tone-section="dark">
+  <video muted loop playsinline preload="none" poster="assets/img/garden.webp" data-clip="garden" aria-hidden="true"></video>
+  <div class="contact-card glass">
+    <h2 data-it="Hai un mondo in mente?">Have a world in mind?</h2>
+    <p data-it="Raccontami cosa vorresti far vivere alle persone. Al resto ci penso io.">Tell me what you want people to experience. I'll take it from there.</p>
+    <a class="btn" href="mailto:serrano.pierpaolo96@yahoo.it">serrano.pierpaolo96@yahoo.it</a>
+    <p class="links"><a href="https://www.fiverr.com/pierpaolos">Fiverr</a><a href="https://www.linkedin.com/in/pierpaolo-serrano-0ba9a9195/">LinkedIn</a><a href="https://youtu.be/c66MegoOWsQ" data-it="Video portfolio">Portfolio video</a></p>
   </div>
-  <!-- Lista clienti e progetti realizati - COMMENTATA
-  <div class="vg-page page-funfact" style="background-image: url(img/bg_banner.jpg);"> 
-    <div class="container">
-      <div class="row section-counter">
-        <div class="col-md-6 col-lg-3 py-4 wow fadeIn">
-          <h1 class="number" data-number="768">768</h1>
-          <span>Clients</span>
-        </div>
-        <div class="col-md-6 col-lg-3 py-4 wow fadeIn">
-          <h1 class="number" data-number="230">230</h1>
-          <span>Project Compleate</span>
-        </div>
-        <div class="col-md-6 col-lg-3 py-4 wow fadeIn">
-          <h1 class="number" data-number="97">97</h1>
-          <span>Project Ongoing</span>
-        </div>
-        <div class="col-md-6 col-lg-3 py-4 wow fadeIn">
-          <h1 class="number" data-number="699">699</h1>
-          <span>Client Satisfaction</span>
-        </div>
-      </div>
-    </div>
-  </div>
-  -->
-  
-  
-  <!-- Portfolio page -->
-  <div class="vg-page page-portfolio" id="portfolio">
-    <div class="container">
-      <div class="text-center wow fadeInUp">
-        <div class="badge badge-subhead">Portfolio</div>
-      </div>
-      <h1 class="text-center fw-normal wow fadeInUp">See some of my works!</h1>
-      <div class="filterable-button py-3 wow fadeInUp" data-toggle="selected">
-        <button class="btn btn-theme-outline selected" data-filter="*">All</button>
-        <button class="btn btn-theme-outline" data-filter=".apps">Android Apps</button>
-        <button class="btn btn-theme-outline" data-filter=".ar">AR</button>
-        <button class="btn btn-theme-outline" data-filter=".ios">IOS Apps</button>
-        <button class="btn btn-theme-outline" data-filter=".vr">VR</button>
-        <button class="btn btn-theme-outline" data-filter=".graphic">Video Edits</button>
-        <button class="btn btn-theme-outline" data-filter=".university">University Project</button>
-        <button class="btn btn-theme-outline" data-filter=".client">Commissioned work</button>
-        <button class="btn btn-theme-outline" data-filter=".personal">Personal Project</button>
-      </div>
-
-      <div class="gridder my-3">
-        <!-- AR Puzzle
-        <div class="grid-item apps ar client zoomIn">
-          <div class="img-place" data-src="img/work/work-1.PNG" data-fancybox data-caption="<h5 class='fg-theme'>AR Puzzle App</h5> <p>Augmented Reality, Gaming</p>">
-            <img src="img/work/work-1.PNG" alt="">
-            <div class="img-caption">
-              <h5 class="fg-theme">AR Puzzle App</h5>
-              <p>Augmented Reality, Gaming</p>
-            </div>
-          </div>
-        </div> 
-      -->
-      <!-- Innovation Room -->
-      <div class="grid-item vr client wow zoomIn"> 
-        <div class="img-place" data-src="img/work/work-11.png" data-fancybox data-caption="<h5 class='fg-theme'>Room of Innovations</h5> <p>Virtual Reality, Immersive</p>">
-          <img src="img/work/work-11.png" alt="">
-          <div class="img-caption">
-            <h5 class="fg-theme">Room of Innovations</h5>
-            <p>Virtual Reality, Immersive</p>
-          </div>
-        </div>
-      </div>
-      <!-- FCK Football Club -->
-        <div class="grid-item apps ar client zoomIn">
-          <div class="img-place" data-src="img/work/work-2.PNG" data-fancybox data-caption="<h5 class='fg-theme'>FCK Football club App</h5> <p>Augmented Reality, Promoting</p>">
-            <img src="img/work/work-2.PNG" alt="">
-            <div class="img-caption">
-              <h5 class="fg-theme">FCK Football club App</h5>
-              <p>Augmented Reality, Promoting</p>
-            </div>
-          </div>
-        </div>
-        <!-- Streetwear -->
-        <div class="grid-item ios ar university wow zoomIn">
-          <div class="img-place" data-src="img/work/work-3.PNG" data-fancybox data-caption="<h5 class='fg-theme'>StreetweAR</h5> <p>Augmented Reality, Promoting</p>">
-            <img src="img/work/work-3.PNG" alt="">
-            <div class="img-caption">
-              <h5 class="fg-theme">StreetweAR</h5>
-              <p>Augmented Reality, Promoting</p>
-            </div>
-          </div>
-        </div>
-        <!-- Rick Instagram -->
-        <div class="grid-item ar personal ios apps wow zoomIn">
-          <div class="img-place" data-src="img/work/work-4.PNG" data-fancybox data-caption="<h5 class='fg-theme'>Rick's Portal Gun Instagram filter</h5> <p>Augmented Reality, Immersive</p>">
-            <img src="img/work/work-4.PNG" alt="">
-            <div class="img-caption">
-              <h5 class="fg-theme">Rick's Portal Gun Instagram filter</h5>
-              <p>Augmented Reality, Immersive</p>
-            </div>
-          </div>
-        </div>
-        <!-- DrunkWalk -->
-        <div class="grid-item apps university zoomIn">
-          <div class="img-place" data-src="img/work/work-5.PNG" data-fancybox data-caption="<h5 class='fg-theme'>Drunk Walk</h5> <p>Gaming</p>">
-            <img src="img/work/work-5.PNG" alt="">
-            <div class="img-caption">
-              <h5 class="fg-theme">Drunk Walk</h5>
-              <p>Gaming</p>
-            </div>
-          </div>
-        </div>
-        <!-- CinemaAR -->
-        <div class="grid-item apps ar client wow zoomIn">
-          <div class="img-place" data-src="img/work/work-6.PNG" data-fancybox data-caption="<h5 class='fg-theme'>Cinema AR App</h5> <p>Augmented Reality, Promoting</p>">
-            <img src="img/work/work-6.PNG" alt="">
-            <div class="img-caption">
-              <h5 class="fg-theme">Cinema AR App</h5>
-              <p>Augmented Reality, Promoting</p>
-            </div>
-          </div>
-        </div>
-        <!-- ArchitectAR -->
-        <div class="grid-item client ar apps wow zoomIn">
-          <div class="img-place" data-src="img/work/work-7.PNG" data-fancybox data-caption="<h5 class='fg-theme'>Building Internals</h5> <p>Augmented Reality, Demo</p>">
-            <img src="img/work/work-7.PNG" alt="">
-            <div class="img-caption">
-              <h5 class="fg-theme">Building Internals</h5>
-              <p>Augmented Reality, Demo</p>
-            </div>
-          </div>
-        </div>
-        <!-- SOTE VR -->
-        <div class="grid-item vr university wow zoomIn">
-          <div class="img-place" data-src="img/work/work-8.PNG" data-fancybox data-caption="<h5 class='fg-theme'>Signs of the Elements</h5> <p>Virtual Reality, Gaming</p>">
-            <img src="img/work/work-8.PNG" alt="">
-            <div class="img-caption">
-              <h5 class="fg-theme">Signs of the Elements</h5>
-              <p>Virtual Reality, Gaming</p>
-            </div>
-          </div>
-        </div>
-        <!-- Hotel VR -->
-        <div class="grid-item vr client wow zoomIn">
-          <div class="img-place" data-src="img/work/work-9.PNG" data-fancybox data-caption="<h5 class='fg-theme'>Hotel Room Viewer</h5> <p>Virtual Reality, Promotinge</p>">
-            <img src="img/work/work-9.PNG" alt="">
-            <div class="img-caption">
-              <h5 class="fg-theme">Hotel Room Viewer</h5>
-              <p>Virtual Reality, Promoting</p>
-            </div>
-          </div>
-        </div>
-        <!-- RickMortyXR -->
-        <div class="grid-item vr personal ar wow zoomIn">
-          <div class="img-place" data-src="img/work/work-10.PNG" data-fancybox data-caption="<h5 class='fg-theme'>Rick's Portal Gun XR</h5> <p>Virtual Reality, Augmented Reality, Gaming, Immersive</p>">
-            <img src="img/work/work-10.PNG" alt="">
-            <div class="img-caption">
-              <h5 class="fg-theme">Rick's Portal Gun XR</h5>
-              <p>Virtual Reality, Augmented Reality, Gaming, Immersive</p>
-            </div>
-          </div>
-        </div>
-        <!-- Testing Bug
-        <div class="grid-item vr client wow zoomIn"> 
-          <div class="img-place" data-src="img/work/work-11.png" data-fancybox data-caption="<h5 class='fg-theme'>The Room of Tech Innovations</h5> <p>Virtual Reality, Immersive</p>">
-            <img src="img/work/work-11.PNG" alt="">
-            <div class="img-caption">
-              <h5 class="fg-theme">The Room of Tech Innovations</h5>
-              <p>Virtual Reality, Immersive</p>
-            </div>
-          </div>
-        </div>
-       -->
-      </div> <!-- End gridder -->
-      <div class="text-center wow fadeInUp">
-        <a href="https://youtu.be/c66MegoOWsQ" class="btn btn-theme">Portfolio Video</a>
-      </div>
-    </div>
-  </div> <!-- End Portfolio page -->
-
-  <!-- Footer -->
-  <div class="vg-footer" id="contact">
-    <h1 class="text-center">Online Portfolio</h1>
-    <div class="container">
-      <div class="row">
-        
-        <div class="col-md-6 col-lg-3 py-3">
-          <div class="float-lg-right">
-            <p>My Channels</p>
-            <hr class="divider">
-            <ul class="list-unstyled">
-              <li><a href="https://www.fiverr.com/pierpaolos?up_rollout=true">Fiverr</a></li>
-              <li><a href="https://www.linkedin.com/in/pierpaolo-serrano-0ba9a9195/">Linkedin</a></li>
-              <li><a href="#">Twitter</a></li>
-          
-            </ul>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3 py-3">
-          <div class="float-lg-right">
-            <p></p>
-            </ul>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3 py-3">
-          <div class="float-lg-right">
-            <p>Contact me</p>
-            <hr class="divider">
-            <ul class="list-unstyled">
-              <li>serrano.pierpaolo96@yahoo.it</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      
-    </div>
-  </div> <!-- End footer -->
-  
-  
-  <script src="js/jquery-3.5.1.min.js"></script>
-    
-  <script src="js/bootstrap.bundle.min.js"></script>
-    
-  <script src="vendor/owl-carousel/owl.carousel.min.js"></script>
-    
-  <script src="vendor/perfect-scrollbar/js/perfect-scrollbar.js"></script>
-    
-  <script src="vendor/isotope/isotope.pkgd.min.js"></script>
-    
-  <script src="vendor/nice-select/js/jquery.nice-select.min.js"></script>
-    
-  <script src="vendor/fancybox/js/jquery.fancybox.min.js"></script>
-
-  <script src="vendor/wow/wow.min.js"></script>
-
-  <script src=".vendor/animateNumber/jquery.animateNumber.min.js"></script>
-
-  <script src="vendor/waypoints/jquery.waypoints.min.js"></script>
-
-  <script src="js/google-maps.js"></script>
-    
-  <script src="js/topbar-virtual.js"></script>
-
-  <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAIA_zqjFMsJM_sxP9-6Pde5vVCTyJmUHM&callback=initMap"></script>
-  
+</section>
+</main>
 </body>
 </html>

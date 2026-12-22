@@ -298,12 +298,20 @@ Il repo ha cambiato natura più volte. In ordine:
   coniugazione ます/ません con かえる, come riconoscere i verbi in る, presente = abitudine/futuro, を); tolti
   で, に/へ, tempo e 〜ませんか, che vengono nelle pagine dopo.
 
+### 2026-12-22 — Portfolio rifatto da zero
+- Nuova home del dominio in stile Apple con pannelli di vetro: il **Quest 3 in 3D ruota con lo scroll**, si gira, mostra
+  le lenti e ci si entra dentro; da lì i progetti a tutto schermo (Signs of the Elements, VR Garden, House Spawner,
+  Hotel Room Viewer), poi scaffale di altri progetti, app AR in cornici telefono, chi sono/CV, contatti.
+- Materiali presi da `Desktop\Videos` (480 MB → ~13 MB di clip; GLB 8,6 MB → 346 KB). Inglese/italiano con pulsante.
+- Tolti dai contenuti: età, link Twitter vuoto, logo-card dei servizi. Kotoba non è linkata dal portfolio.
+- Vecchi file Bootstrap ancora nel repo ma non più usati: da eliminare solo con l'ok dell'owner. Dettagli in `CLAUDE.md` §13.
+
 ---
 
-## 6. Stato attuale (aggiornato 2026-12-21)
+## 6. Stato attuale (aggiornato 2026-12-22)
 
 - **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `2afe102`).
-- **Root del dominio:** portfolio CV "Serrano Pierpaolo" (statico Bootstrap).
+- **Root del dominio:** portfolio nuovo (scena 3D del Quest 3 guidata dallo scroll, `assets/`), EN/IT.
 - **`/sticker/`:** prototipo "Sticker Wall" dell'owner, pagina indipendente, adattata al telefono: formati fino a 3×3, scritte scontornate, pannelli scuri; flusso Aggiungi sticker → casella → creazione sul muro col pannello a schede → Paga.
 - **`/kotoba/`:** Kotoba Swipe, PWA monofile. Mazzi: **Parole** (`w`), **Kana** (`kk` → hiragana+
   katakana a gruppi, **solo gojūon+dakuten = 71+71**, yōon spostati fuori), **GENKI** (`g`, ~173
