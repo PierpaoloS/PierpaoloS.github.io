@@ -8,7 +8,7 @@ import {
 } from './three.bundle.js';
 
 const LENS = { x: .315, y: -.27, z: .62, r: .27 };
-const PAPER = '#f3f3f5';
+const BACK = { light: ['#f3f3f5', '#fbfbfc', '#dcdce2'], dark: ['#101014', '#17171d', '#2b2b35'] };
 
 // t, azimut°, elevazione°, distanza, bersaglio, spostamento a schermo [desktop x,y] [telefono x,y]
 const KEYS = [
@@ -45,10 +45,11 @@ function studio(renderer) {
   return rt.texture;
 }
 
-function backdrop() {
+function backdrop(theme) {
+  const [top, mid, low] = BACK[theme];
   const c = document.createElement('canvas'); c.width = 64; c.height = 256;
   const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 256);
-  g.addColorStop(0, PAPER); g.addColorStop(.55, '#fbfbfc'); g.addColorStop(1, '#dcdce2');
+  g.addColorStop(0, top); g.addColorStop(.55, mid); g.addColorStop(1, low);
   x.fillStyle = g; x.fillRect(0, 0, 64, 256);
   const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; return t;
 }
@@ -58,7 +59,8 @@ export async function createScene(canvas, { touch }) {
   renderer.toneMapping = NeutralToneMapping;
   renderer.toneMappingExposure = 1;
   const scene = new Scene();
-  scene.background = backdrop();
+  const backs = { light: backdrop('light'), dark: backdrop('dark') };
+  scene.background = backs.light;
   scene.environment = studio(renderer);
   scene.environmentIntensity = .68;
   const key = new DirectionalLight(0xffffff, 1.5); key.position.set(-3, 5, 4); scene.add(key);
@@ -104,6 +106,13 @@ export async function createScene(canvas, { touch }) {
   let w = 1, h = 1;
   const tgt = new Vector3();
 
+  function setTheme(t) {
+    scene.background = backs[t];
+    // nel buio meno luce diffusa: il bianco resta bianco ma si leggono i volumi
+    scene.environmentIntensity = t === 'dark' ? .5 : .68;
+    fill.intensity = t === 'dark' ? .55 : .75;
+  }
+
   function resize() {
     w = canvas.clientWidth; h = canvas.clientHeight;
     renderer.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.75 : 2));
@@ -139,5 +148,5 @@ export async function createScene(canvas, { touch }) {
     hole.uniforms.soft.value = 1 - Math.min(1, Math.max(0, (p - .9) / .08));
     renderer.render(scene, cam);
   }
-  return { render, resize, debug: { scene, cam, rig, renderer, hole } };
+  return { render, resize, setTheme };
 }

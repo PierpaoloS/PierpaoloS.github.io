@@ -25,7 +25,7 @@ GitHub **PierpaoloS**). It is a **static site**, served at **https://pierpaolos.
 
 | URL | What |
 |-----|------|
-| `/` (domain root) | **Portfolio** — the owner's personal/CV website, fully redone on 2026-12-22 (`index.html` + `assets/`), see **§13**. The old Bootstrap files (`css/ js/ img/ fonts/ html/ vendor/`) are no longer referenced by it. |
+| `/` (domain root) | **Portfolio** — the owner's personal/CV website, fully redone on 2026-12-22 (`index.html` + `assets/`), see **§13**. |
 | `/kotoba/` | **Kotoba Swipe** — a single-file vanilla-JS Japanese-learning PWA. This is where ~all active development happens. |
 | `/kotoba-watchface/` | Source of the **Amazfit Bip 6 watchface** (Zepp OS project, not a web page) — see §12. |
 | `/sticker/` | **Sticker Wall** — a separate single-file prototype (`sticker/index.html` + `Muro.jpg`) written by the owner: a 3D wall where you create and place stickers (1 casella = 1 €, simulated). Fully independent of Kotoba (no links between them); not in the Kotoba TWA scope. Has a phone layout (`@media (max-width:560px)` wraps the bottom `#bar`). Formats up to 4 in a row + squares 2×2 / 3×3 (`FORMATS`); shape `none` = only the text/drawing, die-cut with a white rim (`cutoutLayers()`); Flow: **＋ Aggiungi sticker** → tap a free cell (`enterPlacing`/`tryPlace`) → camera zooms on it (`focusDesign`, zoom up to `Z_DESIGN`) and the **`#studio` panel** opens (right side on PC, bottom sheet ≤760px) with tabs Forma/Disegno/Testo/Usura/Posa; the sticker is drawn **directly on the wall** (live element `.sticker.live`, pointer mapped by `designPoint()`), and **Paga** (simulated) confirms the place and attaches it. Rotation (`design.r`) and size (`design.s` 0.3–1) are in the Posa tab, always inside the paid cells (`fitInCells`). The saved art is the format box + border (`artRegion()`, not trimmed), so what you see while creating is what gets attached. Dark panels, pill buttons, zoom only by wheel/pinch. |
@@ -373,10 +373,15 @@ scroll timeline) and `assets/js/scene.js` (three.js). Concept: **outside the hea
 - **`#stage`**: one sticky viewport driven by scroll (`TRIP`/`OPEN`/`HOLD` in screens, `BEATS` = text windows). The
   Quest 3 camera path is the `KEYS` table in `scene.js`. The lenses are **transparent holes in the canvas**: the first
   project's `<video>` sits under it, so entering the lens is seamless. Other projects open with a circular `clip-path`.
+  Those worlds carry a `.rim` (lens edge: blur, vignette, colour fringe, plastic ring; built in `site.js`, styled in
+  `site.css`). While opening they need `opacity:.999`, or Chrome culls the world underneath and the corners go black.
+- **Theme**: `html[data-theme]` light/dark, follows the device until the nav button is used (`portfolio-theme`; same logic
+  for the language). The inside of the lens and the shelf stay dark in both. `scene.setTheme()` swaps the 3D backdrop.
+- **`#ai`**: section about working with Claude (logo path from simple-icons), with a mock chat about this very site.
 - **Fallback**: without WebGL, or with "reduce motion", the class `live` is not set and the page is a plain column
   (poster `assets/img/quest3.webp`). Keep both versions working.
 - **Languages**: English in the HTML, Italian in `data-it` on the same element (text only, no inner markup).
-  Pref in localStorage `portfolio-lang`, default = browser language.
+  Pref in localStorage `portfolio-lang`, default = first of it/en in the browser languages, else English.
 - **Videos**: `assets/video/<clip>.mp4` + `<clip>-s.mp4` (phones), silent H.264, ~6-11 s, poster `assets/img/<clip>.webp`;
   loaded only when near. Originals (480 MB) and the original GLB are in `C:\Users\Pierre\Desktop\Videos` (not in git).
 - `assets/model/quest3.glb` = original via `gltf-transform optimize --compress meshopt --simplify-ratio 0.35

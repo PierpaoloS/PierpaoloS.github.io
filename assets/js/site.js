@@ -19,14 +19,37 @@ function setLang(l) {
   langBtn.textContent = l === 'it' ? 'EN' : 'IT';
   langBtn.setAttribute('aria-label', l === 'it' ? 'Switch to English' : "Passa all'italiano");
 }
-let lang = null;
-try { lang = localStorage.getItem('portfolio-lang'); } catch {}
-setLang(lang || (navigator.language.startsWith('it') ? 'it' : 'en'));
-langBtn.onclick = () => {
-  const l = root.lang === 'it' ? 'en' : 'it';
-  setLang(l);
-  try { localStorage.setItem('portfolio-lang', l); } catch {}
+// Lingua e tema seguono il dispositivo finché non si tocca il pulsante.
+// Se la scelta torna uguale a quella del dispositivo, si ricomincia a seguirlo.
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v, sys) { try { v === sys ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} },
 };
+const sysLang = () => (navigator.languages || [navigator.language]).map(l => l.slice(0, 2)).find(l => l === 'it' || l === 'en') || 'en';
+setLang(store.get('portfolio-lang') || sysLang());
+langBtn.onclick = () => {
+  setLang(root.lang === 'it' ? 'en' : 'it');
+  store.set('portfolio-lang', root.lang, sysLang());
+  themeLabel();
+};
+addEventListener('languagechange', () => { if (!store.get('portfolio-lang')) { setLang(sysLang()); themeLabel(); } });
+
+/* ------------------------------------------------ tema */
+const darkMQ = matchMedia('(prefers-color-scheme: dark)');
+const sysTheme = () => darkMQ.matches ? 'dark' : 'light';
+const themeBtn = $('#theme');
+let onTheme = () => {};
+function themeLabel() {
+  const d = root.dataset.theme === 'dark';
+  themeBtn.setAttribute('aria-label', root.lang === 'it' ? (d ? 'Tema chiaro' : 'Tema scuro') : (d ? 'Light theme' : 'Dark theme'));
+}
+function setTheme(t) { root.dataset.theme = t; themeLabel(); onTheme(t); }
+themeBtn.onclick = () => {
+  setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+  store.set('portfolio-theme', root.dataset.theme, sysTheme());
+};
+darkMQ.addEventListener('change', () => { if (!store.get('portfolio-theme')) setTheme(sysTheme()); });
+themeLabel();
 
 /* ------------------------------------------------ video: si caricano solo quando servono */
 const small = innerWidth < 800 || navigator.connection?.saveData;
@@ -59,12 +82,16 @@ $$('.arrows button').forEach(b => b.onclick = () =>
 
 /* ------------------------------------------------ tono della barra (chiaro/scuro) */
 const toned = $$('[data-tone-section]');
+let toneKey = '';
 function setTone(stageTone) {
   let t = stageTone;
   for (const s of toned) if (s.getBoundingClientRect().top < 44) t = s.dataset.toneSection;
-  if (document.body.dataset.tone !== t) {
-    document.body.dataset.tone = t;
-    $('meta[name=theme-color]').content = t === 'dark' ? '#08080b' : '#f3f3f5';
+  // nel tema scuro le sezioni "chiare" sono scure anche loro
+  const dark = root.dataset.theme === 'dark', key = t + dark;
+  if (toneKey !== key) {
+    toneKey = key;
+    document.body.dataset.tone = dark ? 'dark' : t;
+    $('meta[name=theme-color]').content = t === 'dark' ? '#08080b' : dark ? '#101014' : '#f3f3f5';
   }
 }
 
@@ -89,6 +116,7 @@ function simple() {
   $('#work').style.top = worlds[0].el.offsetTop + 'px';
   const on = () => setTone(worlds[0].el.getBoundingClientRect().top < 44 ? 'dark' : 'light');
   addEventListener('scroll', on, { passive: true }); on();
+  onTheme = on;
 }
 
 function live() {
@@ -96,16 +124,22 @@ function live() {
   root.style.setProperty('--len', LEN);
   $('#work').style.top = `calc(var(--vh) * ${TRIP + .15})`;
 
+  // il bordo della lente per i mondi che si aprono a cerchio
+  worlds.slice(1).forEach(w => {
+    w.rim = document.createElement('div'); w.rim.className = 'rim'; w.rim.innerHTML = '<i></i>';
+    w.video.after(w.rim);
+  });
+
   // comparsa morbida delle sezioni sotto la scena
   const show = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); show.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
-  $$('.head h2, .phones h2, .phone-row li, .intro > *, .cv > *, .contact-card').forEach(el => { el.dataset.in = ''; show.observe(el); });
+  $$('.head h2, .phones h2, .phone-row li, .ai-text, .chat, .msg, .intro > *, .cv > *, .contact-card').forEach(el => { el.dataset.in = ''; show.observe(el); });
 
   let scene3d = null, cur = -1, H = 1, px = 0, py = 0, sx = 0, sy = 0, running = false, last = 0;
   const measure = () => { H = $('#pin').offsetHeight; };
   const target = () => clamp(-stage.getBoundingClientRect().top / H, 0, LEN);
 
   import('./scene.js').then(m => m.createScene(canvas, { touch })).then(s => {
-    scene3d = s; s.resize(); cur = -1; root.classList.add('ready'); wake();
+    scene3d = s; s.setTheme(root.dataset.theme); s.resize(); cur = -1; root.classList.add('ready'); wake();
   }).catch(err => {
     // niente 3D (rete o GPU): si torna alla pagina semplice
     console.warn('Scena 3D non disponibile:', err);
@@ -113,6 +147,7 @@ function live() {
     beats.forEach(b => { b.style.cssText = ''; }); simple();
   });
   let dead = false;
+  onTheme = t => { scene3d?.setTheme(t); wake(); };
 
   function layout(s) {
     const trip = clamp(s / TRIP);
@@ -133,10 +168,14 @@ function live() {
       if (i) {
         w.el.style.visibility = open > 0 && !covered ? 'visible' : 'hidden';
         // la lente si apre dal centro fino a coprire gli angoli
-        w.el.style.clipPath = open < 1 ? `circle(${(ease(open) * 75).toFixed(2)}vmax at 50% 50%)` : 'none';
+        w.el.style.clipPath = open < 1 ? `circle(${(ease(open) * 80).toFixed(2)}vmax at 50% 50%)` : 'none';
+        // .999: senza, Chrome crede coperto il mondo sotto e lascia neri gli angoli
+        w.el.style.opacity = open < 1 ? .999 : 1;
+        w.rim.style.visibility = open < 1 ? 'inherit' : 'hidden';
+        w.rim.style.transform = `scale(${ease(open).toFixed(4)})`;
         w.video.style.transform = `scale(${lerp(1.35, 1, ease(open)).toFixed(4)})`;
       } else w.el.style.visibility = covered || trip < .5 ? 'hidden' : 'visible'; // prima non deve trasparire dietro al titolo
-      const c = i ? ease(ramp(open, .62, 1)) : ease(ramp(trip, .91, .98));
+      const c = i ? ease(ramp(open, .72, 1)) : ease(ramp(trip, .91, .98));
       w.card.style.opacity = c;
       w.card.style.transform = `translateY(${((1 - c) * 50).toFixed(1)}px)`;
       const near = i ? open > 0 : trip > .5;

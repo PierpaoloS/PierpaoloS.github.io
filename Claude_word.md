@@ -304,7 +304,10 @@ Il repo ha cambiato natura più volte. In ordine:
   Hotel Room Viewer), poi scaffale di altri progetti, app AR in cornici telefono, chi sono/CV, contatti.
 - Materiali presi da `Desktop\Videos` (480 MB → ~13 MB di clip; GLB 8,6 MB → 346 KB). Inglese/italiano con pulsante.
 - Tolti dai contenuti: età, link Twitter vuoto, logo-card dei servizi. Kotoba non è linkata dal portfolio.
-- Vecchi file Bootstrap ancora nel repo ma non più usati: da eliminare solo con l'ok dell'owner. Dettagli in `CLAUDE.md` §13.
+- Dettagli in `CLAUDE.md` §13. Pushato: `fc8996b`.
+- Seconda passata: eliminati i vecchi file Bootstrap (`css js img fonts html vendor`); **tema chiaro/scuro** e **lingua**
+  automatici dal dispositivo + pulsanti; **bordo a lente** nel passaggio tra progetti; tolto il promo GXR; rinominati
+  "Repaint Reality" e "Custom 3D Interactions"; nuova sezione **"Lavoro fianco a fianco con l'AI"** (Claude).
 
 ---
 
