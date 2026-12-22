@@ -42,7 +42,9 @@ a{color:inherit}
 .nav{position:fixed;z-index:50;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:clamp(12px,2.4vw,30px);
   height:52px;padding:0 7px 0 22px;border-radius:26px;font-size:15px;white-space:nowrap;transition:color .5s,background .5s}
 .nav a{text-decoration:none}
-.nav-name{font-weight:600;letter-spacing:-.01em}
+.nav-name{font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;flex:none}
+.mark{width:40px;height:30px;background:url(../logo/sp-mark-dark.webp) center/contain no-repeat}
+[data-tone=light] .mark{background-image:url(../logo/sp-mark-light.webp)}
 .nav nav{display:flex;gap:clamp(12px,2vw,26px)}
 .nav nav a{opacity:.78;padding:10px 0;transition:opacity .2s}
 .nav nav a:hover{opacity:1}
@@ -127,6 +129,12 @@ h1{font-size:clamp(46px,9.4vw,136px);letter-spacing:-.045em;line-height:.98}
 .phone-row .meta{font-size:14px;color:var(--ink-2);opacity:1}
 
 /* ---- lavoro con l'AI ---- */
+.mocap{padding:clamp(110px,18vh,200px) 0 0}
+.mocap-head{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,80px);align-items:end}
+.mocap-head h2{max-width:11ch}
+.mocap-text{display:flex;gap:20px;align-items:flex-start;color:var(--ink-2)}
+.mocap-text svg{flex:none;width:54px;height:54px;fill:#e87d0d}
+.mocap video{display:block;width:100%;height:auto;margin-top:clamp(32px,5vh,56px);border-radius:clamp(22px,3vw,40px);background:#1b1b1f}
 .ai{padding:clamp(110px,18vh,200px) 0 0}
 .ai-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,6vw,96px);align-items:center}
 .big-p{margin-top:24px;font-size:clamp(19px,1.7vw,22px);color:var(--ink-2);max-width:36ch}
@@ -170,6 +178,7 @@ h1{font-size:clamp(46px,9.4vw,136px);letter-spacing:-.045em;line-height:.98}
 /* ---- contatti ---- */
 .contact{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:110px var(--pad) 60px;background:var(--night);overflow:hidden}
 .contact-card{width:min(720px,100%);padding:clamp(34px,6vw,68px) clamp(24px,5vw,60px);border-radius:44px;text-align:center}
+.contact-logo{display:block;width:clamp(120px,16vw,170px);height:auto;margin:0 auto 22px}
 .contact-card>p{margin-top:16px;font-size:19px}
 .btn{display:inline-block;margin-top:32px;padding:16px 28px;border-radius:30px;background:#fff;color:#15151a;font-weight:600;text-decoration:none;transition:transform .25s}
 .btn:hover{transform:scale(1.035)}
@@ -186,9 +195,7 @@ h1{font-size:clamp(46px,9.4vw,136px);letter-spacing:-.045em;line-height:.98}
   .nav nav{gap:12px}
   .tools{gap:4px}
   .tool{width:36px;height:36px}
-  .nav-name{overflow:hidden;width:20px;letter-spacing:0;flex:0 0 auto}
-  .nav-name{width:auto;font-size:0}
-  .nav-name::before{content:"PS";font-size:15px;font-weight:700}
+  .nm{display:none}
   .live .beat.hero{top:104px}
   .live .beat.left,.live .beat.right,.live .beat.low{left:24px;right:24px;width:auto;top:auto;bottom:calc(var(--vh) - 100svh + 6svh);text-align:center}
   .live .beat.left p,.live .beat.right p{margin-inline:auto}
@@ -203,6 +210,7 @@ h1{font-size:clamp(46px,9.4vw,136px);letter-spacing:-.045em;line-height:.98}
   .intro{grid-template-columns:1fr}
   .intro img{width:180px;border-radius:28px}
   .cv{grid-template-columns:1fr}
+  .mocap-head{grid-template-columns:1fr}
   .now{grid-template-columns:1fr;margin-inline:-8px;padding:32px 18px 18px;border-radius:36px}
   .now-head{padding-inline:8px}
   .now-list li{grid-template-columns:78px 1fr;gap:14px;padding:18px 16px}
@@ -215,6 +223,10 @@ h1{font-size:clamp(46px,9.4vw,136px);letter-spacing:-.045em;line-height:.98}
 @media(max-width:359px){
   .nav{padding:0 6px 0 14px;gap:6px;font-size:13px}
   .nav nav{gap:9px}
+  .mark{width:32px;height:24px}
+  .live .beat.hero{top:80px}
+  .live .beat.hero h1{font-size:36px}
+  .live .beat.hero .lead{font-size:17px;margin-top:10px}
   .tool{width:32px;height:32px}
   .contact-card{padding-inline:16px}
   .btn{padding:15px 14px;font-size:14px}

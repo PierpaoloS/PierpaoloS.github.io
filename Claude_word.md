@@ -311,7 +311,9 @@ Il repo ha cambiato natura più volte. In ordine:
 - Terza passata: riquadro **lavoro attuale** (dal 2023 in Accurate, R&D, sede di Cesena: XR/VR in Unity, avatar AI con
   MetaHuman + Unreal Engine, video AI), loghi SVG inline, "The Room of Tech Innovations" chiuso nel 2023, sezione Lingue
   (italiano madrelingua, inglese B2, giapponese in studio per la prima certificazione). Pushato: `d51afd2`.
-- Icona "PS" a lente di vetro (`assets/logo/`), corretti schermi da 320 px e telefono in orizzontale.
+- Icona "PS" a lente di vetro (`assets/logo/`), corretti schermi da 320 px e telefono in orizzontale (`3b9343b`).
+- Logo cambiato in **"SP"** ("PS" sembrava Photoshop): nel sito S piena vista attraverso una P di vetro spesso (render Cycles),
+  nell'icona lettere nere su vetro bianco. Nuova sezione **motion capture** con clip e logo Blender (livello base).
 
 ---
 

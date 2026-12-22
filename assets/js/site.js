@@ -62,7 +62,7 @@ function play(v, on) {
   } else v.pause();
 }
 const freeVideos = new IntersectionObserver(es => es.forEach(e => play(e.target, e.isIntersecting)), { threshold: .25 });
-$$('.card video, .contact video').forEach(v => freeVideos.observe(v));
+$$('.card video, .mocap video, .contact video').forEach(v => freeVideos.observe(v));
 
 /* ------------------------------------------------ vetro: riflesso sotto il puntatore */
 if (!touch) $$('.glass').forEach(g => {
@@ -132,7 +132,7 @@ function live() {
 
   // comparsa morbida delle sezioni sotto la scena
   const show = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); show.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
-  $$('.head h2, .phones h2, .phone-row li, .ai-text, .chat, .msg, .intro > *, .now, .cv > *, .contact-card').forEach(el => { el.dataset.in = ''; show.observe(el); });
+  $$('.head h2, .phones h2, .phone-row li, .mocap-head > *, .mocap video, .ai-text, .chat, .msg, .intro > *, .now, .cv > *, .contact-card').forEach(el => { el.dataset.in = ''; show.observe(el); });
 
   let scene3d = null, cur = -1, H = 1, px = 0, py = 0, sx = 0, sy = 0, running = false, last = 0;
   const measure = () => { H = $('#pin').offsetHeight; };
