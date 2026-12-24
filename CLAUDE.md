@@ -78,7 +78,7 @@ serves them directly. `.nojekyll` is present so Pages serves files as-is.
   - `kotoba-swipe-prefs` — the `prefs` object (deck, group filter, direction, length, selected
     blocks/chapters/kana-groups, toggles…). Default:
     ```js
-    {deck:'w', kk:'kana', group:'n', dir:'f', len:20, blocks:[], gch:[], kkScript:'h',
+    {deck:'w', kk:'kana', group:'n', dir:'f', len:20, blocks:[], gch:[],
      kgroups:{h:KG_DEFAULT.slice(), k:[]}, readFmt:'all', buildDir:'r2h', showRo:true,
      writeScript:'h', lang:'it'}
     ```
@@ -86,6 +86,7 @@ serves them directly. `.nojekyll` is present so Pages serves files as-is.
     = UI language (see §11). The `kkStartV1` migration enables katakana groups a/ka/sa/ta by default.
     `prefs` has one-time migration guards (e.g. `hExtV2`) — add a new guard when you change
     defaults, so existing users' saved prefs upgrade without clobbering their choices.
+  - `kotoba-hard-v1` — cards marked "difficili" (see §5).
   - `kotoba-custom-v1` — user-created words/groups (see §4).
   - `kotoba-theme` — light/dark.
 - **`buildItems()`** parses the raw template strings (below) into the `ITEMS[]` array plus
@@ -126,6 +127,15 @@ Content is authored as **raw template strings** parsed by `buildItems()`:
 
 ## 5. The Kotoba app — features (current)
 
+- **Kanji** (in the "Kana e kanji" section, `d:'j'`, ids `j:<kanji>`): `KANJI_ROWS` = groups `{id, lab, sub, items}` with
+  `[kanji, on, kun, romaji, it, strokes, [[word, kana, it]]]`. Now the 15 kanji of GENKI Lesson 3 (main book pp. 304-305,
+  groups j1 = 1-10, j2 = 百千万円時). The owner asked for "workbook p. 133": **the workbook is not on disk**, so that page was
+  not checked. New group = new row + a migration adding its id to `prefs.kgroups.j`. Setup toggle `#kkSeg` = `prefs.kkMode`
+  all/h/k/j: it picks **what is studied** (all = enabled groups of the three together). "Disegna" also has Kanji
+  (`prefs.drawScript`; `writeScript` stays h/k for Scrivi).
+- **Difficili**: `HARD` map `{id:1}` (localStorage `kotoba-hard-v1`, also in backup and sync), independent of the status.
+  Set by the "Difficile" button on every swipe card (key `d`), the flame in Elenco and the button in "Leggere". Group
+  `'d'` in `GROUPS` = only those, within the chosen deck/blocks. Works for any new deck by itself.
 - **GENKI: words / phrases** — `#kindSeg` in the GENKI setup (pref `prefs.gkind` all/w/f). Each GENKI item has `fr`
   (true = phrase), set by `gkPhrase()`: themes containing "Frasi" + the `GK_PHR` list. New phrases: put them under a
   `#… Frasi` theme.
@@ -147,10 +157,8 @@ Content is authored as **raw template strings** parsed by `buildItems()`:
   "gruppo" filter (Da imparare / Nuove / Le so già / Mai viste / Mix), direction, and session
   length. Counts and the % ring are computed live.
 - **Kana = both scripts together**: in the kana deck the **editing UI stays split** (a
-  Hiragana/Katakana toggle `kkSeg` picks which script's groups you check, `prefs.kkScript`), but
-  **`selection('kana')` combines both scripts' enabled groups** so the study session *and* all the
-  counts treat the selected hiragana + katakana as one pool. Default `kgroups.k` is empty, so a
-  hiragana-only user sees no change.
+  `kkSeg` toggle picks the script, `prefs.kkMode`); on **Tutti**
+  `selection('kana')` combines the enabled groups of hiragana + katakana + kanji in one pool, otherwise only that script.
 - **Writing exercises** (coupled to the enabled hiragana groups `prefs.kgroups.h`):
   - **"Scrivi in hiragana"** (`#build`, home `openBuild`): tile-building. Bidirectional via
     `prefs.buildDir`: `r2h` romaji→kana (tap kana tiles) or `h2r` kana→romaji (tap romaji-syllable
@@ -229,7 +237,8 @@ Content is authored as **raw template strings** parsed by `buildItems()`:
   じゃないです, ～ね/～よ, … を ください, plus big numbers/prices ひゃく/せん/まん, を おねがいします,
   どうぞ/どうも, いらっしゃいませ/ぜんぶで) + **Lezione 3 pp. 84-88, checked on the PDF** (vocab pp. 84-85;
   grammar pp. 86-88: three verb groups, ます/ません conjugation incl. かえる, how to classify る-verbs,
-  present = habit/future, を; the rest of the particles で/に/へ, time, 〜ませんか come on later pages).
+  present = habit/future, を, full verb tables `RIP_VERBS`) + **Lezione 3 · Kanji pp. 304-305** (on/kun, sound changes,
+  counting with つ, 万, `ripKanjiTable()`); (the rest of the particles で/に/へ, time, 〜ませんか come on later pages).
   GENKI deck = 274 cards (Lezione 3: 63 vocab + phrases) (L2 also has Cibo, Altre cose,
   Espressioni al negozio, Numeri grandi 100-10.000, Frasi al negozio). Still standard-GENKI content
   (no PDF on disk).

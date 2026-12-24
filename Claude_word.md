@@ -332,9 +332,15 @@ Il repo ha cambiato natura più volte. In ordine:
   versi) e **Quiz** a 4 risposte con trappole tipiche (さんひゃく, よんがつ…); serie e record separati. «Leggere orari e
   prezzi» spostato qui da GENKI. **GENKI**: scelta Parole e frasi / Solo parole (219) / Solo frasi (55). EN completo.
 
+- *(commit successivo, 2026-12-24)* — **Kanji, «Difficili» e grammatica**: 15 kanji della Lezione 3 (libro pp. 304-305) nella
+  sezione ora chiamata «Kana e kanji» (scelta Tutti / Hiragana / Katakana / Kanji) e in «Disegna i simboli»; pulsante
+  **Difficile** su tutte le card + gruppo **Difficili** in ogni mazzo (anche in Elenco, Leggere, backup e sync). Ripasso:
+  tabelle complete dei verbi (p. 87), particelle (p. 88), nuova parte «Lezione 3 · Kanji». Il workbook non è sul PC: la
+  p. 133 non è stata controllata.
+
 ---
 
-## 6. Stato attuale (aggiornato 2026-12-22)
+## 6. Stato attuale (aggiornato 2026-12-24)
 
 - **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `5943543`).
 - **Root del dominio:** portfolio nuovo (scena 3D del Quest 3 guidata dallo scroll, `assets/`), EN/IT.
@@ -352,6 +358,7 @@ Il repo ha cambiato natura più volte. In ordine:
   lette/da leggere: 4 fumetti a pagine, 10 storie lunghe hira+kata, 28 storie brevi; tap-parola
   con romaji/traduzione/entrambi), **Frasi miste** (hira+kata), **Pronunce (yōon)** (parole a swipe + ripasso),
   **Dizionario** (con tastiera hiragana), **Ripasso GENKI** (schede Grammatica/Frasi/Tabelle, Lezione 1 + 2 fino a p.65/66 + Lezione 3 pp. 84-88),
+  **15 kanji** (Lezione 3) nel mazzo Kana e kanji, gruppo **Difficili** in tutti i mazzi,
   **Date, ore e prezzi** (card a categorie, Calendario + Trova la data, Quiz), filtro parole/frasi in GENKI,
   **Le mie parole**, Export/Import JSON, **toggle lingua IT/EN** completo, tema chiaro/scuro,
   ombre profonde per dare rilievo ai blocchi.

@@ -224,6 +224,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
 .group.g-k{background:var(--known-soft)} .group.g-k .n{color:var(--known)}
 .group.g-m{background:var(--yuzu-soft)} .group.g-m .n{color:var(--yuzu-ink)}
 .group.g-x{background:var(--sakura-soft)} .group.g-x .n{color:var(--sakura)}
+.group.g-d{background:var(--hard-soft)} .group.g-d .n{color:var(--hard)}
 .group[aria-pressed="true"]{border-color:var(--ink)}
 .start-wrap{position:sticky;bottom:0;margin-top:auto;padding-top:10px;padding-bottom:max(4px, env(safe-area-inset-bottom));background:linear-gradient(to top, var(--bg) 70%, transparent)}
 .start{width:100%;background:var(--learn);color:#fff;border-radius:999px;padding:18px;font-family:var(--display);font-size:20px;font-weight:600;box-shadow:0 14px 28px -12px var(--learn)}
@@ -260,7 +261,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
 .kv dd{margin:0;font-family:var(--jp);font-weight:700;font-size:18px}
 .examples{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:100%}
 .examples span{background:var(--surface2);border:2px solid var(--line);border-radius:14px;padding:5px 10px;font-size:13px;font-weight:700}
-.examples span .jp{font-size:15px;margin-right:4px}
+.examples span .jp{font-size:15px;margin-right:4px;padding:0;border:0;background:none}
 .stamp{position:absolute;top:26px;z-index:3;font-family:var(--display);font-weight:700;font-size:22px;line-height:1;padding:8px 14px;border-radius:16px;border:4px solid;opacity:0;pointer-events:none;background:var(--surface)}
 .stamp.yes{left:22px;color:var(--known);border-color:var(--known);transform:rotate(-12deg)}
 .stamp.no{right:22px;color:var(--learn);border-color:var(--learn);transform:rotate(12deg)}
@@ -268,6 +269,19 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
 .unseen-btn{display:flex;align-items:center;justify-content:center;gap:9px;margin:12px auto 0;background:var(--sakura-soft);color:var(--sakura);border-radius:999px;padding:11px 18px;font-weight:800;font-size:14px}
 .unseen-btn svg{width:18px;height:18px;display:block;flex:none}
 .unseen-btn:active{transform:scale(.96)}
+:root{--hard:#7461CF;--hard-soft:rgba(116,97,207,.16)}
+:root[data-theme="dark"]{--hard:#A596F2;--hard-soft:rgba(140,122,235,.2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hard:#A596F2;--hard-soft:rgba(140,122,235,.2)}}
+.flag-row{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:12px}
+.flag-row .unseen-btn{margin:0;padding:11px 16px}
+.unseen-btn.hard{background:var(--hard-soft);color:var(--hard)}
+.unseen-btn.hard[aria-pressed="true"]{background:#7461CF;color:#fff}
+.hard-ic{display:none;width:26px;height:26px;border-radius:50%;background:#7461CF;color:#fff;align-items:center;justify-content:center;flex:none;margin-left:auto}
+.hard-ic svg{width:15px;height:15px}
+.card-wrap.is-hard .hard-ic{display:inline-flex}
+.hard-mini{flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);opacity:.45}
+.hard-mini svg{width:19px;height:19px}
+.hard-mini[aria-pressed="true"]{background:#7461CF;color:#fff;opacity:1}
 .actions{display:flex;justify-content:center;align-items:center;gap:22px}
 .act{border-radius:50%;display:inline-flex;align-items:center;justify-content:center;box-shadow:var(--shadow);transition:transform .15s;flex:none}
 .act:active{transform:scale(.9)}
@@ -468,6 +482,18 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{background:var(--surface);box-shadow:var(--shadow);border-radius:999px;padding:9px 14px;font-weight:800;font-size:13px;color:var(--muted)}
 .chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.big.kj-big{font-size:70px}
+@media (max-height:760px){
+  .main:has(.kj-big){gap:4px} .big.kj-big{font-size:44px;line-height:1.1}
+  .kj-big ~ .meaning{font-size:20px} .kj-big ~ .kv{gap:0 10px} .kj-big ~ .kv dd{font-size:15px} .kj-big ~ .romaji{font-size:15px}
+  .kj-big ~ .examples{gap:4px} .kj-big ~ .examples>span{padding:2px 8px;font-size:12px}
+}
+.rt.vb .jp{font-size:15px;white-space:normal}
+.rt.kj .jp.kj{font-size:32px;line-height:1.15}
+.rt.kj .jp{font-size:15px;white-space:normal}
+.rt.kj .jp.w1{white-space:nowrap}
+.rt.kj small{color:var(--muted);font-weight:700;font-size:12px}
+.draw-front b.sm{font-size:27px}
 .gp-note{font-size:13px;color:var(--muted);font-weight:600;background:var(--surface2);border-radius:12px;padding:9px 12px;line-height:1.5}
 .lvocab{display:flex;flex-direction:column;gap:7px;background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:13px 15px}
 .lvocab span{font-size:14px;font-weight:600;color:var(--muted)}
@@ -565,7 +591,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
     </button>
     <button class="deck kana" id="deckKana">
       <span class="deco"></span>
-      <div class="head"><div><h2>Kana</h2><p id="kanaSub"></p></div><span class="badge"><span>あ</span></span></div>
+      <div class="head"><div><h2>Kana e kanji</h2><p id="kanaSub"></p></div><span class="badge"><span>あ</span></span></div>
       <div class="meter" id="kanaMeter"></div>
       <div class="legend" id="kanaLegend"></div>
     </button>
@@ -601,7 +627,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
       <h1 id="setupTitle">Parole</h1>
     </div>
     <div class="seg" id="kkSeg" hidden>
-      <button data-kk="h">Hiragana</button><button data-kk="k">Katakana</button>
+      <button data-kk="all">Tutti</button><button data-kk="h">Hiragana</button><button data-kk="k">Katakana</button><button data-kk="j">Kanji</button>
     </div>
     <div class="summary" id="summary"></div>
     <p class="label" id="kindLabel" hidden>Cosa studiare</p>
@@ -632,7 +658,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
       <button class="act flip" id="btnFlip" aria-label="Gira la carta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7"/><path d="M20 4v4.7h-4.7"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.3"/><path d="M4 20v-4.7h4.7"/></svg></button>
       <button class="act util ro ro-tgl" id="btnRomaji" aria-label="Mostra o nascondi il romaji" aria-pressed="true">R</button>
     </div>
-    <button class="unseen-btn" id="btnUnseen" aria-label="Segna come mai vista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7a11 11 0 0 1-5-1.2"/><circle cx="12" cy="12" r="2.5"/><path d="M3 3l18 18"/></svg>Mai vista</button>
+    <div class="flag-row">
+      <button class="unseen-btn hard" id="btnHard" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>Difficile</button>
+      <button class="unseen-btn" id="btnUnseen" aria-label="Segna come mai vista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7a11 11 0 0 1-5-1.2"/><circle cx="12" cy="12" r="2.5"/><path d="M3 3l18 18"/></svg>Mai vista</button>
+    </div>
   </section>
 
   <!-- DONE -->
@@ -657,7 +686,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
       <h1>Elenco</h1>
     </div>
     <div class="seg" id="listSeg">
-      <button data-d="w">Parole</button><button data-d="kana">Hiragana</button><button data-d="g">GENKI</button><button data-d="c">Date</button>
+      <button data-d="w">Parole</button><button data-d="kana">Kana</button><button data-d="g">GENKI</button><button data-d="c">Date</button>
     </div>
     <input class="search" id="search" type="search" placeholder="Cerca in giapponese, romaji o italiano…" autocomplete="off">
     <p class="note">Tocca l'etichetta per cambiare gruppo: Nuova → Da imparare → La so → Mai vista. Le "Mai vista" restano in un gruppo a parte (fuori dagli altri, incluse solo nel Mix).</p>
@@ -754,8 +783,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
       <h1 id="drawTitle">Disegna gli hiragana</h1>
       <span class="hb-count" id="drawScore"></span>
     </div>
-    <div class="seg" id="drawScriptSeg"><button data-ws="h">Hiragana</button><button data-ws="k">Katakana</button></div>
-    <p class="hello">Guarda il romaji e disegna l'hiragana col dito.
+    <div class="seg" id="drawScriptSeg"><button data-ws="h">Hiragana</button><button data-ws="k">Katakana</button><button data-ws="j">Kanji</button></div>
+    <p class="hello">Leggi il suono e disegna il simbolo col dito.
       <small>Poi gira la carta (o "Mostra soluzione") per vedere il simbolo giusto.</small></p>
     <div class="draw-flip">
       <div class="draw-card" id="drawCard">
@@ -792,6 +821,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ramune);outline
       <button class="tool" id="readReveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Mostra soluzione</button>
       <button class="tool" id="readNext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Avanti</button>
     </div>
+    <div class="flag-row"><button class="unseen-btn hard" id="readHard" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>Difficile</button></div>
     <p class="note">Le letture irregolari (4時 yoji, 9時 kuji; 300 さんびゃく, 600 ろっぴゃく, 1000 せん…) sono quelle che fanno inciampare: ripetile finché diventano automatiche.</p>
   </section>
 
@@ -2133,6 +2163,27 @@ const KANA_ROWS = [
 KANA_ROWS.forEach(r=>{ if(r.lab.indexOf('Yōon')===0) r.yoon=1; });
 const YOON_ROWS = KANA_ROWS.filter(r=>r.yoon);
 const YOON_SET = new Set(); YOON_ROWS.forEach(r=>r.h.forEach(c=>YOON_SET.add(c)));
+// KANJI (GENKI, parte Lettura e scrittura): [kanji, on, kun, romaji, significato, tratti, [[parola, kana, significato]]]
+// gruppi nuovi: aggiungi una riga qui e accendila in prefs.kgroups.j con una migrazione
+const KANJI_ROWS = [
+  {id:"j1", lab:"Numeri 1-10", sub:"Lezione 3 · 001-010", items:[
+    ["一", "いち・いっ", "ひと", "ichi", "uno", 1, [["一時", "いちじ", "le una"], ["一年生", "いちねんせい", "studente del 1° anno"], ["一つ", "ひとつ", "uno (cosa)"]]],
+    ["二", "に", "ふた", "ni", "due", 2, [["二時", "にじ", "le due"], ["二年生", "にねんせい", "studente del 2° anno"], ["二つ", "ふたつ", "due (cose)"]]],
+    ["三", "さん", "みっ", "san", "tre", 3, [["三時", "さんじ", "le tre"], ["三月", "さんがつ", "marzo"], ["三つ", "みっつ", "tre (cose)"]]],
+    ["四", "し", "よん・よ・よっ", "yon / shi", "quattro", 5, [["四時", "よじ", "le quattro"], ["四月", "しがつ", "aprile"], ["四つ", "よっつ", "quattro (cose)"]]],
+    ["五", "ご", "いつ", "go", "cinque", 4, [["五時", "ごじ", "le cinque"], ["五月", "ごがつ", "maggio"], ["五つ", "いつつ", "cinque (cose)"]]],
+    ["六", "ろく・ろっ", "むっ", "roku", "sei", 4, [["六時", "ろくじ", "le sei"], ["六百", "ろっぴゃく", "seicento"], ["六つ", "むっつ", "sei (cose)"]]],
+    ["七", "しち", "なな", "shichi / nana", "sette", 2, [["七時", "しちじ", "le sette"], ["七月", "しちがつ", "luglio"], ["七つ", "ななつ", "sette (cose)"]]],
+    ["八", "はち・はっ", "やっ", "hachi", "otto", 2, [["八時", "はちじ", "le otto"], ["八百", "はっぴゃく", "ottocento"], ["八つ", "やっつ", "otto (cose)"]]],
+    ["九", "きゅう・く", "ここの", "kyuu / ku", "nove", 2, [["九時", "くじ", "le nove (ora)"], ["九月", "くがつ", "settembre"], ["九つ", "ここのつ", "nove (cose)"]]],
+    ["十", "じゅう・じゅっ・じっ", "とお", "juu", "dieci", 2, [["十時", "じゅうじ", "le dieci"], ["十月", "じゅうがつ", "ottobre"], ["十", "とお", "dieci (cose)"]]]]},
+  {id:"j2", lab:"100, 1000, 10.000, yen, ora", sub:"Lezione 3 · 011-015", items:[
+    ["百", "ひゃく・びゃく・ぴゃく", "", "hyaku", "cento", 6, [["三百", "さんびゃく", "trecento"], ["六百", "ろっぴゃく", "seicento"], ["八百", "はっぴゃく", "ottocento"]]],
+    ["千", "せん・ぜん", "", "sen", "mille", 3, [["三千", "さんぜん", "tremila"], ["八千", "はっせん", "ottomila"], ["千円", "せんえん", "mille yen"]]],
+    ["万", "まん", "", "man", "diecimila", 3, [["一万", "いちまん", "diecimila"], ["十万", "じゅうまん", "centomila"], ["百万", "ひゃくまん", "un milione"]]],
+    ["円", "えん", "まる", "en", "yen, cerchio", 4, [["百円", "ひゃくえん", "cento yen"], ["円", "えん", "cerchio"], ["円い", "まるい", "rotondo"]]],
+    ["時", "じ", "とき", "ji", "ora, tempo", 10, [["一時", "いちじ", "le una"], ["時々", "ときどき", "a volte"], ["時計", "とけい", "orologio"]]]]}
+];
 function buildItems(){
   ITEMS.length=0; BLOCKS.length=0; GENKI_CHAPTERS.length=0; WORD_MEAN=null;
   // parole di serie
@@ -2166,6 +2217,8 @@ function buildItems(){
     row.h.forEach((ch,i)=>{ if(ch) ITEMS.push({id:'h:'+ch, d:'h', grp:row.id, theme:row.lab, jp:ch, ro:row.r[i]}); });
     row.k.forEach((ch,i)=>{ if(ch) ITEMS.push({id:'k:'+ch, d:'k', grp:row.id, theme:row.lab, jp:ch, ro:row.r[i]}); });
   });
+  KANJI_ROWS.forEach(row=>row.items.forEach(([jp,on,kun,ro,it,strokes,ex])=>
+    ITEMS.push({id:'j:'+jp, d:'j', grp:row.id, theme:row.lab, jp, on, kun, ro, it, strokes, ex:ex.map(w=>({jp:w[0],kana:w[1],it:w[2]}))})));
   // GENKI (dal libro): @ = lezione/capitolo, # = argomento
   let gt='GENKI', gch='Lezione 1';
   RAW_GENKI.trim().split('\n').forEach(line=>{
@@ -2178,26 +2231,27 @@ function buildItems(){
   });
   pushCalItems();
   WORDS = ITEMS.filter(x=>x.d==='w');
-  ITEMS.filter(x=>x.d==='j').forEach(k=>{ k.ex = WORDS.filter(w=>w.jp.includes(k.jp)).sort((a,b)=>a.jp.length-b.jp.length).slice(0,4); });
 }
 /* deck key: 'w' parole, 'kana' hiragana+katakana, 'j' kanji */
-const inDeck = (x,deck) => deck==='kana' ? (x.d==='h'||x.d==='k') : x.d===deck;
+const inDeck = (x,deck) => deck==='kana' ? (x.d==='h'||x.d==='k'||x.d==='j') : x.d===deck;
 
 /* ================= STATE ================= */
 const LS_KEY='kotoba-swipe-v1', PREF_KEY='kotoba-swipe-prefs', THEME_KEY='kotoba-theme';
 let state = {v:1, updatedAt:0, s:{}};
 try{ const j=JSON.parse(localStorage.getItem(LS_KEY)); if(j && j.s) state=j; }catch(e){}
 const KG_DEFAULT = ['a','ka','sa','ta','na','ha','ma','ya','ra','wa'];
-let prefs = {deck:'w', kk:'kana', group:'n', dir:'f', len:20, blocks:[], gch:[], kkScript:'h', kgroups:{h:KG_DEFAULT.slice(), k:[]}, readFmt:'all', buildDir:'r2h', showRo:true, writeScript:'h', lang:'it', tapTrans:false};
+let prefs = {deck:'w', kk:'kana', group:'n', dir:'f', len:20, blocks:[], gch:[], kgroups:{h:KG_DEFAULT.slice(), k:[]}, readFmt:'all', buildDir:'r2h', showRo:true, writeScript:'h', lang:'it', tapTrans:false};
 try{ Object.assign(prefs, JSON.parse(localStorage.getItem(PREF_KEY))||{}); }catch(e){}
 if(!Array.isArray(prefs.blocks)) prefs.blocks=[];
 if(!Array.isArray(prefs.gch)) prefs.gch=[];
-if(prefs.kkScript!=='h' && prefs.kkScript!=='k') prefs.kkScript='h';
 if(!prefs.kgroups || typeof prefs.kgroups!=='object') prefs.kgroups={h:KG_DEFAULT.slice(), k:[]};
 if(!Array.isArray(prefs.kgroups.h)) prefs.kgroups.h=KG_DEFAULT.slice();
 if(!Array.isArray(prefs.kgroups.k)) prefs.kgroups.k=[];
 if(!prefs.hExtV2){ ['ma','ya','ra','wa'].forEach(id=>{ if(!prefs.kgroups.h.includes(id)) prefs.kgroups.h.push(id); }); prefs.hExtV2=1; }
 if(prefs.readFmt==null) prefs.readFmt='all';
+if(!['all','h','k','j'].includes(prefs.kkMode)) prefs.kkMode='all';          // cosa studiare: tutti / hiragana / katakana / kanji
+if(!Array.isArray(prefs.kgroups.j)) prefs.kgroups.j=KANJI_ROWS.map(r=>r.id);
+if(!['h','k','j'].includes(prefs.drawScript)) prefs.drawScript=prefs.writeScript==='k'?'k':'h';
 if(!['all','w','f'].includes(prefs.gkind)) prefs.gkind='all';      // GENKI: parole e frasi / solo parole / solo frasi
 if(!Array.isArray(prefs.cch)) prefs.cch=[];                        // categorie scelte per le card (vuoto = tutte)
 if(!Array.isArray(prefs.quizCats)) prefs.quizCats=[];              // idem per il quiz
@@ -2332,6 +2386,14 @@ Object.assign(TR, {
 const st = id => state.s[id] || 'n';
 function persist(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){ toast('Impossibile salvare: spazio del browser non disponibile'); } touch(); }
 function setStatus(id, v){ if(v==='n') delete state.s[id]; else state.s[id]=v; state.updatedAt=Date.now(); persist(); }
+/* card segnate «difficili»: un segno in più, indipendente da la so / da imparare */
+const HARD_KEY='kotoba-hard-v1';
+const cleanHard = o => { const h={}; if(o && typeof o==='object') Object.keys(o).forEach(k=>{ if(o[k]) h[k]=1; }); return h; };
+let HARD={}; try{ HARD=cleanHard(JSON.parse(localStorage.getItem(HARD_KEY))); }catch(e){}
+const isHard = id => !!HARD[id];
+function saveHard(){ try{ localStorage.setItem(HARD_KEY, JSON.stringify(HARD)); }catch(e){ toast('Impossibile salvare: spazio del browser non disponibile'); } touch(); }
+function toggleHard(id){ if(HARD[id]) delete HARD[id]; else HARD[id]=1; saveHard(); return isHard(id); }
+const FLAME_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>';
 /* parole e gruppi aggiunti dall'utente */
 const CUSTOM_KEY='kotoba-custom-v1';
 let CUSTOM = {v:1, blocks:[], words:[]};
@@ -2448,9 +2510,9 @@ function meter(el, legend, c){
   legend.innerHTML = `<span><i class="dot-k"></i><span><b>${c.k}</b> ${L('la so')}</span></span><span><i class="dot-l"></i><span><b>${c.l}</b> ${L('da imparare')}</span></span><span><i class="dot-n"></i><span><b>${c.n}</b> ${L('nuove')}</span></span><span class="pct">${c.pct}% ${L('appreso')}</span>`;
 }
 function renderHome(){
-  const cw=counts(WORDS), ck=counts(ITEMS.filter(x=>x.d==='h'||x.d==='k')), cg=counts(ITEMS.filter(x=>x.d==='g'));
+  const cw=counts(WORDS), ck=counts(ITEMS.filter(x=>inDeck(x,'kana'))), cg=counts(ITEMS.filter(x=>x.d==='g'));
   $('wordsSub').textContent = `${cw.vis} ${L('parole')} · ${BLOCKS.length} ${L('blocchi')}`;
-  $('kanaSub').textContent = `${ITEMS.filter(x=>x.d==='h').length} hiragana · ${ITEMS.filter(x=>x.d==='k').length} katakana`;
+  $('kanaSub').textContent = `${ITEMS.filter(x=>x.d==='h').length} hiragana · ${ITEMS.filter(x=>x.d==='k').length} katakana · ${ITEMS.filter(x=>x.d==='j').length} kanji`;
   $('genkiSub').textContent = `${cg.t} ${L('card')}`;
   meter($('wordsMeter'),$('wordsLegend'),cw); meter($('kanaMeter'),$('kanaLegend'),ck); meter($('genkiMeter'),$('genkiLegend'),cg);
   const cc=counts(ITEMS.filter(x=>x.d==='c'));
@@ -2483,11 +2545,11 @@ const SECTIONS = {
     {b:'Le mie parole', s:'Crea gruppi e aggiungi le tue parole', act:'cards'},
     {b:'Elenco e backup', s:'Cerca, sposta tra i gruppi, salva i progressi', act:'list'},
   ]},
-  kana:{ title:'Kana', tint:'t-kana', sub:'Hiragana e katakana: simboli, scrittura e pronunce.', items:[
-    {b:'Studia i simboli', s:'Hiragana e katakana, swipe', act:'study'},
+  kana:{ title:'Kana e kanji', tint:'t-kana', sub:'Hiragana, katakana e kanji: simboli, scrittura e pronunce.', items:[
+    {b:'Studia i simboli', s:'Hiragana, katakana, kanji o tutti insieme', act:'study'},
     {b:'Scrivi i kana', s:'Hiragana o katakana: componi dal romaji', act:'build'},
     {b:'Miscuglio', s:'Hiragana e katakana insieme: componi le parole', act:'mix'},
-    {b:'Disegna i kana', s:'Hiragana o katakana: scrivi col dito', act:'draw'},
+    {b:'Disegna i simboli', s:'Hiragana, katakana o kanji: scrivi col dito', act:'draw'},
     {b:'Pronunce', s:'yōon きゃ・しゃ e doppie っ: parole e ripasso', act:'yoon'},
   ]},
   g:   { title:'GENKI', tint:'t-genki', sub:'Il libro GENKI: card, grammatica e frasi.', items:[
@@ -2542,6 +2604,7 @@ const GROUPS = [
   {k:'n', cls:'g-n', name:'Nuove', sub:'Mai studiate qui'},
   {k:'k', cls:'g-k', name:'Le so già', sub:'Ripasso di mantenimento'},
   {k:'h', cls:'g-x', name:'Mai viste', sub:'Segnate: mai viste'},
+  {k:'d', cls:'g-d', name:'Difficili', sub:'Segnate col pulsante «Difficile»'},
   {k:'m', cls:'g-m', name:'Mix', sub:'Tutto, incluse le mai viste'}
 ];
 // card GENKI del tipo scelto: tutte, solo parole ('w') o solo frasi ('f')
@@ -2549,13 +2612,14 @@ const genkiKind = () => ITEMS.filter(x=>x.d==='g' && (prefs.gkind==='all' || (pr
 function selection(deck){
   if(deck==='g'){ const gc=prefs.gch.filter(i=>i<GENKI_CHAPTERS.length); return genkiKind().filter(x=>!gc.length || gc.includes(x.gc)); }
   if(deck==='c') return ITEMS.filter(x=>x.d==='c' && (!prefs.cch.length || prefs.cch.includes(x.c)));
-  if(deck==='kana'){ const eh=prefs.kgroups.h||[], ek=prefs.kgroups.k||[]; return ITEMS.filter(x=> (x.d==='h' && eh.includes(x.grp)) || (x.d==='k' && ek.includes(x.grp)) ); }
+  if(deck==='kana') return ITEMS.filter(x=>inDeck(x,'kana') && (prefs.kkMode==='all' || prefs.kkMode===x.d) && (prefs.kgroups[x.d]||[]).includes(x.grp));
   const bl = prefs.blocks.filter(b=>b<BLOCKS.length);
   return ITEMS.filter(x=>inDeck(x,deck) && (deck!=='w' || !bl.length || bl.includes(x.b)));
 }
 function poolFor(deck, group){
   const sel=selection(deck);
   if(group==='m') return sel;                             // Mix = tutto, incluse le "mai viste"
+  if(group==='d') return sel.filter(x=>isHard(x.id));     // solo le difficili, qualunque sia lo stato
   if(group==='h') return sel.filter(x=>st(x.id)==='h');   // solo le "mai viste"
   return sel.filter(x=>st(x.id)!=='h' && st(x.id)===group); // n / l / k: escluse le "mai viste"
 }
@@ -2566,18 +2630,22 @@ const DIRS = {
   kana:[['f','Simbolo'],['r','Romaji']],
   j:   [['f','Kanji'],['r','Significato']]
 };
+const SCRIPT_NAME = {h:'Hiragana', k:'Katakana', j:'Kanji'};
+// gruppi di un alfabeto: [{id, small, lab, items}]
+const scriptRows = sc => sc==='j' ? KANJI_ROWS.map(r=>({id:r.id, small:r.sub, lab:r.lab, items:ITEMS.filter(x=>x.d==='j' && x.grp===r.id)}))
+  : KANA_ROWS.map(r=>({id:r.id, small:r.r[0]+'–'+r.r[r.r.length-1], lab:r.lab, items:ITEMS.filter(x=>x.d===sc && x.grp===r.id)})).filter(r=>r.items.length);
 function renderSetup(){
   const deck=activeDeck(), isW = deck==='w', isKana = deck==='kana';
-  $('setupTitle').textContent = isW ? L('Parole') : (deck==='g' ? 'GENKI' : deck==='c' ? L('Date, ore e prezzi') : (isKana ? (prefs.kkScript==='h'?'Hiragana':'Katakana') : 'Hiragana'));
+  $('setupTitle').textContent = isW ? L('Parole') : (deck==='g' ? 'GENKI' : deck==='c' ? L('Date, ore e prezzi') : SCRIPT_NAME[prefs.kkMode]||L('Kana e kanji'));
   $('kkSeg').hidden = !isKana;
-  if(isKana){ $('kkSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.kk===prefs.kkScript)); }
+  if(isKana){ $('kkSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.kk===prefs.kkMode)); }
 
   // riepilogo
   const sel = counts(selection(deck));
   const label = isW ? (prefs.blocks.length ? (prefs.blocks.length===1 ? `${L('Blocco')} ${prefs.blocks[0]+1}` : `${prefs.blocks.length} ${L('blocchi scelti')}`) : L('Tutte le parole'))
     : deck==='g' ? (prefs.gch.length ? (prefs.gch.length===1 ? L(GENKI_CHAPTERS[prefs.gch[0]]) : `${prefs.gch.length} ${L('lezioni scelte')}`) : L('Tutte le lezioni'))
     : deck==='c' ? (prefs.cch.length ? (prefs.cch.length===1 ? L(CAL_CATS.find(c=>c.k===prefs.cch[0]).name) : `${prefs.cch.length} ${L('categorie scelte')}`) : L('Tutte le categorie'))
-    : isKana ? (`${(prefs.kgroups.h||[]).length} ${L('gruppi hiragana')} + ${(prefs.kgroups.k||[]).length} katakana`) : 'Hiragana';
+    : prefs.kkMode==='all' ? L('Hiragana + katakana + kanji') : `${SCRIPT_NAME[prefs.kkMode]} · ${(prefs.kgroups[prefs.kkMode]||[]).length} ${L('gruppi')}`;
   $('summary').innerHTML = `${ring(sel.pct,64)}<div class="txt"><b>${esc(label)}: ${sel.pct}% ${L('appreso')}</b><span>${sel.k} ${L('la so')} · ${sel.l} ${L('da imparare')} · ${sel.n} ${L('nuove')}</span></div>`;
 
   // blocchi (parole) / lezioni (GENKI) / gruppi (kana)
@@ -2611,15 +2679,18 @@ function renderSetup(){
       html += `<button class="block" data-b="${C.k}" aria-pressed="${prefs.cch.includes(C.k)}">${ring(c.pct,46)}<span class="txt"><small>${its.slice(0,3).map(x=>esc(x.kana)).join('・')}…</small><b>${L(C.name)}</b><span class="sub">${c.k} / ${c.vis} · ${c.l} ${L('da imparare')}</span></span>${checkSvg}</button>`;
     });
     $('blocks').innerHTML = html;
+  } else if(isKana && prefs.kkMode==='all'){
+    // tutti insieme: una riga per alfabeto, toccandola si scelgono i suoi gruppi
+    $('blocks').innerHTML = ['h','k','j'].map(sc=>{
+      const rows=scriptRows(sc), en=(prefs.kgroups[sc]||[]), on=rows.filter(r=>en.includes(r.id)), c=counts(on.flatMap(r=>r.items));
+      return `<button class="block" data-mode="${sc}">${ring(c.pct,46)}<span class="txt"><small>${on.length} / ${rows.length} ${L('gruppi')}</small><b>${SCRIPT_NAME[sc]}</b><span class="sub">${c.k} / ${c.vis} · ${c.l} ${L('da imparare')}</span></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;opacity:.5"><path d="M9 5l7 7-7 7"/></svg></button>`;
+    }).join('');
   } else if(isKana){
-    const sc=prefs.kkScript, en=prefs.kgroups[sc]||[];
-    const rows=KANA_ROWS.filter(row=>ITEMS.some(x=>x.d===sc && x.grp===row.id));
+    const sc=prefs.kkMode, en=prefs.kgroups[sc]||[], rows=scriptRows(sc);
     const allOn = en.length>=rows.length;
     let html = `<button class="block" data-b="all" aria-pressed="${allOn}">${ring(counts(ITEMS.filter(x=>x.d===sc)).pct,46)}<span class="txt"><small>${L('tutti')}</small><b>${L('Tutti i gruppi')}</b><span class="sub">${allOn?L('tocca per togliere tutto'):L('attiva tutti i gruppi')}</span></span>${checkSvg}</button>`;
     rows.forEach(row=>{
-      const items=ITEMS.filter(x=>x.d===sc && x.grp===row.id);
-      const c=counts(items);
-      html += `<button class="block" data-b="${row.id}" aria-pressed="${en.includes(row.id)}">${ring(c.pct,46)}<span class="txt"><small>${esc(row.r[0])}–${esc(row.r[row.r.length-1])}</small><b>${esc(L(row.lab))}</b><span class="sub">${items.map(x=>esc(x.jp)).join(' ')}</span></span>${checkSvg}</button>`;
+      html += `<button class="block" data-b="${row.id}" aria-pressed="${en.includes(row.id)}">${ring(counts(row.items).pct,46)}<span class="txt"><small>${esc(L(row.small))}</small><b>${esc(L(row.lab))}</b><span class="sub">${row.items.map(x=>esc(x.jp)).join(' ')}</span></span>${checkSvg}</button>`;
     });
     $('blocks').innerHTML = html;
   }
@@ -2631,20 +2702,21 @@ function renderSetup(){
   }).join('');
 
   // direzione
-  $('dirSeg').innerHTML = DIRS[deck].map(([k,l])=>`<button data-dir="${k}" aria-pressed="${prefs.dir===k}">${L(l)}</button>`).join('');
+  $('dirSeg').innerHTML = DIRS[isKana && prefs.kkMode==='j' ? 'j' : deck].map(([k,l])=>`<button data-dir="${k}" aria-pressed="${prefs.dir===k}">${L(l)}</button>`).join('');
   $('lenSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', +b.dataset.len===prefs.len));
 
   const n=poolFor(deck,prefs.group).length;
   $('startBtn').disabled = !n;
   $('startBtn').textContent = n ? `${L('Inizia')} · ${prefs.len ? Math.min(prefs.len,n) : n} ${L('carte')}` : L('Nessuna carta in questo gruppo');
 }
-$('kkSeg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; prefs.kkScript=b.dataset.kk; savePrefs(); renderSetup(); });
+$('kkSeg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; prefs.kkMode=b.dataset.kk; savePrefs(); renderSetup(); });
 $('blocks').addEventListener('click',e=>{
+  const m=e.target.closest('button[data-mode]'); if(m){ prefs.kkMode=m.dataset.mode; savePrefs(); renderSetup(); return; }
   const b=e.target.closest('button[data-b]'); if(!b) return;
   const deck=activeDeck();
   if(deck==='kana'){
-    const sc=prefs.kkScript;
-    const allIds=KANA_ROWS.filter(r=>ITEMS.some(x=>x.d===sc && x.grp===r.id)).map(r=>r.id);
+    const sc=prefs.kkMode;
+    const allIds=scriptRows(sc).map(r=>r.id);
     let en=prefs.kgroups[sc]||[];
     if(b.dataset.b==='all'){ en = (en.length>=allIds.length) ? [] : allIds.slice(); }
     else { const id=b.dataset.b; en = en.includes(id) ? en.filter(x=>x!==id) : [...en, id]; }
@@ -2690,7 +2762,7 @@ function faces(x){
   const tint=DECK_TINT[x.d];
   const deco = `<span class="deco" style="width:220px;height:220px;right:-80px;bottom:-90px;background:${tint[0]}"></span><span class="deco" style="width:90px;height:90px;left:-30px;top:40%;background:${tint[1]}"></span>`;
   const tagTxt = x.d==='w' ? `${L('Blocco')} ${x.b+1} · ${L(x.theme)}` : L(x.theme);
-  const top = `<div class="top"><span class="tag">${esc(tagTxt)}</span><span class="status-tag st-${st(x.id)}">${L(ST_NAME[st(x.id)])}</span></div>`;
+  const top = `<div class="top"><span class="tag">${esc(tagTxt)}</span><span class="hard-ic">${FLAME_SVG}</span><span class="status-tag st-${st(x.id)}">${L(ST_NAME[st(x.id)])}</span></div>`;
   const jpBig = `<div class="big" style="font-size:${jpSize(x.jp)}px">${esc(x.jp)}</div>`;
   let front, back;
   if(x.d==='w'||x.d==='g'||x.d==='c'){
@@ -2707,10 +2779,10 @@ function faces(x){
       back = rev ? jpSide : itBig;
     }
   } else if(x.d==='j'){
-    const ex = x.ex.length ? `<div class="examples">${x.ex.map(w=>`<span><span class="jp">${esc(w.jp)}</span>${esc(L(w.it))}</span>`).join('')}</div>` : '';
+    const ex = x.ex.length ? `<div class="examples">${x.ex.map(w=>`<span><span class="jp">${esc(w.jp)}</span><span class="jp" style="all:unset;font-family:var(--jp);color:var(--ramune)">${esc(w.kana)}</span> ${esc(L(w.it))}</span>`).join('')}</div>` : '';
     front = rev ? `<div class="big it" style="font-size:${itSize(L(x.it))}px">${esc(L(x.it))}</div>` : jpBig;
-    back = `<div class="big" style="font-size:${rev?110:70}px">${esc(x.jp)}</div><div class="meaning">${esc(L(x.it))}</div>
-      <dl class="kv">${x.on?`<dt>On</dt><dd>${esc(x.on)}</dd>`:''}${x.kun?`<dt>Kun</dt><dd>${esc(x.kun)}</dd>`:''}</dl>${ex}`;
+    back = `<div class="big kj-big">${esc(x.jp)}</div><div class="meaning">${esc(L(x.it))}</div>
+      <dl class="kv">${x.on?`<dt>On</dt><dd>${esc(x.on)}</dd>`:''}${x.kun?`<dt>Kun</dt><dd>${esc(x.kun)}</dd>`:''}</dl><div class="romaji">${esc(x.ro)}</div>${ex}`;
   } else {
     const roBig = `<div class="big it" style="font-size:72px">${esc(x.ro)}</div>`;
     front = rev ? roBig : jpBig;
@@ -2730,8 +2802,13 @@ function renderCard(){
   $('undoBtn').disabled = !history.length;
   if(queue[idx+1]){ const b=document.createElement('div'); b.className='card-wrap behind'; b.innerHTML=faces(queue[idx+1]); stage.appendChild(b); }
   const w=document.createElement('div'); w.className='card-wrap'; w.innerHTML=faces(queue[idx]); stage.appendChild(w);
-  topWrap=w; busy=false; bindDrag(w);
+  topWrap=w; busy=false; bindDrag(w); paintHard();
 }
+function paintHard(){
+  const x=queue[idx]; if(!x||!topWrap) return;
+  topWrap.classList.toggle('is-hard', isHard(x.id)); $('btnHard').setAttribute('aria-pressed', isHard(x.id));
+}
+$('btnHard').onclick=()=>{ if(busy||!queue[idx]) return; toggleHard(queue[idx].id); paintHard(); };
 function flip(){ if(topWrap && !busy) topWrap.querySelector('.card').classList.toggle('flipped'); }
 function bindDrag(w){
   const yes=w.querySelector('.stamp.yes'), no=w.querySelector('.stamp.no');
@@ -2779,6 +2856,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight') decide('k'); else if(e.key==='ArrowLeft') decide('l');
   else if(e.key===' '||e.key==='ArrowUp'||e.key==='ArrowDown'){ e.preventDefault(); flip(); }
   else if(e.key==='m'||e.key==='M') decide('h');
+  else if(e.key==='d'||e.key==='D') $('btnHard').click();
   else if(e.key==='Backspace') undo();
 });
 
@@ -2805,10 +2883,11 @@ function renderList(){
   if(!rows.length){ $('listBox').innerHTML=`<div class="empty">${L('Nessun risultato')}</div>`; return; }
   $('listBox').innerHTML = rows.map(x=>{
     const sub = x.d==='w' ? `B${x.b+1} · ${x.kana!==x.jp?x.kana+' · ':''}${x.ro} — ${L(x.it)}` : x.d==='j' ? `${L(x.it)} · ${x.on||''}${x.kun?' · '+x.kun:''}` : (x.d==='g'||x.d==='c') ? `${L(x.theme)} · ${x.d==='c'&&x.kana!==x.jp?x.kana+' · ':''}${x.ro}${x.it?' — '+L(x.it):''}` : `${L(x.theme)} · ${x.ro}`;
-    return `<div class="item"><div class="w"><span class="jp">${esc(x.jp)}</span><small>${esc(sub)}</small></div><button class="status-tag st-${st(x.id)}" data-id="${esc(x.id)}">${L(ST_NAME[st(x.id)])}</button></div>`;
+    return `<div class="item"><div class="w"><span class="jp">${esc(x.jp)}</span><small>${esc(sub)}</small></div><button class="hard-mini" data-hard="${esc(x.id)}" aria-pressed="${isHard(x.id)}" aria-label="${L('Difficile')}">${FLAME_SVG}</button><button class="status-tag st-${st(x.id)}" data-id="${esc(x.id)}">${L(ST_NAME[st(x.id)])}</button></div>`;
   }).join('');
 }
 $('listBox').addEventListener('click',e=>{
+  const hb=e.target.closest('button[data-hard]'); if(hb){ hb.setAttribute('aria-pressed', toggleHard(hb.dataset.hard)); return; }
   const b=e.target.closest('button[data-id]'); if(!b) return;
   const id=b.dataset.id, nv=CYCLE[st(id)]; setStatus(id,nv);
   b.className='status-tag st-'+nv; b.textContent=L(ST_NAME[nv]);
@@ -2818,7 +2897,7 @@ $('search').addEventListener('input',renderList);
 $('listBack').onclick=()=>{ window.history.back(); };
 
 $('exportBtn').onclick=()=>{
-  const blob=new Blob([JSON.stringify({app:'kotoba-swipe', ...state, custom:CUSTOM})],{type:'application/json'});
+  const blob=new Blob([JSON.stringify({app:'kotoba-swipe', ...state, hard:HARD, custom:CUSTOM})],{type:'application/json'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
   a.download=`kotoba-progressi-${new Date().toISOString().slice(0,10)}.json`;
   document.body.appendChild(a); a.click(); a.remove();
@@ -2833,6 +2912,7 @@ $('importFile').onchange=async e=>{
     if(!j || typeof j.s!=='object' || Array.isArray(j.s)) throw 0;
     const s={}; Object.entries(j.s).forEach(([k,v])=>{ if(['k','l','h'].includes(v)) s[k]=v; });
     state={v:1, updatedAt:Date.now(), s}; persist();
+    if(j.hard){ HARD=cleanHard(j.hard); saveHard(); }
     let extra='';
     if(j.custom && Array.isArray(j.custom.blocks) && Array.isArray(j.custom.words)){ CUSTOM=j.custom; saveCustom(); buildItems(); extra=` · ${CUSTOM.words.length} parole tue`; }
     renderList();
@@ -2844,7 +2924,7 @@ $('resetBtn').onclick=()=>{
   const b=$('resetBtn');
   if(!resetArmed){ b.textContent='Tocca di nuovo per confermare'; resetArmed=setTimeout(()=>{resetArmed=null;b.textContent='Azzera progressi';},3500); return; }
   clearTimeout(resetArmed); resetArmed=null; b.textContent='Azzera progressi';
-  state={v:1, updatedAt:Date.now(), s:{}}; persist(); renderList(); toast('Progressi azzerati');
+  state={v:1, updatedAt:Date.now(), s:{}}; persist(); HARD={}; saveHard(); renderList(); toast('Progressi azzerati');
 };
 
 /* ================= LE MIE PAROLE (editor) ================= */
@@ -2910,7 +2990,7 @@ function delGroup(gi){
   const name=CUSTOM.blocks[gi]; if(name==null) return;
   const inGroup=CUSTOM.words.filter(w=>w.block===name);
   if(!confirm(inGroup.length ? `${L('Eliminare il gruppo')} “${name}” ${L('e le sue')} ${inGroup.length} ${L('parole?')}` : `${L('Eliminare il gruppo')} “${name}”?`)) return;
-  inGroup.forEach(w=>{ delete state.s[w.id]; });
+  inGroup.forEach(w=>{ delete state.s[w.id]; delete HARD[w.id]; }); saveHard();
   CUSTOM.words = CUSTOM.words.filter(w=>w.block!==name);
   CUSTOM.blocks.splice(gi,1);
   persist(); saveCustom(); buildItems(); closeModal(); renderCards(); toast('Gruppo eliminato');
@@ -2946,7 +3026,7 @@ function openWordForm(id){
 }
 function delWord(id){
   if(!confirm(L('Eliminare questa parola?'))) return;
-  delete state.s[id];
+  delete state.s[id]; delete HARD[id]; saveHard();
   CUSTOM.words = CUSTOM.words.filter(w=>w.id!==id);
   persist(); saveCustom(); buildItems(); closeModal(); renderCards(); toast('Parola eliminata');
 }
@@ -2959,12 +3039,13 @@ function saveSyncCfg(c){ try{ localStorage.setItem(SYNC_KEY, JSON.stringify(c));
 function localUpdated(){ return +localStorage.getItem(UPD_KEY)||0; }
 function touch(){ try{ localStorage.setItem(UPD_KEY, String(Date.now())); }catch(e){} if(applyingRemote) return; const c=syncCfg(); if(c.auto && c.url && c.code){ clearTimeout(pushTimer); pushTimer=setTimeout(()=>syncPush(false), 1500); } }
 function syncEndpoint(c){ const code=String(c.code).trim().replace(/[.#$/\[\]\s]/g,'_'); return c.url.replace(/\/+$/,'') + '/sync/' + encodeURIComponent(code) + '.json'; }
-function snapshot(){ return {app:'kotoba-swipe', v:1, updatedAt: localUpdated()||Date.now(), s:state.s, custom:CUSTOM, phrase:loadPhrase()}; }
+function snapshot(){ return {app:'kotoba-swipe', v:1, updatedAt: localUpdated()||Date.now(), s:state.s, hard:HARD, custom:CUSTOM, phrase:loadPhrase()}; }
 function applySnapshot(d){
   if(!d || typeof d.s!=='object' || Array.isArray(d.s)) return false;
   const s={}; Object.entries(d.s).forEach(([k,v])=>{ if(['k','l','h'].includes(v)) s[k]=v; });
   state={v:1, updatedAt:Date.now(), s};
   try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
+  if(d.hard){ HARD=cleanHard(d.hard); try{ localStorage.setItem(HARD_KEY, JSON.stringify(HARD)); }catch(e){} }
   if(d.custom && Array.isArray(d.custom.blocks) && Array.isArray(d.custom.words)){ CUSTOM=d.custom; try{ localStorage.setItem(CUSTOM_KEY, JSON.stringify(CUSTOM)); }catch(e){} }
   if(d.phrase && d.phrase.jp){ try{ localStorage.setItem('kotoba-phrase', JSON.stringify(d.phrase)); }catch(e){} }
   try{ localStorage.setItem(UPD_KEY, String(d.updatedAt||Date.now())); }catch(e){}
@@ -3512,6 +3593,120 @@ Object.assign(TR, {
 "il 30 del mese": "the 30th",
 "il 31 del mese": "the 31st"
 });
+{ const T={
+"Numeri 1-10": "Numbers 1-10",
+"100, 1000, 10.000, yen, ora": "100, 1000, 10,000, yen, hour",
+"Lezione 3 · 001-010": "Lesson 3 · 001-010",
+"Lezione 3 · 011-015": "Lesson 3 · 011-015",
+"uno": "one",
+"le una": "one o'clock",
+"studente del 1° anno": "first-year student",
+"uno (cosa)": "one (thing)",
+"due": "two",
+"le due": "two o'clock",
+"studente del 2° anno": "second-year student",
+"due (cose)": "two (things)",
+"tre": "three",
+"le tre": "three o'clock",
+"marzo": "March",
+"tre (cose)": "three (things)",
+"quattro": "four",
+"le quattro": "four o'clock",
+"aprile": "April",
+"quattro (cose)": "four (things)",
+"cinque": "five",
+"le cinque": "five o'clock",
+"maggio": "May",
+"cinque (cose)": "five (things)",
+"sei": "six",
+"le sei": "six o'clock",
+"seicento": "six hundred",
+"sei (cose)": "six (things)",
+"sette": "seven",
+"le sette": "seven o'clock",
+"luglio": "July",
+"sette (cose)": "seven (things)",
+"otto": "eight",
+"le otto": "eight o'clock",
+"ottocento": "eight hundred",
+"otto (cose)": "eight (things)",
+"nove": "nine",
+"le nove (ora)": "nine o'clock",
+"settembre": "September",
+"nove (cose)": "nine (things)",
+"dieci": "ten",
+"le dieci": "ten o'clock",
+"ottobre": "October",
+"dieci (cose)": "ten (things)",
+"cento": "hundred",
+"trecento": "three hundred",
+"mille": "thousand",
+"tremila": "three thousand",
+"ottomila": "eight thousand",
+"mille yen": "one thousand yen",
+"diecimila": "ten thousand",
+"centomila": "one hundred thousand",
+"un milione": "one million",
+"yen, cerchio": "yen; circle",
+"cento yen": "one hundred yen",
+"cerchio": "circle",
+"rotondo": "round",
+"ora, tempo": "time; hour",
+"a volte": "sometimes",
+"orologio": "watch; clock",
+"A volte Yui non fa colazione. (abitudine)": "Yui sometimes doesn't eat breakfast. (habit)",
+"Oggi Takeshi non torna a casa. (futuro)": "Takeshi will not go home today. (future)",
+"le quattro particelle della lezione": "the four particles of the lesson",
+"Un nome dentro la frase è quasi sempre seguito da una particella, che dice che rapporto ha con il verbo. La Lezione 3 ne presenta quattro: を, で, に e へ. Qui sotto trovi を; le altre arrivano nelle pagine dopo la 88. Nel parlato le particelle spesso si lasciano cadere.": "A noun in a sentence is almost always followed by a particle, which tells you how it relates to the verb. Lesson 3 introduces four: を, で, に and へ. を is just below; the others come after page 88. In speech, particles are often dropped.",
+"i due tipi di lettura": "the two kinds of reading",
+"Quasi ogni kanji ha due tipi di lettura. On-yomi (▶ nel libro) è la pronuncia arrivata dal cinese e si usa soprattutto nelle parole composte: 一時 = いちじ. Kun-yomi (▷ nel libro) è la parola giapponese originaria e si usa spesso quando dopo il kanji ci sono degli hiragana: 一つ = ひとつ.": "Almost every kanji has two kinds of reading. On-yomi (▶ in the book) is the pronunciation borrowed from Chinese, mostly used in compounds: 一時 = いちじ. Kun-yomi (▷ in the book) is the native Japanese word, often used when hiragana follow the kanji: 一つ = ひとつ.",
+"le cinque: on-yomi": "five o'clock: on-yomi",
+"cinque cose: kun-yomi": "five things: kun-yomi",
+"numeri con più letture": "numbers with several readings",
+"Da soli si leggono di solito よん, なな, きゅう (o しち per il 7), ma con ore e mesi la lettura è fissa e va imparata: 四時 よじ, 七時 しちじ, 九時 くじ; 四月 しがつ, 七月 しちがつ, 九月 くがつ.": "On their own they are usually read よん, なな, きゅう (or しち for 7), but with hours and months the reading is fixed and must be learned: 四時 よじ, 七時 しちじ, 九時 くじ; 四月 しがつ, 七月 しちがつ, 九月 くがつ.",
+"le quattro ・ aprile": "four o'clock ・ April",
+"le nove ・ nove anni": "nine o'clock ・ nine years old",
+"suoni che cambiano": "sound changes",
+"Davanti ad alcune parole 一, 六, 八 e 十 si accorciano con una piccola っ, e la parola che segue può cambiare suono: ふん → ぷん, ひゃく → びゃく / ぴゃく, せん → ぜん.": "Before some words 一, 六, 八 and 十 shorten with a small っ, and the following word may change its sound: ふん → ぷん, ひゃく → びゃく / ぴゃく, せん → ぜん.",
+"un minuto ・ sei minuti": "one minute ・ six minutes",
+"300 ・ 600 ・ 800": "300 ・ 600 ・ 800",
+"3000 ・ 8000": "3000 ・ 8000",
+"contare le cose da 1 a 10": "counting things from 1 to 10",
+"Per contare oggetti in generale si usano le letture kun: ひとつ, ふたつ, みっつ, よっつ, いつつ, むっつ, ななつ, やっつ, ここのつ, とお. Si scrivono kanji + つ, tranne 十 (とお), che non vuole つ.": "To count things in general you use the kun readings: ひとつ, ふたつ, みっつ, よっつ, いつつ, むっつ, ななつ, やっつ, ここのつ, とお. They are written kanji + つ, except 十 (とお), which takes no つ.",
+"tre cose ・ otto cose": "three things ・ eight things",
+"i numeri grandi vanno a blocchi di 10.000": "big numbers go in blocks of 10,000",
+"Dopo 9999 si conta in 万 (まん): 一万 = 10.000, 十万 = 100.000 (dieci volte 万), 百万 = 1.000.000 (cento volte 万). Per 10.000 si dice sempre いちまん, mai solo まん.": "After 9,999 you count in 万 (まん): 一万 = 10,000, 十万 = 100,000 (ten times 万), 百万 = 1,000,000 (a hundred times 万). For 10,000 always say いちまん, never just まん.",
+"1000 yen ・ 10.000 yen": "1,000 yen ・ 10,000 yen",
+"i 15 kanji della lezione": "the 15 kanji of the lesson",
+"Sotto ogni kanji c’è il numero di tratti. Per scriverli bene: dall’alto in basso e da sinistra a destra. Le card sono in «Kana e kanji» → Studia i simboli, e in «Disegna i simboli» li scrivi col dito.": "The number of strokes is under each kanji. To write them well: top to bottom and left to right. The cards are in \"Kana and kanji\" → Study the symbols, and in \"Draw the symbols\" you write them with your finger.",
+"Lezione 3 · Kanji": "Lesson 3 · Kanji",
+"Lettura e scrittura · pp. 304-305": "Reading and writing · pp. 304-305",
+"Verbi in -ru": "Ru-verbs",
+"Verbi in -u": "U-verbs",
+"Irregolari": "Irregular verbs",
+"Affermativo": "Affirmative",
+"Negativo": "Negative",
+"tratto": "stroke",
+"tratti": "strokes",
+"Kanji": "Kanji",
+"Kana e kanji": "Kana and kanji",
+"Hiragana, katakana e kanji: simboli, scrittura e pronunce.": "Hiragana, katakana and kanji: symbols, writing and sounds.",
+"Hiragana, katakana, kanji o tutti insieme": "Hiragana, katakana, kanji or all together",
+"Disegna i simboli": "Draw the symbols",
+"Hiragana, katakana o kanji: scrivi col dito": "Hiragana, katakana or kanji: write with your finger",
+"Disegna i kanji": "Draw kanji",
+"Leggi il suono e disegna il simbolo col dito.": "Read the sound and draw the symbol with your finger.",
+"Difficile": "Hard",
+"Difficili": "Hard",
+"Segnate col pulsante «Difficile»": "Marked with the \"Hard\" button",
+"gruppi": "groups",
+"Dizionario": "Dictionary",
+"Kana": "Kana",
+"Parole": "Words",
+"Tutti": "All",
+"Hiragana + katakana + kanji": "Hiragana + katakana + kanji"
+};
+  for(const k in T) if(TR[k]==null) TR[k]=T[k]; }
 const GENKI_REVIEW = [
   {
     title:'Lezione 1', sub:'Saluti e presentarsi · pp. 39-43',
@@ -3600,7 +3795,7 @@ const GENKI_REVIEW = [
         ex:[ ['たべる → たべます / たべません','taberu → tabemasu / tabemasen','mangiare (in -ru)'],
              ['のむ → のみます ・ はなす → はなします','nomu → nomimasu ・ hanasu → hanashimasu','bere ・ parlare (in -u)'],
              ['かえる → かえります','kaeru → kaerimasu','tornare (in -u, non in -ru!)'],
-             ['する → します ・ くる → きます','suru → shimasu ・ kuru → kimasu','fare ・ venire (irregolari)'] ] },
+             ['する → します ・ くる → きます','suru → shimasu ・ kuru → kimasu','fare ・ venire (irregolari)'] ], table:ripVerbTable },
       { pat:'Come riconoscere i verbi in る', patRo:'-aru / -oru / -uru / -iru / -eru', mean:'regola pratica',
         note:'Se il verbo finisce in -aru o -oru è sicuramente un verbo in -u. Se finisce in -uru può essere irregolare (する, くる) o in -u. Se finisce in -iru o -eru di solito è in -ru, ma può essere in -u (come かえる): nel dubbio, controlla la forma in ます.',
         ex:[ ['おきる → おきます','okiru → okimasu','-iru: qui è un verbo in -ru'],
@@ -3609,15 +3804,53 @@ const GENKI_REVIEW = [
         note:'Con i verbi d’azione (mangiare, andare, guardare…) la forma ます indica (1) un’abitudine, una cosa che fai regolarmente, oppure (2) una cosa che farai o hai in programma. Non esiste un tempo futuro a parte: lo capisci da parole come あした o きょう.',
         ex:[ ['わたしは よく テレビを みます。','Watashi wa yoku terebi o mimasu.','Guardo spesso la TV. (abitudine)'],
              ['あさごはんを たべません。','Asagohan o tabemasen.','Non faccio colazione. (abitudine)'],
-             ['わたしは あした きょうとに いきます。','Watashi wa ashita Kyooto ni ikimasu.','Domani vado a Kyoto. (futuro)'] ] },
+             ['ユイさんは ときどき あさごはんを たべません。','Yui san wa tokidoki asagohan o tabemasen.','A volte Yui non fa colazione. (abitudine)'],
+             ['わたしは あした きょうとに いきます。','Watashi wa ashita Kyooto ni ikimasu.','Domani vado a Kyoto. (futuro)'],
+             ['たけしさんは きょう うちに かえりません。','Takeshi san wa kyoo uchi ni kaerimasen.','Oggi Takeshi non torna a casa. (futuro)'] ] },
+      { pat:'を ・ で ・ に ・ へ', patRo:'o ・ de ・ ni ・ e', mean:'le quattro particelle della lezione',
+        note:'Un nome dentro la frase è quasi sempre seguito da una particella, che dice che rapporto ha con il verbo. La Lezione 3 ne presenta quattro: を, で, に e へ. Qui sotto trovi を; le altre arrivano nelle pagine dopo la 88. Nel parlato le particelle spesso si lasciano cadere.',
+        ex:[] },
       { pat:'… を', patRo:'… o', mean:'complemento oggetto',
         note:'Dopo un nome, を indica l’oggetto diretto: la cosa che subisce l’azione (ciò che mangi, bevi, guardi, leggi, ascolti, studi). Si scrive を ma si pronuncia "o". Le particelle seguono il nome e dicono che ruolo ha nella frase.',
         ex:[ ['コーヒーを のみます。','Koohii o nomimasu.','Bevo caffè.'],
              ['にほんごを べんきょうします。','Nihongo o benkyoo shimasu.','Studio giapponese.'],
              ['ざっしを よみます。','Zasshi o yomimasu.','Leggo una rivista.'] ] },
     ]
+  },
+  {
+    title:'Lezione 3 · Kanji', sub:'Lettura e scrittura · pp. 304-305',
+    points:[
+      { pat:"おんよみ / くんよみ", patRo:"on-yomi / kun-yomi", mean:"i due tipi di lettura",
+        note:"Quasi ogni kanji ha due tipi di lettura. On-yomi (▶ nel libro) è la pronuncia arrivata dal cinese e si usa soprattutto nelle parole composte: 一時 = いちじ. Kun-yomi (▷ nel libro) è la parola giapponese originaria e si usa spesso quando dopo il kanji ci sono degli hiragana: 一つ = ひとつ.",
+        ex:[["五時 (ごじ)", "goji", "le cinque: on-yomi"], ["五つ (いつつ)", "itsutsu", "cinque cose: kun-yomi"]] },
+      { pat:"四 ・ 七 ・ 九", patRo:"yon/yo/shi ・ nana/shichi ・ kyuu/ku", mean:"numeri con più letture",
+        note:"Da soli si leggono di solito よん, なな, きゅう (o しち per il 7), ma con ore e mesi la lettura è fissa e va imparata: 四時 よじ, 七時 しちじ, 九時 くじ; 四月 しがつ, 七月 しちがつ, 九月 くがつ.",
+        ex:[["四時 (よじ) ・ 四月 (しがつ)", "yoji ・ shigatsu", "le quattro ・ aprile"], ["九時 (くじ) ・ 九歳 (きゅうさい)", "kuji ・ kyuusai", "le nove ・ nove anni"]] },
+      { pat:"いっ ・ ろっ ・ はっ ・ じゅっ", patRo:"i- ・ ro- ・ ha- ・ ju- + っ", mean:"suoni che cambiano",
+        note:"Davanti ad alcune parole 一, 六, 八 e 十 si accorciano con una piccola っ, e la parola che segue può cambiare suono: ふん → ぷん, ひゃく → びゃく / ぴゃく, せん → ぜん.",
+        ex:[["一分 (いっぷん) ・ 六分 (ろっぷん)", "ippun ・ roppun", "un minuto ・ sei minuti"], ["三百 ・ 六百 ・ 八百", "sanbyaku ・ roppyaku ・ happyaku", "300 ・ 600 ・ 800"], ["三千 ・ 八千", "sanzen ・ hassen", "3000 ・ 8000"]] },
+      { pat:"一つ … 十", patRo:"hitotsu … too", mean:"contare le cose da 1 a 10",
+        note:"Per contare oggetti in generale si usano le letture kun: ひとつ, ふたつ, みっつ, よっつ, いつつ, むっつ, ななつ, やっつ, ここのつ, とお. Si scrivono kanji + つ, tranne 十 (とお), che non vuole つ.",
+        ex:[["三つ (みっつ) ・ 八つ (やっつ)", "mittsu ・ yattsu", "tre cose ・ otto cose"]] },
+      { pat:"一万 ・ 十万 ・ 百万", patRo:"ichiman ・ juuman ・ hyakuman", mean:"i numeri grandi vanno a blocchi di 10.000",
+        note:"Dopo 9999 si conta in 万 (まん): 一万 = 10.000, 十万 = 100.000 (dieci volte 万), 百万 = 1.000.000 (cento volte 万). Per 10.000 si dice sempre いちまん, mai solo まん.",
+        ex:[["千円 ・ 一万円", "sen en ・ ichiman en", "1000 yen ・ 10.000 yen"]] },
+      { pat:"一 〜 時", patRo:"001 – 015", mean:"i 15 kanji della lezione",
+        note:"Sotto ogni kanji c’è il numero di tratti. Per scriverli bene: dall’alto in basso e da sinistra a destra. Le card sono in «Kana e kanji» → Studia i simboli, e in «Disegna i simboli» li scrivi col dito.",
+        ex:[], table:ripKanjiTable },
+    ]
   }
 ];
+// verbi della Lezione 3 (p. 87): dizionario, ます, ません
+const RIP_VERBS = [['Verbi in -ru',[['たべる','たべます','たべません'],['ねる','ねます','ねません'],['おきる','おきます','おきません'],['みる','みます','みません']]],
+  ['Verbi in -u',[['のむ','のみます','のみません'],['よむ','よみます','よみません'],['はなす','はなします','はなしません'],['きく','ききます','ききません'],['いく','いきます','いきません'],['かえる','かえります','かえりません']]],
+  ['Irregolari',[['する','します','しません'],['べんきょう<wbr>する','べんきょう<wbr>します','べんきょう<wbr>しません'],['くる','きます','きません']]]];
+function ripVerbTable(){
+  return RIP_VERBS.map(([t,rows])=>`<p class="gp-mean" style="margin:6px 0 0">${L(t)}</p>`+ripTable(['Dizionario','Affermativo','Negativo'], rows.map(r=>`<tr>${r.map(v=>`<td><span class="jp">${v}</span></td>`).join('')}</tr>`)).replace('class="rt"','class="rt vb"')).join('');
+}
+function ripKanjiTable(){
+  return ripTable(['Kanji','On ▶ / Kun ▷','Parole'], KANJI_ROWS.flatMap(g=>g.items).map(([jp,on,kun,ro,it,n,ws])=>`<tr><td><span class="jp kj">${jp}</span><br><small>${n} ${L(n===1?'tratto':'tratti')}</small></td><td><span class="jp">▶ ${on}</span>${kun?`<br><span class="jp">▷ ${kun}</span>`:''}<br><small>${esc(L(it))}</small></td><td>${ws.map(w=>`<span class="jp w1">${w[0]}</span> <small>${w[1]} · ${esc(L(w[2]))}</small>`).join('<br>')}</td></tr>`)).replace('class="rt"','class="rt kj"');
+}
 function renderRipasso(){
   const box = $('ripassoBox');
   const tab = prefs.ripTab || 'g';
@@ -3631,6 +3864,7 @@ function renderRipasso(){
         <div class="gp-top"><span class="gp-pat">${p.pat}</span><span class="gp-pat-ro">${p.patRo}</span><span class="gp-mean">${L(p.mean)}</span></div>
         <div class="gp-note">${L(p.note)}</div>
         ${p.ex.map(e=>`<div class="gp-ex"><span class="gp-jp">${e[0]}</span><span class="gp-ro">${e[1]}</span><span class="gp-it">${L(e[2])}</span></div>`).join('')}
+        ${p.table?p.table():''}
       </div>`).join('')}
   `).join('');
 }
@@ -4437,11 +4671,12 @@ $('buildScriptSeg').addEventListener('click',e=>{ const b=e.target.closest('butt
 /* ---------- disegna gli hiragana (scrivi col dito, gira la carta) ---------- */
 let draw=null;
 let padCtx=null, padW=0, padH=0, padDrawing=false, padLast=null, padReady=false;
-const drawPool=()=>ITEMS.filter(x=>x.d===prefs.writeScript && (prefs.kgroups[prefs.writeScript]||[]).includes(x.grp));
+const drawPool=()=>ITEMS.filter(x=>x.d===prefs.drawScript && (prefs.kgroups[prefs.drawScript]||[]).includes(x.grp));
+const drawTitle=()=>L({h:'Disegna gli hiragana', k:'Disegna i katakana', j:'Disegna i kanji'}[prefs.drawScript]);
 function startDraw(){ draw={queue:shuffle(drawPool()), i:0, item:null, revealed:false}; showDraw(); }
 function showDraw(){
-  $('drawScriptSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.ws===prefs.writeScript));
-  $('drawTitle').textContent = prefs.writeScript==='k'?L('Disegna i katakana'):L('Disegna gli hiragana');
+  $('drawScriptSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.ws===prefs.drawScript));
+  $('drawTitle').textContent = drawTitle();
   if(!draw.queue.length){ $('drawRo').textContent='—'; $('drawJp').textContent='—'; return; }
   if(draw.i>=draw.queue.length){ draw.i=0; draw.queue=shuffle(draw.queue); }
   draw.item=draw.queue[draw.i]; draw.revealed=false;
@@ -4449,13 +4684,15 @@ function showDraw(){
 }
 function renderDraw(){
   const it=draw.item; if(!it) return;
-  $('drawRo').textContent=it.ro;
+  const kj=it.d==='j';
+  $('drawRo').textContent = kj ? `${L(it.it)} · ${it.on.split('・')[0]} · ${it.strokes} ${L(it.strokes===1?'tratto':'tratti')}` : it.ro;
+  $('drawRo').classList.toggle('sm', kj);
   $('drawJp').textContent=it.jp;
   $('drawCard').classList.toggle('flipped', draw.revealed);
   $('drawReveal').lastChild.textContent = draw.revealed ? 'Nascondi' : 'Mostra soluzione';
   $('drawScore').textContent=`${draw.i+1} / ${draw.queue.length}`;
-  $('drawScriptSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.ws===prefs.writeScript));
-  $('drawTitle').textContent = prefs.writeScript==='k'?L('Disegna i katakana'):L('Disegna gli hiragana');
+  $('drawScriptSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.ws===prefs.drawScript));
+  $('drawTitle').textContent = drawTitle();
 }
 function sizePad(){
   const c=$('drawPad'); const r=c.getBoundingClientRect(); if(!r.width) return;
@@ -4491,7 +4728,7 @@ $('drawCard').onclick=()=>{ if(!draw) return; draw.revealed=!draw.revealed; rend
 $('drawReveal').onclick=()=>{ if(!draw) return; draw.revealed=!draw.revealed; renderDraw(); };
 $('drawClear').onclick=()=>{ clearPad(); };
 $('drawNext').onclick=()=>{ if(!draw) return; draw.i++; showDraw(); };
-$('drawScriptSeg').addEventListener('click',e=>{ const b=e.target.closest('button[data-ws]'); if(!b) return; prefs.writeScript=b.dataset.ws; savePrefs(); startDraw(); });
+$('drawScriptSeg').addEventListener('click',e=>{ const b=e.target.closest('button[data-ws]'); if(!b) return; prefs.drawScript=b.dataset.ws; if(b.dataset.ws!=='j') prefs.writeScript=b.dataset.ws; savePrefs(); startDraw(); });
 
 /* ---------- leggere orari / prezzi (lettura veloce) ---------- */
 const ORARI = [
@@ -4543,8 +4780,11 @@ function showReading(){
   if(reading.i>=reading.queue.length){ reading.i=0; reading.queue=shuffle(reading.queue); }
   reading.item=reading.queue[reading.i]; reading.revealed=false; renderReading();
 }
+const readCardId = () => { const it=reading&&reading.item; if(!it) return null; const k=it.hira||it.k; const c=ITEMS.find(x=>x.d==='c' && (x.kana===k || x.kana+'ですか'===k)); return c?c.id:null; };
+$('readHard').onclick=()=>{ const id=readCardId(); if(id) $('readHard').setAttribute('aria-pressed', toggleHard(id)); };
 function renderReading(){
   const it=reading.item; if(!it) return;
+  { const id=readCardId(); $('readHard').hidden=!id; $('readHard').setAttribute('aria-pressed', !!id && isHard(id)); }
   const isO = reading.mode==='orari';
   $('readFront').textContent = isO ? it.west : it.jp;
   if(isO){
@@ -5539,7 +5779,7 @@ $('quizBox').addEventListener('click',e=>{ const b=e.target.closest('button'); i
 $('quizBack').onclick=()=>{ clearTimeout(quizTimer); window.history.back(); };
 
 /* ---------- dizionario (ricerca significato) ---------- */
-function dictSrc(x){ return x.custom?L('Le mie parole'): x.d==='w'?L('Parole'): x.d==='g'?'GENKI': x.d==='c'?L('Date, ore e prezzi'): x.d==='h'?'Hiragana': x.d==='k'?'Katakana':''; }
+function dictSrc(x){ return x.custom?L('Le mie parole'): x.d==='w'?L('Parole'): x.d==='g'?'GENKI': x.d==='c'?L('Date, ore e prezzi'): x.d==='h'?'Hiragana': x.d==='k'?'Katakana': x.d==='j'?'Kanji':''; }
 function renderDict(){
   const box=$('dictResults'); if(!box) return;
   const q=$('dictInput').value.trim().toLowerCase();
