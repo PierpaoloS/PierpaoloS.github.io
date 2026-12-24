@@ -332,7 +332,7 @@ Il repo ha cambiato natura più volte. In ordine:
   versi) e **Quiz** a 4 risposte con trappole tipiche (さんひゃく, よんがつ…); serie e record separati. «Leggere orari e
   prezzi» spostato qui da GENKI. **GENKI**: scelta Parole e frasi / Solo parole (219) / Solo frasi (55). EN completo.
 
-- *(commit successivo, 2026-12-24)* — **Kanji, «Difficili» e grammatica**: 15 kanji della Lezione 3 (libro pp. 304-305) nella
+- `dcbaf2a` (2026-12-24, pushato) — **Kanji, «Difficili» e grammatica**: 15 kanji della Lezione 3 (libro pp. 304-305) nella
   sezione ora chiamata «Kana e kanji» (scelta Tutti / Hiragana / Katakana / Kanji) e in «Disegna i simboli»; pulsante
   **Difficile** su tutte le card + gruppo **Difficili** in ogni mazzo (anche in Elenco, Leggere, backup e sync). Ripasso:
   tabelle complete dei verbi (p. 87), particelle (p. 88), nuova parte «Lezione 3 · Kanji». Il workbook non è sul PC: la
@@ -342,7 +342,7 @@ Il repo ha cambiato natura più volte. In ordine:
 
 ## 6. Stato attuale (aggiornato 2026-12-24)
 
-- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `5943543`).
+- **Branch attivo:** `main` (pulito, allineato a `origin/main`; ultima punta pushata `dcbaf2a`).
 - **Root del dominio:** portfolio nuovo (scena 3D del Quest 3 guidata dallo scroll, `assets/`), EN/IT.
 - **`/sticker/`:** prototipo "Sticker Wall" dell'owner, pagina indipendente, adattata al telefono: formati fino a 3×3, scritte scontornate, pannelli scuri; flusso Aggiungi sticker → casella → creazione sul muro col pannello a schede → Paga.
 - **`/kotoba/`:** Kotoba Swipe, PWA monofile. Mazzi: **Parole** (`w`), **Kana** (`kk` → hiragana+
